@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "cbse_10_math_notes_ch1",
+      "board": "CBSE",
+      "class": 10,
+      "subject": "Mathematics",
+      "type": "NOTES",
+      "title": "Ch 1: Real Numbers \u2014 Complete Notes",
+      "url": "https://raw.githubusercontent.com/AADI-playz23/study-app/main/study-material/CBSE/Class_10/Mathematics/Notes_Ch1_Real_Numbers.pdf",
+      "sizeKb": 2
+    },
+    {
+      "id": "cbse_10_math_pyq_2024",
+      "board": "CBSE",
+      "class": 10,
+      "subject": "Mathematics",
+      "type": "PYQ",
+      "title": "CBSE Class 10 Mathematics Board PYQ (2024)",
+      "url": "https://raw.githubusercontent.com/AADI-playz23/study-app/main/study-material/CBSE/Class_10/Mathematics/PYQ_2024_Mathematics.pdf",
+      "sizeKb": 2,
+      "year": 2024
+    },
+    {
+      "id": "cbse_10_sci_notes_ch1",
+      "board": "CBSE",
+      "class": 10,
+      "subject": "Science",
+      "type": "NOTES",
+      "title": "Ch 1: Chemical Reactions and Equations \u2014 Notes",
+      "url": "https://raw.githubusercontent.com/AADI-playz23/study-app/main/study-material/CBSE/Class_10/Science/Notes_Ch1_Chemical_Reactions.pdf",
+      "sizeKb": 2
+    },
+    {
+      "id": "cbse_10_sci_pyq_2024",
+      "board": "CBSE",
+      "class": 10,
+      "subject": "Science",
+      "type": "PYQ",
+      "title": "CBSE Class 10 Science Board PYQ (2024)",
+      "url": "https://raw.githubusercontent.com/AADI-playz23/study-app/main/study-material/CBSE/Class_10/Science/PYQ_2024_Science.pdf",
+      "sizeKb": 2,
+      "year": 2024
+    },
+    {
+      "id": "cbse_10_sst_notes_ch1",
+      "board": "CBSE",
+      "class": 10,
+      "subject": "Social Science",
+      "type": "NOTES",
+      "title": "History Ch 1: Rise of Nationalism in Europe",
+      "url": "https://raw.githubusercontent.com/AADI-playz23/study-app/main/study-material/CBSE/Class_10/Social_Science/Notes_Ch1_Nationalism_in_Europe.pdf",
+      "sizeKb": 2
+    },
+    {
+      "id": "cbse_12_phy_notes_ch1",
+      "board": "CBSE",
+      "class": 12,
+      "subject": "Physics",
+      "type": "NOTES",
+      "title": "Ch 1: Electric Charges and Fields \u2014 Notes",
+      "url": "https://raw.githubusercontent.com/AADI-playz23/study-app/main/study-material/CBSE/Class_12/Physics/Notes_Ch1_Electric_Charges.pdf",
+      "sizeKb": 2
+    },
+    {
+      "id": "cbse_12_phy_pyq_2024",
+      "board": "CBSE",
+      "class": 12,
+      "subject": "Physics",
+      "type": "PYQ",
+      "title": "CBSE Class 12 Physics Board PYQ (2024)",
+      "url": "https://raw.githubusercontent.com/AADI-playz23/study-app/main/study-material/CBSE/Class_12/Physics/PYQ_2024_Physics.pdf",
+      "sizeKb": 2,
+      "year": 2024
+    },
+    {
+      "id": "cbse_12_chem_notes_ch1",
+      "board": "CBSE",
+      "class": 12,
+      "subject": "Chemistry",
+      "type": "NOTES",
+      "title": "Ch 1: Solutions \u2014 Colligative Properties Notes",
+      "url": "https://raw.githubusercontent.com/AADI-playz23/study-app/main/study-material/CBSE/Class_12/Chemistry/Notes_Ch1_Solutions.pdf",
+      "sizeKb": 2
+    },
+    {
+      "id": "icse_10_math_notes_ch1",
+      "board": "ICSE",
+      "class": 10,
+      "subject": "Mathematics",
+      "type": "NOTES",
+      "title": "Ch 1 & 2: GST and Banking \u2014 ICSE Notes",
+      "url": "https://raw.githubusercontent.com/AADI-playz23/study-app/main/study-material/ICSE/Class_10/Mathematics/Notes_Ch1_GST_and_Banking.pdf",
+      "sizeKb": 2
+    },
+    {
+      "id": "icse_10_math_pyq_2024",
+      "board": "ICSE",
+      "class": 10,
+      "subject": "Mathematics",
+      "type": "PYQ",
+      "title": "ICSE Class 10 Mathematics Board PYQ (2024)",
+      "url": "https://raw.githubusercontent.com/AADI-playz23/study-app/main/study-material/ICSE/Class_10/Mathematics/PYQ_2024_Mathematics.pdf",
+      "sizeKb": 2,
+      "year": 2024
+    },
+    {
+      "id": "icse_10_phy_notes_ch1",
+      "board": "ICSE",
+      "class": 10,
+      "subject": "Physics",
+      "type": "NOTES",
+      "title": "Ch 1 & 2: Force, Work, Power & Energy",
+      "url": "https://raw.githubusercontent.com/AADI-playz23/study-app/main/study-material/ICSE/Class_10/Physics/Notes_Ch1_Force_Work_Energy.pdf",
+      "sizeKb": 2
+    },
+    {
+      "id": "icse_12_phy_notes_ch1",
+      "board": "ICSE",
+      "class": 12,
+      "subject": "Physics",
+      "type": "NOTES",
+      "title": "ISC Class 12 Physics: Electrostatics Notes",
+      "url": "https://raw.githubusercontent.com/AADI-playz23/study-app/main/study-material/ICSE/Class_12/Physics/Notes_Ch1_Electrostatics.pdf",
+      "sizeKb": 2
+    },
+    {
+      "id": "icse_12_chem_notes_ch1",
+      "board": "ICSE",
+      "class": 12,
+      "subject": "Chemistry",
+      "type": "NOTES",
+      "title": "ISC Class 12 Chemistry: Solutions Notes",
+      "url": "https://raw.githubusercontent.com/AADI-playz23/study-app/main/study-material/ICSE/Class_12/Chemistry/Notes_Ch1_Solutions.pdf",
+      "sizeKb": 2
+    }
+  ]
+}
