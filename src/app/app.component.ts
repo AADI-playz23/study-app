@@ -220,7 +220,7 @@ function computeOverallXp(e: { quizPoints: number; chaptersMastered: number; lon
   return e.quizPoints + (e.chaptersMastered * 25) + (e.longestStreak * 40);
 }
 
-// Pure-TypeScript MQTT 3.1.1 binary codec (identical wire protocol to StudyBuddy Android v2.2.0)
+// Pure-TypeScript MQTT 3.1.1 binary codec (identical wire protocol to StudyBuddy Android v2.3.0)
 const textEnc = new TextEncoder();
 const textDec = new TextDecoder();
 
@@ -404,7 +404,7 @@ const MINI_QUIZ: MiniQuestion[] = [
             <span class="flex h-8 w-8 items-center justify-center bg-[#C84B25] font-serif-display text-xl text-white">S</span>
             <div class="leading-none">
               <div class="text-sm font-bold tracking-tight">StudyBuddy</div>
-              <div class="mt-0.5 font-mono-tech text-[10px] uppercase tracking-wider opacity-60">CBSE X · v2.2.0</div>
+              <div class="mt-0.5 font-mono-tech text-[10px] uppercase tracking-wider opacity-60">CBSE X · v2.3.0</div>
             </div>
           </a>
 
@@ -425,7 +425,7 @@ const MINI_QUIZ: MiniQuestion[] = [
             </button>
             <a href="https://github.com/AADI-playz23/study-app/releases/latest" target="_blank" rel="noopener noreferrer"
               class="bg-[#141413] px-4 py-2 text-xs font-semibold text-[#F7F6F2] hover:bg-[#C84B25] transition dark:bg-[#F2F1EC] dark:text-[#0E0E0D] dark:hover:bg-[#E86A42] dark:hover:text-white">
-              Get APK · 3.5 MB
+              Get APK · 3.6 MB
             </a>
           </div>
         </div>
@@ -451,7 +451,7 @@ const MINI_QUIZ: MiniQuestion[] = [
               </h1>
 
               <p class="max-w-xl text-base leading-relaxed opacity-75">
-                Most study apps bury students under pop-ups, ₹699 paywalls, and 120 MB downloads. StudyBuddy is a 3.5 MB offline-first Android workspace uniting all <strong>11 CBSE subjects (237 PDFs)</strong>, <strong>Daily &amp; Weekly offline tests</strong>, <strong>60 active-recall flashcards</strong>, and a <strong>peer leaderboard</strong>.
+                Most study apps bury students under pop-ups, ₹699 paywalls, and 120 MB downloads. StudyBuddy is a 3.6 MB offline-first Android workspace uniting all <strong>11 CBSE subjects (237 PDFs)</strong>, <strong>Daily &amp; Weekly offline tests</strong>, <strong>60 active-recall flashcards</strong>, and a <strong>peer leaderboard</strong>.
               </p>
 
               <!-- Editorial Action Row -->
@@ -459,7 +459,7 @@ const MINI_QUIZ: MiniQuestion[] = [
                 <a href="https://github.com/AADI-playz23/study-app/releases/latest" target="_blank" rel="noopener noreferrer"
                   class="inline-flex items-center gap-2.5 bg-[#C84B25] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#AD3E1D] transition">
                   <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                  Download StudyBuddy v2.2.0
+                  Download StudyBuddy v2.3.0
                 </a>
                 <a href="#library"
                   [class]="darkMode()
@@ -802,7 +802,7 @@ const MINI_QUIZ: MiniQuestion[] = [
                   <div class="mt-6 border border-[#1B6B4A]/40 bg-[#1B6B4A]/10 p-6 text-center">
                     <div class="font-mono-tech text-3xl font-semibold text-[#1B6B4A] dark:text-[#56C288]">{{ mqScore() }} / {{ miniQuiz.length }}</div>
                     <div class="mt-2 font-serif-display text-2xl">{{ mqScore() === 3 ? 'Full marks.' : 'Solid run.' }}</div>
-                    <p class="mt-2 text-xs opacity-75">All 112 offline MCQs, Daily 10-Q Sprints, Weekly 25-Q Mega Mocks, and Mistake Recovery are included in StudyBuddy v2.2.0.</p>
+                    <p class="mt-2 text-xs opacity-75">All 112 offline MCQs, Daily 10-Q Sprints, Weekly 25-Q Mega Mocks, and Mistake Recovery are included in StudyBuddy v2.3.0.</p>
                   </div>
                 } @else {
                   <p class="mt-5 text-sm font-semibold leading-relaxed">{{ currentQuiz().q }}</p>
@@ -846,13 +846,13 @@ const MINI_QUIZ: MiniQuestion[] = [
                 <thead>
                   <tr [class]="darkMode() ? 'border-b border-[#252522] bg-[#171715] font-mono-tech text-[11px] uppercase tracking-wider' : 'border-b border-[#DDDAD0] bg-[#F7F6F2] font-mono-tech text-[11px] uppercase tracking-wider'">
                     <th class="px-5 py-3.5">Dimension</th>
-                    <th class="px-5 py-3.5 text-[#C84B25]">StudyBuddy v2.2.0</th>
+                    <th class="px-5 py-3.5 text-[#C84B25]">StudyBuddy v2.3.0</th>
                     <th class="px-5 py-3.5 opacity-60">Typical CBSE Apps</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-[#E3E1D8] dark:divide-[#252522]">
                   <tr><td class="px-5 py-3.5 font-medium">Cost &amp; Access</td><td class="px-5 py-3.5 font-semibold text-[#1B6B4A] dark:text-[#56C288]">100% Free · Zero Ads · Zero Login</td><td class="px-5 py-3.5 opacity-65">₹699+/yr paywalls, phone OTP &amp; sales calls</td></tr>
-                  <tr><td class="px-5 py-3.5 font-medium">Install Footprint</td><td class="px-5 py-3.5 font-semibold text-[#1B6B4A] dark:text-[#56C288]">3.5 MB · Offline-first Room DB</td><td class="px-5 py-3.5 opacity-65">80–150 MB · Fails without strong Wi-Fi</td></tr>
+                  <tr><td class="px-5 py-3.5 font-medium">Install Footprint</td><td class="px-5 py-3.5 font-semibold text-[#1B6B4A] dark:text-[#56C288]">3.6 MB · Offline-first Room DB</td><td class="px-5 py-3.5 opacity-65">80–150 MB · Fails without strong Wi-Fi</td></tr>
                   <tr><td class="px-5 py-3.5 font-medium">Daily &amp; Weekly Practice</td><td class="px-5 py-3.5 font-semibold text-[#1B6B4A] dark:text-[#56C288]">112 Offline MCQs + Mistake Recovery</td><td class="px-5 py-3.5 opacity-65">Passive PDF dumps only</td></tr>
                   <tr><td class="px-5 py-3.5 font-medium">PDF Reading Experience</td><td class="px-5 py-3.5 font-semibold text-[#1B6B4A] dark:text-[#56C288]">Night Invert + Page Resume + 3h Exam Timer</td><td class="px-5 py-3.5 opacity-65">Basic white viewer, resets to page 1</td></tr>
                   <tr><td class="px-5 py-3.5 font-medium">Peer Accountability</td><td class="px-5 py-3.5 font-semibold text-[#1B6B4A] dark:text-[#56C288]">Live P2P Sync (App ↔ Web) + Offline SB2 Codes</td><td class="px-5 py-3.5 opacity-65">Locked inside paid coaching batches</td></tr>
@@ -935,7 +935,7 @@ const MINI_QUIZ: MiniQuestion[] = [
               <!-- Latest CBSE Announcements -->
               <div class="lg:col-span-5">
                 <div class="mb-3 flex items-center justify-between">
-                  <div class="font-mono-tech text-[11px] uppercase tracking-widest opacity-65">Latest @ CBSE Official Feed</div>
+                  <div class="font-mono-tech text-[11px] uppercase tracking-widest opacity-65">Latest &#64; CBSE Official Feed</div>
                   <span class="font-mono-tech text-[10px] uppercase text-[#1B6B4A] dark:text-[#56C288]">{{ cbseNewsBadge() }}</span>
                 </div>
                 <div [class]="darkMode() ? 'divide-y divide-[#252522] border border-[#252522] bg-[#151513]' : 'divide-y divide-[#E3E1D8] border border-[#DDDAD0] bg-white'">
@@ -1032,14 +1032,14 @@ const MINI_QUIZ: MiniQuestion[] = [
           </div>
         </section>
 
-        <!-- Real Live P2P Leaderboard (Synced with StudyBuddy Android App v2.2.0) -->
+        <!-- Real Live P2P Leaderboard (Synced with StudyBuddy Android App v2.3.0) -->
         <section id="leaderboard" class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <div class="font-mono-tech text-[11px] uppercase tracking-widest text-[#C84B25]">Decentralized P2P Sync · App ↔ Website</div>
               <h2 class="mt-2 font-serif-display text-4xl sm:text-5xl">Live Student Leaderboard.</h2>
               <p class="mt-2 max-w-2xl text-sm opacity-75">
-                Peer-to-peer synced between the StudyBuddy Android app (v2.2.0) and this website with zero login and zero backend server. Join the global room or type your class room code to compete in real time.
+                Peer-to-peer synced between the StudyBuddy Android app (v2.3.0) and this website with zero login and zero backend server. Join the global room or type your class room code to compete in real time.
               </p>
             </div>
             <div class="flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-wider">
@@ -1202,12 +1202,12 @@ const MINI_QUIZ: MiniQuestion[] = [
       </main>
 
       <footer [class]="darkMode() ? 'border-t border-[#252522] py-8 text-center font-mono-tech text-[11px] text-[#8A8880]' : 'border-t border-[#E3E1D8] py-8 text-center font-mono-tech text-[11px] text-[#6E6C66]'">
-        StudyBuddy v2.2.0 · Angular 19 · Deployed via GitHub Actions · <a href="https://github.com/AADI-playz23/study-app" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-[#C84B25]">AADI-playz23/study-app</a>
+        StudyBuddy v2.3.0 · Angular 19 · Deployed via GitHub Actions · <a href="https://github.com/AADI-playz23/study-app" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-[#C84B25]">AADI-playz23/study-app</a>
       </footer>
     </div>
   `
 })
-export class AppComponent implements OnInit, OnDestroy {
+export class App implements OnInit, OnDestroy {
   readonly darkMode = signal(false);
   readonly toastMsg = signal<string | null>(null);
   readonly activePhoneTab = signal<PhoneTab>('home');
@@ -1225,7 +1225,7 @@ export class AppComponent implements OnInit, OnDestroy {
     { num: '03', title: 'All-Students Leaderboard', desc: 'Ranks students by Quiz Score, Syllabus Mastery, and Longest Streak with offline SB2|... classmate score code sharing.' },
     { num: '04', title: 'Exam-Mode Night PDF Reader', desc: 'Eye-comfort dark PDF invert mode, auto-resume last page, and built-in 15-min Reading + 3-hour Writing CBSE exam timer.' },
     { num: '05', title: 'Focus Timer & 60 Flashcards', desc: 'Pomodoro 25m, Deep Work 50m, and 3h Board Paper presets paired with 60 high-yield active recall flashcards.' },
-    { num: '06', title: 'True Offline-First (3.5 MB)', desc: 'One-tap Download All per tab, Room DB progress preservation across updates, zero login, zero ads.' }
+    { num: '06', title: 'True Offline-First (3.6 MB)', desc: 'One-tap Download All per tab, Room DB progress preservation across updates, zero login, zero ads.' }
   ];
 
   readonly categoryFilters: { id: 'ALL' | 'BOOKS_SOLUTIONS' | 'MOST_REPEATED' | 'PYQ'; label: string }[] = [
