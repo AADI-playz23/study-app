@@ -216,6 +216,14 @@ function normalizeP2PRoom(raw: string): string {
   return cleaned || P2P_DEFAULT_ROOM;
 }
 
+function normalizeUsername(raw: string): string {
+  return (raw || '').trim().toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 20);
+}
+
+function studentPeerId(username: string): string {
+  return 'sb_u_' + normalizeUsername(username);
+}
+
 function computeOverallXp(e: { quizPoints: number; chaptersMastered: number; longestStreak: number }): number {
   return e.quizPoints + (e.chaptersMastered * 25) + (e.longestStreak * 40);
 }
@@ -416,7 +424,23 @@ const MINI_QUIZ: MiniQuestion[] = [
             <a href="#leaderboard" class="hover:text-[#C84B25] transition">Leaderboard</a>
           </nav>
 
-          <div class="flex items-center gap-2.5">
+          <div class="flex items-center gap-2">
+            @if (isSignedIn()) {
+              <button type="button" (click)="openLoginModal()"
+                [class]="darkMode()
+                  ? 'border border-[#2E2E2A] bg-[#171715] px-3 py-1.5 font-mono-tech text-[11px] text-[#F2F1EC] hover:border-[#C84B25] transition'
+                  : 'border border-[#D8D5CA] bg-white px-3 py-1.5 font-mono-tech text-[11px] text-[#141413] hover:border-[#141413] transition'">
+                <span class="font-semibold">{{ selfProfile().name }}</span>
+                <span class="ml-1.5 opacity-60 hidden sm:inline">&#64;{{ studentUsername() }}</span>
+              </button>
+            } @else {
+              <button type="button" (click)="openLoginModal()"
+                [class]="darkMode()
+                  ? 'border border-[#C84B25] bg-[#171715] px-3 py-1.5 font-mono-tech text-[11px] uppercase tracking-wider text-[#F2F1EC] hover:bg-[#C84B25] transition'
+                  : 'border border-[#141413] bg-white px-3 py-1.5 font-mono-tech text-[11px] uppercase tracking-wider text-[#141413] hover:bg-[#141413] hover:text-white transition'">
+                Sign In
+              </button>
+            }
             <button type="button" (click)="toggleTheme()" aria-label="Toggle theme"
               [class]="darkMode()
                 ? 'border border-[#2E2E2A] bg-[#171715] px-3 py-1.5 font-mono-tech text-[11px] uppercase tracking-wider text-[#D6D4CC] hover:border-[#C84B25] transition'
@@ -424,8 +448,8 @@ const MINI_QUIZ: MiniQuestion[] = [
               {{ darkMode() ? 'Light' : 'Dark' }}
             </button>
             <a href="https://github.com/AADI-playz23/study-app/releases/latest" target="_blank" rel="noopener noreferrer"
-              class="bg-[#141413] px-4 py-2 text-xs font-semibold text-[#F7F6F2] hover:bg-[#C84B25] transition dark:bg-[#F2F1EC] dark:text-[#0E0E0D] dark:hover:bg-[#E86A42] dark:hover:text-white">
-              Get APK · 3.6 MB
+              class="bg-[#141413] px-3.5 py-2 text-xs font-semibold text-[#F7F6F2] hover:bg-[#C84B25] transition dark:bg-[#F2F1EC] dark:text-[#0E0E0D] dark:hover:bg-[#E86A42] dark:hover:text-white">
+              Get App
             </a>
           </div>
         </div>
@@ -578,7 +602,7 @@ const MINI_QUIZ: MiniQuestion[] = [
                     <div class="space-y-2.5 text-xs">
                       <div class="bg-[#141413] p-3 text-white">
                         <div class="font-mono-tech text-[10px] uppercase text-[#A8A69E]">Your Standing</div>
-                        <div class="mt-0.5 font-semibold">Rank #02 · 2,740 XP · Share SB2| Code</div>
+                        <div class="mt-0.5 font-semibold">Rank #02 · 2,740 XP · Class 10 Board</div>
                       </div>
                       <div [class]="darkMode() ? 'flex justify-between border border-[#252522] bg-[#161614] p-2.5' : 'flex justify-between border border-[#E3E1D8] bg-white p-2.5'">
                         <div><div class="font-semibold">01 · Aarav Sharma</div><div class="font-mono-tech text-[10px] opacity-60">1420 pts · 68 ch · 21d</div></div>
@@ -851,11 +875,11 @@ const MINI_QUIZ: MiniQuestion[] = [
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-[#E3E1D8] dark:divide-[#252522]">
-                  <tr><td class="px-5 py-3.5 font-medium">Cost &amp; Access</td><td class="px-5 py-3.5 font-semibold text-[#1B6B4A] dark:text-[#56C288]">100% Free · Zero Ads · Zero Login</td><td class="px-5 py-3.5 opacity-65">₹699+/yr paywalls, phone OTP &amp; sales calls</td></tr>
-                  <tr><td class="px-5 py-3.5 font-medium">Install Footprint</td><td class="px-5 py-3.5 font-semibold text-[#1B6B4A] dark:text-[#56C288]">3.6 MB · Offline-first Room DB</td><td class="px-5 py-3.5 opacity-65">80–150 MB · Fails without strong Wi-Fi</td></tr>
+                  <tr><td class="px-5 py-3.5 font-medium">Cost &amp; Access</td><td class="px-5 py-3.5 font-semibold text-[#1B6B4A] dark:text-[#56C288]">100% Free · Zero Ads · Zero Paywalls</td><td class="px-5 py-3.5 opacity-65">₹699+/yr paywalls, phone OTP &amp; sales calls</td></tr>
+                  <tr><td class="px-5 py-3.5 font-medium">Install Footprint</td><td class="px-5 py-3.5 font-semibold text-[#1B6B4A] dark:text-[#56C288]">3.6 MB · Works completely offline</td><td class="px-5 py-3.5 opacity-65">80–150 MB · Fails without strong Wi-Fi</td></tr>
                   <tr><td class="px-5 py-3.5 font-medium">Daily &amp; Weekly Practice</td><td class="px-5 py-3.5 font-semibold text-[#1B6B4A] dark:text-[#56C288]">112 Offline MCQs + Mistake Recovery</td><td class="px-5 py-3.5 opacity-65">Passive PDF dumps only</td></tr>
                   <tr><td class="px-5 py-3.5 font-medium">PDF Reading Experience</td><td class="px-5 py-3.5 font-semibold text-[#1B6B4A] dark:text-[#56C288]">Night Invert + Page Resume + 3h Exam Timer</td><td class="px-5 py-3.5 opacity-65">Basic white viewer, resets to page 1</td></tr>
-                  <tr><td class="px-5 py-3.5 font-medium">Peer Accountability</td><td class="px-5 py-3.5 font-semibold text-[#1B6B4A] dark:text-[#56C288]">Live P2P Sync (App ↔ Web) + Offline SB2 Codes</td><td class="px-5 py-3.5 opacity-65">Locked inside paid coaching batches</td></tr>
+                  <tr><td class="px-5 py-3.5 font-medium">Peer Accountability</td><td class="px-5 py-3.5 font-semibold text-[#1B6B4A] dark:text-[#56C288]">Live Student Leaderboard across App &amp; Website</td><td class="px-5 py-3.5 opacity-65">Locked inside paid coaching batches</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1032,101 +1056,104 @@ const MINI_QUIZ: MiniQuestion[] = [
           </div>
         </section>
 
-        <!-- Real Live P2P Leaderboard (Synced with StudyBuddy Android App v2.3.0) -->
+        <!-- Live Student Leaderboard -->
         <section id="leaderboard" class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <div class="font-mono-tech text-[11px] uppercase tracking-widest text-[#C84B25]">Decentralized P2P Sync · App ↔ Website</div>
-              <h2 class="mt-2 font-serif-display text-4xl sm:text-5xl">Live Student Leaderboard.</h2>
+              <div class="font-mono-tech text-[11px] uppercase tracking-widest text-[#C84B25]">CBSE Class 10 · Live Rankings</div>
+              <h2 class="mt-2 font-serif-display text-4xl sm:text-5xl">Student Leaderboard.</h2>
               <p class="mt-2 max-w-2xl text-sm opacity-75">
-                Peer-to-peer synced between the StudyBuddy Android app (v2.3.0) and this website with zero login and zero backend server. Join the global room or type your class room code to compete in real time.
+                Sign in with your Student Username to appear on the leaderboard. Already using the StudyBuddy Android app? Sign in with your same username to automatically load your app rank and progress.
               </p>
             </div>
             <div class="flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-wider">
-              <span [class]="p2pState() === 'connected'
+              <span [class]="liveState() === 'connected'
                 ? 'inline-block h-2 w-2 rounded-full bg-[#1B6B4A]'
-                : p2pState() === 'connecting'
+                : liveState() === 'connecting'
                   ? 'inline-block h-2 w-2 rounded-full bg-[#D97706]'
-                  : 'inline-block h-2 w-2 rounded-full bg-[#C84B25]'"></span>
-              <span>{{ p2pStatusLabel() }}</span>
+                  : 'inline-block h-2 w-2 rounded-full bg-[#8A8880]'"></span>
+              <span>{{ liveStatusLabel() }}</span>
             </div>
           </div>
 
-          <!-- P2P Controls & Your Peer Profile -->
+          <!-- Student Account & Class Batch Bar -->
           <div [class]="darkMode()
             ? 'mt-8 grid gap-5 border border-[#252522] bg-[#151513] p-5 lg:grid-cols-12'
             : 'mt-8 grid gap-5 border border-[#DDDAD0] bg-white p-5 lg:grid-cols-12'">
-            <!-- Peer Identity -->
-            <div class="space-y-3 lg:col-span-5">
-              <div class="font-mono-tech text-[10px] uppercase tracking-widest opacity-60">Your Peer Profile (Stored Locally)</div>
-              <div class="flex gap-2">
-                <input type="text" [value]="selfNameDraft()" (input)="onNameInput($event)" maxlength="32"
-                  placeholder="Enter your name..."
-                  [class]="darkMode()
-                    ? 'flex-1 border border-[#2A2A27] bg-[#0E0E0D] px-3 py-2 text-xs text-[#F2F1EC] outline-none focus:border-[#C84B25]'
-                    : 'flex-1 border border-[#DDDAD0] bg-[#FAF9F5] px-3 py-2 text-xs text-[#141413] outline-none focus:border-[#141413]'" />
-                <button type="button" (click)="saveSelfName()"
-                  class="bg-[#141413] px-3.5 py-2 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-white hover:bg-[#C84B25] transition dark:bg-[#F2F1EC] dark:text-[#0E0E0D] dark:hover:bg-[#E86A42] dark:hover:text-white">
-                  Save
-                </button>
-              </div>
-              <div class="flex flex-wrap items-center gap-2 font-mono-tech text-[11px]">
-                <span [class]="darkMode() ? 'border border-[#2A2A27] px-2.5 py-1' : 'border border-[#E3E1D8] bg-[#FAF9F5] px-2.5 py-1'">
-                  Quiz: <strong>{{ selfProfile().quizPoints }} pts</strong>
-                </span>
-                <span [class]="darkMode() ? 'border border-[#2A2A27] px-2.5 py-1' : 'border border-[#E3E1D8] bg-[#FAF9F5] px-2.5 py-1'">
-                  Mastery: <strong>{{ selfProfile().chaptersMastered }} ch</strong>
-                </span>
-                <span [class]="darkMode() ? 'border border-[#2A2A27] px-2.5 py-1' : 'border border-[#E3E1D8] bg-[#FAF9F5] px-2.5 py-1'">
-                  Streak: <strong>{{ selfProfile().longestStreak }}d</strong>
-                </span>
-                <button type="button" (click)="logChapterMastered()"
-                  class="border border-[#1B6B4A] px-2.5 py-1 font-mono-tech text-[10px] font-semibold uppercase text-[#1B6B4A] hover:bg-[#1B6B4A] hover:text-white transition dark:text-[#56C288] dark:border-[#56C288]">
-                  +1 Ch Mastered
-                </button>
-              </div>
+            <!-- Student Profile / Sign In -->
+            <div class="space-y-3 lg:col-span-7">
+              @if (isSignedIn()) {
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div class="font-mono-tech text-[10px] uppercase tracking-widest opacity-60">Signed In Student</div>
+                    <div class="mt-0.5 flex items-center gap-2">
+                      <span class="text-base font-semibold">{{ selfProfile().name }}</span>
+                      <span class="font-mono-tech text-xs opacity-60">&#64;{{ studentUsername() }}</span>
+                      @if (appProgressSynced()) {
+                        <span class="border border-[#1B6B4A] px-1.5 py-0.5 font-mono-tech text-[9px] uppercase text-[#1B6B4A] dark:text-[#56C288]">App Progress Loaded</span>
+                      }
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button type="button" (click)="openLoginModal()"
+                      [class]="darkMode() ? 'border border-[#2A2A27] px-2.5 py-1 font-mono-tech text-[10px] uppercase hover:border-[#C84B25]' : 'border border-[#DDDAD0] px-2.5 py-1 font-mono-tech text-[10px] uppercase hover:border-[#141413]'">
+                      Switch Account
+                    </button>
+                    <button type="button" (click)="signOutStudent()"
+                      class="font-mono-tech text-[10px] uppercase tracking-wider opacity-60 hover:text-[#C84B25] hover:opacity-100">
+                      Sign Out
+                    </button>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 font-mono-tech text-[11px]">
+                  <span [class]="darkMode() ? 'border border-[#2A2A27] px-2.5 py-1' : 'border border-[#E3E1D8] bg-[#FAF9F5] px-2.5 py-1'">
+                    Quiz: <strong>{{ selfProfile().quizPoints }} pts</strong>
+                  </span>
+                  <span [class]="darkMode() ? 'border border-[#2A2A27] px-2.5 py-1' : 'border border-[#E3E1D8] bg-[#FAF9F5] px-2.5 py-1'">
+                    Mastery: <strong>{{ selfProfile().chaptersMastered }} ch</strong>
+                  </span>
+                  <span [class]="darkMode() ? 'border border-[#2A2A27] px-2.5 py-1' : 'border border-[#E3E1D8] bg-[#FAF9F5] px-2.5 py-1'">
+                    Streak: <strong>{{ selfProfile().longestStreak }}d</strong>
+                  </span>
+                  <button type="button" (click)="logChapterMastered()"
+                    class="border border-[#1B6B4A] px-2.5 py-1 font-mono-tech text-[10px] font-semibold uppercase text-[#1B6B4A] hover:bg-[#1B6B4A] hover:text-white transition dark:text-[#56C288] dark:border-[#56C288]">
+                    +1 Ch Mastered
+                  </button>
+                </div>
+              } @else {
+                <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+                  <div>
+                    <div class="font-mono-tech text-[10px] uppercase tracking-widest text-[#C84B25]">Student Account</div>
+                    <div class="mt-1 text-base font-semibold">Join the Class 10 Leaderboard</div>
+                    <p class="mt-1 text-xs opacity-70">
+                      Create a local student profile or enter your StudyBuddy App username to fetch your live rank and progress.
+                    </p>
+                  </div>
+                  <button type="button" (click)="openLoginModal()"
+                    class="shrink-0 bg-[#141413] px-4 py-2.5 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-white hover:bg-[#C84B25] transition dark:bg-[#F2F1EC] dark:text-[#0E0E0D] dark:hover:bg-[#E86A42] dark:hover:text-white">
+                    Student Sign In
+                  </button>
+                </div>
+              }
             </div>
 
-            <!-- Room Switcher -->
-            <div [class]="darkMode() ? 'space-y-3 border-t border-[#252522] pt-4 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0' : 'space-y-3 border-t border-[#E3E1D8] pt-4 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0'">
-              <div class="font-mono-tech text-[10px] uppercase tracking-widest opacity-60">P2P Sync Room (Same Code in App)</div>
+            <!-- Class / Batch Switcher -->
+            <div [class]="darkMode() ? 'space-y-3 border-t border-[#252522] pt-4 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0' : 'space-y-3 border-t border-[#E3E1D8] pt-4 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0'">
+              <div class="font-mono-tech text-[10px] uppercase tracking-widest opacity-60">Class / Batch Group</div>
               <div class="flex gap-2">
                 <input type="text" [value]="roomDraft()" (input)="onRoomInput($event)" maxlength="24"
                   placeholder="CBSE10-GLOBAL"
                   [class]="darkMode()
                     ? 'flex-1 border border-[#2A2A27] bg-[#0E0E0D] px-3 py-2 font-mono-tech text-xs uppercase text-[#F2F1EC] outline-none focus:border-[#C84B25]'
                     : 'flex-1 border border-[#DDDAD0] bg-[#FAF9F5] px-3 py-2 font-mono-tech text-xs uppercase text-[#141413] outline-none focus:border-[#141413]'" />
-                <button type="button" (click)="joinP2PRoom()"
+                <button type="button" (click)="joinClassGroup()"
                   class="bg-[#C84B25] px-3.5 py-2 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-white hover:bg-[#AD3E1D] transition">
-                  Join
+                  Switch
                 </button>
               </div>
-              <div class="flex items-center justify-between font-mono-tech text-[11px]">
-                <span class="opacity-65">Active: <strong>{{ activeRoom() }}</strong></span>
-                <button type="button" (click)="syncP2PNow()" class="underline underline-offset-4 hover:text-[#C84B25]">
-                  Sync P2P Now
-                </button>
+              <div class="font-mono-tech text-[11px] opacity-65">
+                Current group: <strong>{{ activeRoom() }}</strong> · Use your school or batch code to compete with classmates.
               </div>
-            </div>
-
-            <!-- Offline SB2 Code Exchange -->
-            <div [class]="darkMode() ? 'space-y-3 border-t border-[#252522] pt-4 lg:col-span-3 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0' : 'space-y-3 border-t border-[#E3E1D8] pt-4 lg:col-span-3 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0'">
-              <div class="font-mono-tech text-[10px] uppercase tracking-widest opacity-60">Offline SB2 Code Sync</div>
-              <div class="flex gap-1.5">
-                <input type="text" [value]="sb2Input()" (input)="onSb2Input($event)"
-                  placeholder="Paste SB2|... code"
-                  [class]="darkMode()
-                    ? 'min-w-0 flex-1 border border-[#2A2A27] bg-[#0E0E0D] px-2.5 py-2 font-mono-tech text-[11px] text-[#F2F1EC] outline-none focus:border-[#C84B25]'
-                    : 'min-w-0 flex-1 border border-[#DDDAD0] bg-[#FAF9F5] px-2.5 py-2 font-mono-tech text-[11px] text-[#141413] outline-none focus:border-[#141413]'" />
-                <button type="button" (click)="importSb2Code()"
-                  [class]="darkMode() ? 'border border-[#2A2A27] px-2.5 py-2 font-mono-tech text-[10px] uppercase hover:border-[#C84B25]' : 'border border-[#141413] px-2.5 py-2 font-mono-tech text-[10px] uppercase hover:bg-[#141413] hover:text-white'">
-                  Add
-                </button>
-              </div>
-              <button type="button" (click)="copyMySb2Code()"
-                class="w-full border border-current/20 py-1.5 font-mono-tech text-[10px] uppercase tracking-wider hover:border-[#C84B25] hover:text-[#C84B25] transition">
-                Copy My SB2 Code for App
-              </button>
             </div>
           </div>
 
@@ -1145,7 +1172,7 @@ const MINI_QUIZ: MiniQuestion[] = [
               }
             </div>
             <div class="font-mono-tech text-[11px] opacity-60">
-              {{ rankedLeaderboard().length }} active peer(s) in {{ activeRoom() }}
+              {{ rankedLeaderboard().length }} student(s) in {{ activeRoom() }}
             </div>
           </div>
 
@@ -1163,47 +1190,116 @@ const MINI_QUIZ: MiniQuestion[] = [
                 </tr>
               </thead>
               <tbody class="divide-y divide-[#E3E1D8] dark:divide-[#252522]">
-                @for (row of rankedLeaderboard(); track row.id) {
-                  <tr [class]="row.isSelf ? (darkMode() ? 'bg-[#C84B25]/15' : 'bg-[#C84B25]/10') : ''">
-                    <td [class]="row.rank <= 3 ? 'px-5 py-3.5 font-mono-tech text-xs font-bold text-[#C84B25]' : 'px-5 py-3.5 font-mono-tech text-xs font-bold'">
-                      #{{ row.rank < 10 ? '0' + row.rank : row.rank }}
-                    </td>
-                    <td class="px-5 py-3.5">
-                      <div class="flex items-center gap-2">
-                        <span class="font-semibold">{{ row.name }}</span>
-                        @if (row.isSelf) {
-                          <span class="bg-[#C84B25] px-1.5 py-0.5 font-mono-tech text-[9px] font-bold uppercase text-white">YOU</span>
-                        } @else {
-                          <span [class]="row.source === 'app'
-                            ? 'border border-[#1B6B4A] px-1.5 py-0.5 font-mono-tech text-[9px] uppercase text-[#1B6B4A] dark:text-[#56C288]'
-                            : 'border border-current/25 px-1.5 py-0.5 font-mono-tech text-[9px] uppercase opacity-70'">
-                            {{ row.source === 'app' ? 'APP P2P' : row.source === 'web' ? 'WEB P2P' : 'OFFLINE' }}
-                          </span>
-                        }
-                      </div>
-                    </td>
-                    <td class="px-5 py-3.5 font-mono-tech text-xs">
-                      {{ row.quizPoints }} pts <span class="opacity-55">({{ row.bestQuizPercent }}%)</span>
-                    </td>
-                    <td class="px-5 py-3.5 font-mono-tech text-xs">{{ row.chaptersMastered }} ch</td>
-                    <td class="px-5 py-3.5 font-mono-tech text-xs">{{ row.longestStreak }}d</td>
-                    <td class="px-5 py-3.5 text-right font-mono-tech text-xs font-bold text-[#1B6B4A] dark:text-[#56C288]">
-                      {{ row.overallXp }} XP
+                @if (rankedLeaderboard().length === 0) {
+                  <tr>
+                    <td colspan="6" class="px-5 py-8 text-center text-sm opacity-65">
+                      No students in {{ activeRoom() }} yet. Sign in above to take the #1 spot!
                     </td>
                   </tr>
+                } @else {
+                  @for (row of rankedLeaderboard(); track row.id) {
+                    <tr [class]="row.isSelf ? (darkMode() ? 'bg-[#C84B25]/15' : 'bg-[#C84B25]/10') : ''">
+                      <td [class]="row.rank <= 3 ? 'px-5 py-3.5 font-mono-tech text-xs font-bold text-[#C84B25]' : 'px-5 py-3.5 font-mono-tech text-xs font-bold'">
+                        #{{ row.rank < 10 ? '0' + row.rank : row.rank }}
+                      </td>
+                      <td class="px-5 py-3.5">
+                        <div class="flex items-center gap-2">
+                          <span class="font-semibold">{{ row.name }}</span>
+                          @if (row.isSelf) {
+                            <span class="bg-[#C84B25] px-1.5 py-0.5 font-mono-tech text-[9px] font-bold uppercase text-white">YOU</span>
+                          } @else {
+                            <span [class]="row.source === 'app'
+                              ? 'border border-[#1B6B4A] px-1.5 py-0.5 font-mono-tech text-[9px] uppercase text-[#1B6B4A] dark:text-[#56C288]'
+                              : 'border border-current/25 px-1.5 py-0.5 font-mono-tech text-[9px] uppercase opacity-70'">
+                              {{ row.source === 'app' ? 'APP' : 'WEB' }}
+                            </span>
+                          }
+                        </div>
+                      </td>
+                      <td class="px-5 py-3.5 font-mono-tech text-xs">
+                        {{ row.quizPoints }} pts <span class="opacity-55">({{ row.bestQuizPercent }}%)</span>
+                      </td>
+                      <td class="px-5 py-3.5 font-mono-tech text-xs">{{ row.chaptersMastered }} ch</td>
+                      <td class="px-5 py-3.5 font-mono-tech text-xs">{{ row.longestStreak }}d</td>
+                      <td class="px-5 py-3.5 text-right font-mono-tech text-xs font-bold text-[#1B6B4A] dark:text-[#56C288]">
+                        {{ row.overallXp }} XP
+                      </td>
+                    </tr>
+                  }
                 }
               </tbody>
             </table>
           </div>
           <p class="mt-3 font-mono-tech text-[11px] opacity-60">
-            Tip: Complete the Mini Board Quiz above or log mastered chapters to broadcast your live score to classmates on both the Android app and this website.
+            Complete the Mini Board Quiz above or mark mastered chapters — your rank updates automatically across the StudyBuddy app and website.
           </p>
         </section>
       </main>
 
       <footer [class]="darkMode() ? 'border-t border-[#252522] py-8 text-center font-mono-tech text-[11px] text-[#8A8880]' : 'border-t border-[#E3E1D8] py-8 text-center font-mono-tech text-[11px] text-[#6E6C66]'">
-        StudyBuddy v2.3.0 · Angular 19 · Deployed via GitHub Actions · <a href="https://github.com/AADI-playz23/study-app" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-[#C84B25]">AADI-playz23/study-app</a>
+        StudyBuddy · Free CBSE Class 10 Study Platform (Session 2026–27) · <a href="https://github.com/AADI-playz23/study-app/releases/latest" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-[#C84B25]">Download Android App</a>
       </footer>
+
+      <!-- Local Student Sign In Modal -->
+      @if (showLoginModal()) {
+        <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm" (click)="closeLoginModal()">
+          <div (click)="$event.stopPropagation()"
+            [class]="darkMode()
+              ? 'w-full max-w-md border border-[#2E2E2A] bg-[#141413] p-6 text-[#F2F1EC] shadow-2xl'
+              : 'w-full max-w-md border border-[#D8D5CA] bg-[#F7F6F2] p-6 text-[#141413] shadow-2xl'">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <div class="font-mono-tech text-[10px] uppercase tracking-widest text-[#C84B25]">Student Profile</div>
+                <h3 class="mt-1 font-serif-display text-3xl">{{ isSignedIn() ? 'Switch Student Account' : 'Student Sign In' }}</h3>
+              </div>
+              <button type="button" (click)="closeLoginModal()" class="font-mono-tech text-xs uppercase opacity-60 hover:opacity-100">Close</button>
+            </div>
+            <p class="mt-2 text-xs leading-relaxed opacity-75">
+              Saved locally on your device — no password or OTP required. Use the same username as your StudyBuddy Android app to load your app rank and progress automatically.
+            </p>
+            <div class="mt-5 space-y-4">
+              <div>
+                <label class="block font-mono-tech text-[10px] uppercase tracking-widest opacity-65">Your Full Name</label>
+                <input type="text" [value]="loginNameDraft()" (input)="onLoginNameInput($event)" maxlength="32"
+                  placeholder="e.g. Aadarsh Pandey"
+                  [class]="darkMode()
+                    ? 'mt-1.5 w-full border border-[#2A2A27] bg-[#0E0E0D] px-3 py-2.5 text-sm text-[#F2F1EC] outline-none focus:border-[#C84B25]'
+                    : 'mt-1.5 w-full border border-[#DDDAD0] bg-white px-3 py-2.5 text-sm text-[#141413] outline-none focus:border-[#141413]'" />
+              </div>
+              <div>
+                <label class="block font-mono-tech text-[10px] uppercase tracking-widest opacity-65">Student Username (Unique ID)</label>
+                <input type="text" [value]="loginUsernameDraft()" (input)="onLoginUsernameInput($event)" maxlength="20"
+                  placeholder="e.g. aadarsh10"
+                  [class]="darkMode()
+                    ? 'mt-1.5 w-full border border-[#2A2A27] bg-[#0E0E0D] px-3 py-2.5 font-mono-tech text-sm text-[#F2F1EC] outline-none focus:border-[#C84B25]'
+                    : 'mt-1.5 w-full border border-[#DDDAD0] bg-white px-3 py-2.5 font-mono-tech text-sm text-[#141413] outline-none focus:border-[#141413]'" />
+                <div class="mt-1 font-mono-tech text-[10px] opacity-60">Letters, numbers, and underscores only (lowercase).</div>
+              </div>
+              <div>
+                <label class="block font-mono-tech text-[10px] uppercase tracking-widest opacity-65">Class / Batch Code</label>
+                <input type="text" [value]="loginRoomDraft()" (input)="onLoginRoomInput($event)" maxlength="24"
+                  placeholder="CBSE10-GLOBAL"
+                  [class]="darkMode()
+                    ? 'mt-1.5 w-full border border-[#2A2A27] bg-[#0E0E0D] px-3 py-2.5 font-mono-tech text-xs uppercase text-[#F2F1EC] outline-none focus:border-[#C84B25]'
+                    : 'mt-1.5 w-full border border-[#DDDAD0] bg-white px-3 py-2.5 font-mono-tech text-xs uppercase text-[#141413] outline-none focus:border-[#141413]'" />
+              </div>
+              @if (loginError()) {
+                <div class="font-mono-tech text-[11px] text-[#C84B25]">{{ loginError() }}</div>
+              }
+              <div class="flex items-center justify-end gap-2 pt-2">
+                <button type="button" (click)="closeLoginModal()"
+                  [class]="darkMode() ? 'border border-[#2A2A27] px-4 py-2 font-mono-tech text-[11px] uppercase' : 'border border-[#DDDAD0] px-4 py-2 font-mono-tech text-[11px] uppercase'">
+                  Cancel
+                </button>
+                <button type="button" (click)="submitStudentLogin()"
+                  class="bg-[#C84B25] px-5 py-2 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-white hover:bg-[#AD3E1D] transition">
+                  Continue
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
     </div>
   `
 })
@@ -1222,10 +1318,10 @@ export class App implements OnInit, OnDestroy {
   readonly features = [
     { num: '01', title: 'All 11 CBSE Subjects', desc: '164 Books & Solutions, 11 Most Repeated Packs, and 62 Official CBSE SQP & Marking Scheme PDFs — strict 2026–27 syllabus.' },
     { num: '02', title: 'Daily & Weekly Offline Tests', desc: '112 board-pattern MCQs with Daily 10-Q Sprints, Weekly 25-Q Mega Mocks, instant explanations, and Mistake Recovery.' },
-    { num: '03', title: 'All-Students Leaderboard', desc: 'Ranks students by Quiz Score, Syllabus Mastery, and Longest Streak with offline SB2|... classmate score code sharing.' },
+    { num: '03', title: 'Live Student Leaderboard', desc: 'Compete with CBSE Class 10 students by Quiz Score, Syllabus Mastery, and Study Streak across the Android app and website.' },
     { num: '04', title: 'Exam-Mode Night PDF Reader', desc: 'Eye-comfort dark PDF invert mode, auto-resume last page, and built-in 15-min Reading + 3-hour Writing CBSE exam timer.' },
     { num: '05', title: 'Focus Timer & 60 Flashcards', desc: 'Pomodoro 25m, Deep Work 50m, and 3h Board Paper presets paired with 60 high-yield active recall flashcards.' },
-    { num: '06', title: 'True Offline-First (3.6 MB)', desc: 'One-tap Download All per tab, Room DB progress preservation across updates, zero login, zero ads.' }
+    { num: '06', title: 'Lightweight & Offline (3.6 MB)', desc: 'One-tap Download All per subject, automatic progress backup across updates, and zero ads or pop-ups.' }
   ];
 
   readonly categoryFilters: { id: 'ALL' | 'BOOKS_SOLUTIONS' | 'MOST_REPEATED' | 'PYQ'; label: string }[] = [
@@ -1313,13 +1409,19 @@ export class App implements OnInit, OnDestroy {
     }
   ]);
 
-  // Real P2P Leaderboard State (MQTT-over-WSS + Offline SB2)
-  readonly p2pState = signal<P2PState>('offline');
-  readonly p2pRelayLabel = signal('');
+  // Live Leaderboard & Local Student Account State
+  readonly liveState = signal<P2PState>('offline');
   readonly activeRoom = signal(P2P_DEFAULT_ROOM);
   readonly roomDraft = signal(P2P_DEFAULT_ROOM);
-  readonly selfNameDraft = signal('Student');
-  readonly sb2Input = signal('');
+  readonly studentUsername = signal('');
+  readonly isSignedIn = computed(() => this.studentUsername().length >= 2);
+  readonly appProgressSynced = signal(false);
+  readonly showLoginModal = signal(false);
+  readonly loginNameDraft = signal('');
+  readonly loginUsernameDraft = signal('');
+  readonly loginRoomDraft = signal(P2P_DEFAULT_ROOM);
+  readonly loginError = signal('');
+
   readonly leaderboardSort = signal<LeaderboardSortMode>('overall');
   readonly sortOptions: { id: LeaderboardSortMode; label: string }[] = [
     { id: 'overall', label: 'Overall XP' },
@@ -1329,7 +1431,7 @@ export class App implements OnInit, OnDestroy {
   ];
 
   readonly selfProfile = signal<P2PPeerEntry>({
-    id: 'sb_web_init',
+    id: '',
     name: 'Student',
     quizPoints: 0,
     bestQuizPercent: 0,
@@ -1343,21 +1445,22 @@ export class App implements OnInit, OnDestroy {
 
   private p2pWs: WebSocket | null = null;
   private p2pPingTimer: ReturnType<typeof setInterval> | null = null;
+  private p2pPublishDelayTimer: ReturnType<typeof setTimeout> | null = null;
   private p2pRelayIdx = 0;
 
-  readonly p2pStatusLabel = computed(() => {
-    const st = this.p2pState();
-    const count = Object.keys(this.remotePeers()).length;
-    if (st === 'connected') return `Live P2P · Connected (${count} remote)`;
-    if (st === 'connecting') return 'Connecting to P2P Mesh...';
-    if (st === 'error') return 'Offline Mode · Local & SB2 Active';
-    return 'P2P Offline';
+  readonly liveStatusLabel = computed(() => {
+    const st = this.liveState();
+    if (st === 'connected') return 'Live';
+    if (st === 'connecting') return 'Connecting...';
+    return 'Offline';
   });
 
   readonly rankedLeaderboard = computed(() => {
+    const signedIn = this.isSignedIn();
     const self = this.selfProfile();
-    const others = Object.values(this.remotePeers()).filter((p) => p.id !== self.id);
-    const all = [self, ...others].map((e) => ({ ...e, overallXp: computeOverallXp(e) }));
+    const others = Object.values(this.remotePeers()).filter((p) => !signedIn || p.id !== self.id);
+    const list = signedIn ? [self, ...others] : others;
+    const all = list.map((e) => ({ ...e, overallXp: computeOverallXp(e) }));
     const mode = this.leaderboardSort();
     all.sort((a, b) => {
       if (mode === 'quiz') return b.quizPoints - a.quizPoints || b.bestQuizPercent - a.bestQuizPercent;
@@ -1524,7 +1627,7 @@ export class App implements OnInit, OnDestroy {
       }));
       this.persistSelfProfile();
       this.publishSelfToP2P();
-      this.showToast(`+${earned} Quiz Pts synced to P2P Leaderboard.`);
+      this.showToast(this.isSignedIn() ? `+${earned} Quiz Pts added to your leaderboard rank.` : `+${earned} Quiz Pts earned! Sign in to save to the leaderboard.`);
     }
   }
 
@@ -1537,37 +1640,21 @@ export class App implements OnInit, OnDestroy {
 
   private initP2PProfileAndConnect(): void {
     try {
-      const savedRoom = normalizeP2PRoom(localStorage.getItem('sb_p2p_room') || P2P_DEFAULT_ROOM);
+      const savedRoom = normalizeP2PRoom(localStorage.getItem('sb_class_room') || localStorage.getItem('sb_p2p_room') || P2P_DEFAULT_ROOM);
       this.activeRoom.set(savedRoom);
       this.roomDraft.set(savedRoom);
+      this.loginRoomDraft.set(savedRoom);
 
-      let peerId = localStorage.getItem('sb_p2p_peer_id') || '';
-      if (!peerId) {
-        peerId = 'sb_w_' + Math.random().toString(16).slice(2, 10);
-        localStorage.setItem('sb_p2p_peer_id', peerId);
+      const rawAccount = localStorage.getItem('sb_student_account');
+      if (rawAccount) {
+        const acc = JSON.parse(rawAccount) as { username?: string; name?: string; room?: string };
+        const uname = normalizeUsername(acc.username || '');
+        if (uname.length >= 2) {
+          this.loadStudentSession(uname, (acc.name || uname).trim().slice(0, 32), normalizeP2PRoom(acc.room || savedRoom));
+        }
       }
 
-      const rawSelf = localStorage.getItem('sb_p2p_self');
-      if (rawSelf) {
-        const parsed = JSON.parse(rawSelf) as Partial<P2PPeerEntry>;
-        const name = (parsed.name || 'Student').trim().slice(0, 32) || 'Student';
-        this.selfNameDraft.set(name);
-        this.selfProfile.set({
-          id: peerId,
-          name,
-          quizPoints: Math.max(0, Number(parsed.quizPoints) || 0),
-          bestQuizPercent: Math.min(100, Math.max(0, Number(parsed.bestQuizPercent) || 0)),
-          chaptersMastered: Math.max(0, Number(parsed.chaptersMastered) || 0),
-          longestStreak: Math.max(1, Number(parsed.longestStreak) || 1),
-          source: 'web',
-          updatedAt: Date.now(),
-          isSelf: true
-        });
-      } else {
-        this.selfProfile.update((p) => ({ ...p, id: peerId }));
-      }
-
-      const rawPeers = localStorage.getItem('sb_p2p_peers_' + savedRoom);
+      const rawPeers = localStorage.getItem('sb_lb_peers_' + this.activeRoom());
       if (rawPeers) {
         const parsedPeers = JSON.parse(rawPeers) as Record<string, P2PPeerEntry>;
         if (parsedPeers && typeof parsedPeers === 'object') {
@@ -1578,32 +1665,150 @@ export class App implements OnInit, OnDestroy {
     this.connectP2PMesh();
   }
 
-  private persistSelfProfile(): void {
+  private loadStudentSession(username: string, displayName: string, room: string): void {
+    const peerId = studentPeerId(username);
+    this.studentUsername.set(username);
+    this.activeRoom.set(room);
+    this.roomDraft.set(room);
+    this.appProgressSynced.set(false);
+
+    let savedStats: Partial<P2PPeerEntry> = {};
     try {
-      localStorage.setItem('sb_p2p_self', JSON.stringify(this.selfProfile()));
+      const raw = localStorage.getItem('sb_student_progress_' + username);
+      if (raw) savedStats = JSON.parse(raw) as Partial<P2PPeerEntry>;
+    } catch {}
+
+    const existingRemote = this.remotePeers()[peerId];
+    const qp = Math.max(Number(savedStats.quizPoints) || 0, existingRemote?.quizPoints || 0);
+    const bp = Math.max(Number(savedStats.bestQuizPercent) || 0, existingRemote?.bestQuizPercent || 0);
+    const cm = Math.max(Number(savedStats.chaptersMastered) || 0, existingRemote?.chaptersMastered || 0);
+    const ls = Math.max(Number(savedStats.longestStreak) || 1, existingRemote?.longestStreak || 1);
+    if (existingRemote && existingRemote.source === 'app') {
+      this.appProgressSynced.set(true);
+    }
+
+    this.selfProfile.set({
+      id: peerId,
+      name: displayName || existingRemote?.name || username,
+      quizPoints: qp,
+      bestQuizPercent: Math.min(100, bp),
+      chaptersMastered: cm,
+      longestStreak: ls,
+      source: 'web',
+      updatedAt: Date.now(),
+      isSelf: true
+    });
+    this.persistSelfProfile();
+  }
+
+  private persistSelfProfile(): void {
+    if (!this.isSignedIn()) return;
+    try {
+      const uname = this.studentUsername();
+      localStorage.setItem('sb_student_account', JSON.stringify({
+        username: uname,
+        name: this.selfProfile().name,
+        room: this.activeRoom()
+      }));
+      localStorage.setItem('sb_student_progress_' + uname, JSON.stringify(this.selfProfile()));
     } catch {}
   }
 
   private persistRemotePeers(): void {
     try {
-      localStorage.setItem('sb_p2p_peers_' + this.activeRoom(), JSON.stringify(this.remotePeers()));
+      localStorage.setItem('sb_lb_peers_' + this.activeRoom(), JSON.stringify(this.remotePeers()));
     } catch {}
   }
 
-  onNameInput(event: Event): void {
-    this.selfNameDraft.set((event.target as HTMLInputElement).value);
+  openLoginModal(): void {
+    this.loginError.set('');
+    this.loginNameDraft.set(this.isSignedIn() ? this.selfProfile().name : '');
+    this.loginUsernameDraft.set(this.isSignedIn() ? this.studentUsername() : '');
+    this.loginRoomDraft.set(this.activeRoom());
+    this.showLoginModal.set(true);
   }
 
-  saveSelfName(): void {
-    const clean = this.selfNameDraft().trim().slice(0, 32) || 'Student';
-    this.selfNameDraft.set(clean);
-    this.selfProfile.update((p) => ({ ...p, name: clean, updatedAt: Date.now() }));
-    this.persistSelfProfile();
-    this.publishSelfToP2P();
-    this.showToast(`Profile updated & broadcast as ${clean}.`);
+  closeLoginModal(): void {
+    this.showLoginModal.set(false);
+    this.loginError.set('');
+  }
+
+  onLoginNameInput(event: Event): void {
+    this.loginNameDraft.set((event.target as HTMLInputElement).value);
+  }
+
+  onLoginUsernameInput(event: Event): void {
+    this.loginUsernameDraft.set((event.target as HTMLInputElement).value.toLowerCase());
+  }
+
+  onLoginRoomInput(event: Event): void {
+    this.loginRoomDraft.set((event.target as HTMLInputElement).value.toUpperCase());
+  }
+
+  submitStudentLogin(): void {
+    const cleanName = this.loginNameDraft().trim().slice(0, 32);
+    const cleanUname = normalizeUsername(this.loginUsernameDraft());
+    const nextRoom = normalizeP2PRoom(this.loginRoomDraft());
+    if (cleanName.length < 2) {
+      this.loginError.set('Please enter your name (at least 2 characters).');
+      return;
+    }
+    if (cleanUname.length < 3) {
+      this.loginError.set('Please enter a username (at least 3 letters or numbers).');
+      return;
+    }
+
+    const roomChanged = nextRoom !== this.activeRoom();
+    this.loadStudentSession(cleanUname, cleanName, nextRoom);
+    try {
+      localStorage.setItem('sb_class_room', nextRoom);
+    } catch {}
+    this.showLoginModal.set(false);
+    this.loginError.set('');
+
+    if (roomChanged) {
+      try {
+        const cached = localStorage.getItem('sb_lb_peers_' + nextRoom);
+        this.remotePeers.set(cached ? (JSON.parse(cached) as Record<string, P2PPeerEntry>) : {});
+      } catch {
+        this.remotePeers.set({});
+      }
+      this.p2pRelayIdx = 0;
+      this.connectP2PMesh();
+    } else if (this.liveState() === 'connected') {
+      this.schedulePublishAfterFetch();
+    } else {
+      this.p2pRelayIdx = 0;
+      this.connectP2PMesh();
+    }
+    this.showToast(`Signed in as ${cleanName} (@${cleanUname}).`);
+  }
+
+  signOutStudent(): void {
+    try {
+      localStorage.removeItem('sb_student_account');
+    } catch {}
+    this.studentUsername.set('');
+    this.appProgressSynced.set(false);
+    this.selfProfile.set({
+      id: '',
+      name: 'Student',
+      quizPoints: 0,
+      bestQuizPercent: 0,
+      chaptersMastered: 0,
+      longestStreak: 1,
+      source: 'web',
+      updatedAt: Date.now(),
+      isSelf: true
+    });
+    this.showToast('Signed out.');
   }
 
   logChapterMastered(): void {
+    if (!this.isSignedIn()) {
+      this.openLoginModal();
+      return;
+    }
     this.selfProfile.update((p) => ({
       ...p,
       chaptersMastered: p.chaptersMastered + 1,
@@ -1612,93 +1817,43 @@ export class App implements OnInit, OnDestroy {
     }));
     this.persistSelfProfile();
     this.publishSelfToP2P();
-    this.showToast('+1 Chapter Mastered synced to P2P Leaderboard.');
+    this.showToast('+1 Chapter Mastered updated on your leaderboard.');
   }
 
   onRoomInput(event: Event): void {
     this.roomDraft.set((event.target as HTMLInputElement).value.toUpperCase());
   }
 
-  joinP2PRoom(): void {
+  joinClassGroup(): void {
     const nextRoom = normalizeP2PRoom(this.roomDraft());
     this.roomDraft.set(nextRoom);
     this.activeRoom.set(nextRoom);
+    this.loginRoomDraft.set(nextRoom);
     try {
-      localStorage.setItem('sb_p2p_room', nextRoom);
-      const cached = localStorage.getItem('sb_p2p_peers_' + nextRoom);
+      localStorage.setItem('sb_class_room', nextRoom);
+      if (this.isSignedIn()) this.persistSelfProfile();
+      const cached = localStorage.getItem('sb_lb_peers_' + nextRoom);
       this.remotePeers.set(cached ? (JSON.parse(cached) as Record<string, P2PPeerEntry>) : {});
     } catch {
       this.remotePeers.set({});
     }
     this.p2pRelayIdx = 0;
     this.connectP2PMesh();
-    this.showToast(`Joined P2P room ${nextRoom}.`);
-  }
-
-  syncP2PNow(): void {
-    if (this.p2pWs && this.p2pWs.readyState === WebSocket.OPEN && this.p2pState() === 'connected') {
-      this.publishSelfToP2P();
-      this.showToast(`Score broadcast to room ${this.activeRoom()}.`);
-    } else {
-      this.p2pRelayIdx = 0;
-      this.connectP2PMesh();
-      this.showToast(`Reconnecting to P2P room ${this.activeRoom()}...`);
-    }
+    this.showToast(`Switched to group ${nextRoom}.`);
   }
 
   setLeaderboardSort(mode: LeaderboardSortMode): void {
     this.leaderboardSort.set(mode);
   }
 
-  onSb2Input(event: Event): void {
-    this.sb2Input.set((event.target as HTMLInputElement).value);
-  }
-
-  copyMySb2Code(): void {
-    const me = this.selfProfile();
-    const safeName = (me.name || 'Student').replace(/\|/g, ' ');
-    const code = `SB2|${safeName}|${me.quizPoints}|${me.bestQuizPercent}|${me.chaptersMastered}|${me.longestStreak}`;
-    this.copyText(code, 'SB2 offline code copied — paste in StudyBuddy app.');
-  }
-
-  importSb2Code(): void {
-    const raw = this.sb2Input().trim();
-    const line = raw.split(/\r?\n/).find((l) => l.trim().startsWith('SB2|'))?.trim() || raw;
-    const parts = line.split('|');
-    if (parts.length < 6 || parts[0] !== 'SB2') {
-      this.showToast('Invalid SB2 code. Format: SB2|Name|QuizPts|Best%|Mastered|Streak');
-      return;
-    }
-    const name = parts[1].trim().slice(0, 32);
-    const quizPoints = Number.parseInt(parts[2], 10);
-    const bestQuizPercent = Number.parseInt(parts[3], 10);
-    const chaptersMastered = Number.parseInt(parts[4], 10);
-    const longestStreak = Number.parseInt(parts[5], 10);
-    if (!name || Number.isNaN(quizPoints) || Number.isNaN(bestQuizPercent) || Number.isNaN(chaptersMastered) || Number.isNaN(longestStreak)) {
-      this.showToast('Invalid SB2 code numbers.');
-      return;
-    }
-    const id = 'code_' + name.toLowerCase().replace(/[^a-z0-9]+/g, '_');
-    const entry: P2PPeerEntry = {
-      id,
-      name,
-      quizPoints: Math.max(0, quizPoints),
-      bestQuizPercent: Math.min(100, Math.max(0, bestQuizPercent)),
-      chaptersMastered: Math.max(0, chaptersMastered),
-      longestStreak: Math.max(0, longestStreak),
-      source: 'code',
-      updatedAt: Date.now()
-    };
-    this.remotePeers.update((map) => ({ ...map, [id]: entry }));
-    this.persistRemotePeers();
-    this.sb2Input.set('');
-    this.showToast(`Added ${name} via offline SB2 code.`);
-  }
-
   private closeP2PSocket(): void {
     if (this.p2pPingTimer) {
       clearInterval(this.p2pPingTimer);
       this.p2pPingTimer = null;
+    }
+    if (this.p2pPublishDelayTimer) {
+      clearTimeout(this.p2pPublishDelayTimer);
+      this.p2pPublishDelayTimer = null;
     }
     if (this.p2pWs) {
       try {
@@ -1711,16 +1866,25 @@ export class App implements OnInit, OnDestroy {
     }
   }
 
+  private schedulePublishAfterFetch(): void {
+    if (!this.isSignedIn()) return;
+    if (this.p2pPublishDelayTimer) clearTimeout(this.p2pPublishDelayTimer);
+    this.p2pPublishDelayTimer = setTimeout(() => {
+      if (this.isSignedIn()) {
+        this.publishSelfToP2P();
+      }
+    }, 1200);
+  }
+
   private connectP2PMesh(): void {
     if (typeof WebSocket === 'undefined') {
-      this.p2pState.set('error');
+      this.liveState.set('error');
       return;
     }
     this.closeP2PSocket();
     const relay = P2P_RELAYS[this.p2pRelayIdx % P2P_RELAYS.length];
     const room = this.activeRoom();
-    this.p2pRelayLabel.set(relay.label);
-    this.p2pState.set('connecting');
+    this.liveState.set('connecting');
 
     try {
       const ws = new WebSocket(relay.url, ['mqtt']);
@@ -1728,7 +1892,7 @@ export class App implements OnInit, OnDestroy {
       this.p2pWs = ws;
 
       ws.onopen = () => {
-        const cid = 'sb_web_' + this.selfProfile().id.slice(0, 10) + '_' + (Date.now() % 10000);
+        const cid = 'sb_web_' + (this.studentUsername() || 'guest').slice(0, 10) + '_' + (Date.now() % 10000);
         ws.send(mqttBuildConnect(cid, 45));
       };
 
@@ -1738,9 +1902,9 @@ export class App implements OnInit, OnDestroy {
         for (const pkt of packets) {
           if (pkt.type === 'connack') {
             if (pkt.rc === 0) {
-              this.p2pState.set('connected');
+              this.liveState.set('connected');
               ws.send(mqttBuildSubscribe(`${P2P_TOPIC_PREFIX}/${room}/peers/+`, 1));
-              this.publishSelfToP2P();
+              this.schedulePublishAfterFetch();
               if (this.p2pPingTimer) clearInterval(this.p2pPingTimer);
               this.p2pPingTimer = setInterval(() => {
                 if (this.p2pWs && this.p2pWs.readyState === WebSocket.OPEN) {
@@ -1761,8 +1925,8 @@ export class App implements OnInit, OnDestroy {
       };
 
       ws.onclose = () => {
-        if (this.p2pWs === ws && this.p2pState() === 'connected') {
-          this.p2pState.set('offline');
+        if (this.p2pWs === ws && this.liveState() === 'connected') {
+          this.liveState.set('offline');
         }
       };
     } catch {
@@ -1776,14 +1940,16 @@ export class App implements OnInit, OnDestroy {
       this.p2pRelayIdx++;
       this.connectP2PMesh();
     } else {
-      this.p2pState.set('error');
+      this.liveState.set('error');
     }
   }
 
   private publishSelfToP2P(): void {
+    if (!this.isSignedIn()) return;
     const ws = this.p2pWs;
-    if (!ws || ws.readyState !== WebSocket.OPEN || this.p2pState() !== 'connected') return;
+    if (!ws || ws.readyState !== WebSocket.OPEN || this.liveState() !== 'connected') return;
     const me = this.selfProfile();
+    if (!me.id) return;
     const topic = `${P2P_TOPIC_PREFIX}/${this.activeRoom()}/peers/${me.id}`;
     const payload = JSON.stringify({
       v: 1,
@@ -1804,9 +1970,10 @@ export class App implements OnInit, OnDestroy {
       const d = JSON.parse(rawJson) as {
         id?: string; n?: string; qp?: number; bp?: number; cm?: number; ls?: number; src?: string; ts?: number;
       };
-      if (!d || !d.id || !d.n || d.id === this.selfProfile().id) return;
+      if (!d || !d.id || !d.n) return;
+      const incomingId = String(d.id).slice(0, 32);
       const entry: P2PPeerEntry = {
-        id: String(d.id).slice(0, 32),
+        id: incomingId,
         name: String(d.n).trim().slice(0, 32),
         quizPoints: Math.max(0, Number(d.qp) || 0),
         bestQuizPercent: Math.min(100, Math.max(0, Number(d.bp) || 0)),
@@ -1815,6 +1982,31 @@ export class App implements OnInit, OnDestroy {
         source: d.src === 'app' ? 'app' : 'web',
         updatedAt: Number(d.ts) || Date.now()
       };
+
+      if (this.isSignedIn() && incomingId === this.selfProfile().id) {
+        const cur = this.selfProfile();
+        const mergedQp = Math.max(cur.quizPoints, entry.quizPoints);
+        const mergedBp = Math.max(cur.bestQuizPercent, entry.bestQuizPercent);
+        const mergedCm = Math.max(cur.chaptersMastered, entry.chaptersMastered);
+        const mergedLs = Math.max(cur.longestStreak, entry.longestStreak);
+        const improved = mergedQp > cur.quizPoints || mergedBp > cur.bestQuizPercent || mergedCm > cur.chaptersMastered || mergedLs > cur.longestStreak;
+        if (entry.source === 'app') {
+          this.appProgressSynced.set(true);
+        }
+        if (improved) {
+          this.selfProfile.set({
+            ...cur,
+            quizPoints: mergedQp,
+            bestQuizPercent: mergedBp,
+            chaptersMastered: mergedCm,
+            longestStreak: mergedLs,
+            updatedAt: Date.now()
+          });
+          this.persistSelfProfile();
+        }
+        return;
+      }
+
       this.remotePeers.update((map) => {
         const prev = map[entry.id];
         if (prev && prev.updatedAt > entry.updatedAt) return map;
