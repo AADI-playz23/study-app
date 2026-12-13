@@ -4,7 +4,7 @@ on:
   push:
     branches: ["main"]
     paths:
-      - "*.zip"
+      - "*APK*.zip"
       - "releases/*.zip"
       - "apk/*.zip"
   workflow_dispatch:
@@ -13,13 +13,13 @@ permissions:
   contents: write
 
 jobs:
-  publish-all-apk-releases:
+  publish-new-apk-releases:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract & Publish All APK Zip Releases
+      - name: Extract & Publish Only New APK Zip Releases
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
@@ -32,12 +32,35 @@ jobs:
             exit 0
           fi
 
-          TOTAL=${#ZIPS[@]}
-          COUNT=0
+          # Determine the highest version tag across all APK zips so only the newest gets the Latest badge
+          HIGHEST_TAG=""
+          for Z in "${ZIPS[@]}"; do
+            T=$(basename "$Z" | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+' | head -n 1 || true)
+            if [ -n "$T" ]; then
+              HIGHEST_TAG="$T"
+            fi
+          done
 
+          COUNT=0
           for ZIP_FILE in "${ZIPS[@]}"; do
             COUNT=$((COUNT + 1))
             BASENAME=$(basename "$ZIP_FILE")
+
+            # Check version tag BEFORE extracting so already-released versions are skipped immediately
+            TAG=$(echo "$BASENAME" | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+' | head -n 1 || true)
+            if [ -z "$TAG" ]; then
+              APK_INSIDE=$(unzip -Z1 "$ZIP_FILE" 2>/dev/null | grep -iE '\.apk$' | head -n 1 || true)
+              TAG=$(basename "${APK_INSIDE:-}" | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+' | head -n 1 || true)
+            fi
+            if [ -z "$TAG" ]; then
+              TAG="v$(date +'%Y.%m.%d')-${COUNT}"
+            fi
+
+            if gh release view "$TAG" >/dev/null 2>&1; then
+              echo "Skipping $BASENAME — release $TAG already exists."
+              continue
+            fi
+
             TMPDIR="extracted_${COUNT}"
             rm -rf "$TMPDIR" && mkdir -p "$TMPDIR"
             unzip -o -q "$ZIP_FILE" -d "$TMPDIR" || continue
@@ -45,32 +68,23 @@ jobs:
             APK_FILE=$(find "$TMPDIR" -type f -name "*.apk" | head -n 1 || true)
             if [ -z "$APK_FILE" ]; then
               echo "Skipping $BASENAME (no .apk inside)"
+              rm -rf "$TMPDIR"
               continue
             fi
 
-            TAG=$(echo "$BASENAME" | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+' | head -n 1 || true)
-            if [ -z "$TAG" ]; then
-              TAG=$(basename "$APK_FILE" | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+' | head -n 1 || true)
-            fi
-            if [ -z "$TAG" ]; then
-              TAG="v$(date +'%Y.%m.%d')-${COUNT}"
-            fi
-
             IS_LATEST="false"
-            if [ "$COUNT" -eq "$TOTAL" ]; then
+            if [ -z "$HIGHEST_TAG" ] || [ "$TAG" = "$HIGHEST_TAG" ]; then
               IS_LATEST="true"
             fi
 
             APK_NAME=$(basename "$APK_FILE")
             NOTES="Automated release of **StudyBuddy $TAG** (CBSE Class 10 Offline Study App). Direct Android APK: \`$APK_NAME\`."
 
-            if gh release view "$TAG" >/dev/null 2>&1; then
-              gh release upload "$TAG" "$APK_FILE" "$ZIP_FILE" --clobber
-              gh release edit "$TAG" --latest="$IS_LATEST"
-            else
-              gh release create "$TAG" "$APK_FILE" "$ZIP_FILE" \
-                --title "StudyBuddy $TAG" \
-                --notes "$NOTES" \
-                --latest="$IS_LATEST"
-            fi
+            echo "Creating new release $TAG (latest=$IS_LATEST)..."
+            gh release create "$TAG" "$APK_FILE" "$ZIP_FILE" \
+              --title "StudyBuddy $TAG" \
+              --notes "$NOTES" \
+              --latest="$IS_LATEST"
+
+            rm -rf "$TMPDIR"
           done
