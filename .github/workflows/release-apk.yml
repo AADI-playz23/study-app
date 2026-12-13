@@ -1,0 +1,88 @@
+name: Auto-Extract APK Zip & Publish GitHub Release
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "StudyBuddy-*-APK.zip"
+      - "releases/*.zip"
+      - "apk/*.zip"
+  workflow_dispatch:
+    inputs:
+      zip_path:
+        description: "Optional path to APK zip file (leave blank to auto-detect newest)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  publish-apk-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Locate & Extract APK Zip
+        id: extract
+        shell: bash
+        run: |
+          set -euo pipefail
+          ZIP_FILE="${{ github.event.inputs.zip_path }}"
+          if [ -z "$ZIP_FILE" ]; then
+            ZIP_FILE=$(find . -maxdepth 2 -type f \( -name "StudyBuddy-*-APK.zip" -o -path "./releases/*.zip" -o -path "./apk/*.zip" \) -printf "%T@ %p\n" | sort -rn | head -n 1 | cut -d' ' -f2-)
+          fi
+          if [ -z "$ZIP_FILE" ] || [ ! -f "$ZIP_FILE" ]; then
+            echo "No APK zip file found to release."
+            exit 1
+          fi
+          echo "Found zip: $ZIP_FILE"
+          mkdir -p extracted_apk
+          unzip -o "$ZIP_FILE" -d extracted_apk
+          APK_FILE=$(find extracted_apk -type f -name "*.apk" | head -n 1)
+          if [ -z "$APK_FILE" ]; then
+            echo "Error: No .apk file found inside $ZIP_FILE"
+            exit 1
+          fi
+
+          # Parse version tag (e.g. v2.2.0) from zip or apk filename, fallback to date tag
+          BASENAME=$(basename "$ZIP_FILE")
+          TAG=$(echo "$BASENAME" | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+' | head -n 1 || true)
+          if [ -z "$TAG" ]; then
+            TAG=$(basename "$APK_FILE" | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+' | head -n 1 || true)
+          fi
+          if [ -z "$TAG" ]; then
+            TAG="v$(date +'%Y.%m.%d-%H%M')"
+          fi
+
+          echo "zip_file=$ZIP_FILE" >> "$GITHUB_OUTPUT"
+          echo "apk_file=$APK_FILE" >> "$GITHUB_OUTPUT"
+          echo "apk_name=$(basename "$APK_FILE")" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Create or Update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="${{ steps.extract.outputs.tag }}"
+          APK_FILE="${{ steps.extract.outputs.apk_file }}"
+          ZIP_FILE="${{ steps.extract.outputs.zip_file }}"
+          APK_NAME="${{ steps.extract.outputs.apk_name }}"
+
+          NOTES="Automated release of **StudyBuddy $TAG** (CBSE Class 10 Offline Study App).
+
+          - **Direct Android APK**: \`$APK_NAME\`
+          - **Features**: 237 CBSE Class 10 PDFs across 11 subjects, Daily & Weekly Offline Tests (112 MCQs), Live P2P Leaderboard (App ↔ Website), Focus Timer & 60 Flashcards."
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK_FILE" "$ZIP_FILE" --clobber
+            gh release edit "$TAG" --latest --notes "$NOTES"
+          else
+            gh release create "$TAG" "$APK_FILE" "$ZIP_FILE" \
+              --title "StudyBuddy $TAG" \
+              --notes "$NOTES" \
+              --latest
+          fi

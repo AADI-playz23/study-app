@@ -27,7 +27,7 @@ jobs:
           node-version: 22
 
       - name: Install dependencies
-        run: npm ci || npm install
+        run: npm install --no-audit --no-fund
 
       - name: Build Angular production bundle for GitHub Pages
         run: npx ng build --configuration production --base-href /study-app/
