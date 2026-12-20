@@ -30,7 +30,7 @@ interface P2PPeerEntry {
   bestQuizPercent: number;
   chaptersMastered: number;
   longestStreak: number;
-  source: 'app' | 'web' | 'code';
+  source: 'app' | 'win' | 'web' | 'code';
   updatedAt: number;
   isSelf?: boolean;
 }
