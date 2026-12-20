@@ -1,0 +1,288 @@
+{
+  "date": "2026-12-20",
+  "generatedAt": "2026-12-20T19:42:44+05:30",
+  "title": "CBSE Class 10 Daily Quiz — 2026-12-20",
+  "count": 20,
+  "questions": [
+    {
+      "id": "dq_2026-12-20_01",
+      "subject": "Science",
+      "chapter": "Carbon and Its Compounds",
+      "question": "What is the molecular formula of Pentane (an alkane with 5 carbon atoms)?",
+      "options": [
+        "C5H10",
+        "C5H12",
+        "C5H8",
+        "C5H14"
+      ],
+      "correctIndex": 1,
+      "explanation": "Alkanes follow CₙH₂ₙ₊₂. For n = 5, H = 2(5) + 2 = 12 ⇒ C5H12."
+    },
+    {
+      "id": "dq_2026-12-20_02",
+      "subject": "Science",
+      "chapter": "Control and Coordination",
+      "question": "Which plant hormone promotes cell division rapidly in fruits and seeds?",
+      "options": [
+        "Ethylene",
+        "Cytokinin",
+        "Abscisic acid",
+        "Auxin"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cytokinins stimulate cell division; abscisic acid inhibits growth."
+    },
+    {
+      "id": "dq_2026-12-20_03",
+      "subject": "Social Science",
+      "chapter": "Nationalism in India",
+      "question": "In which year did Mahatma Gandhi lead the Dandi Salt March?",
+      "options": [
+        "1920",
+        "1919",
+        "1930",
+        "1942"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Salt March began on 12 March 1930 from Sabarmati Ashram to Dandi."
+    },
+    {
+      "id": "dq_2026-12-20_04",
+      "subject": "Mathematics",
+      "chapter": "Statistics",
+      "question": "In a moderately skewed distribution, if Mean = 37 and Median = 35, find Mode using the empirical formula:",
+      "options": [
+        "31",
+        "33",
+        "33",
+        "29"
+      ],
+      "correctIndex": 0,
+      "explanation": "Mode = 3(Median) − 2(Mean) = 3(35) − 2(37) = 31."
+    },
+    {
+      "id": "dq_2026-12-20_05",
+      "subject": "Science",
+      "chapter": "Electricity",
+      "question": "An electric appliance operates at 220 V and draws a current of 2 A. What is its power rating?",
+      "options": [
+        "110 W",
+        "880 W",
+        "440 W",
+        "222 W"
+      ],
+      "correctIndex": 2,
+      "explanation": "Electric Power P = V × I = 220 V × 2 A = 440 W."
+    },
+    {
+      "id": "dq_2026-12-20_06",
+      "subject": "Science",
+      "chapter": "General Science",
+      "question": "Which of these is a type of stretch/deep tendon reflex?",
+      "options": [
+        "Ankle jerk reflex",
+        "Gag reflex",
+        "Pupillary light reflex",
+        "Scratch reflex"
+      ],
+      "correctIndex": 0,
+      "explanation": "Correct answer: Ankle jerk reflex."
+    },
+    {
+      "id": "dq_2026-12-20_07",
+      "subject": "Mathematics",
+      "chapter": "Real Numbers",
+      "question": "If HCF(45, 105) = 15, what is LCM(45, 105)?",
+      "options": [
+        "4725",
+        "330",
+        "300",
+        "315"
+      ],
+      "correctIndex": 3,
+      "explanation": "LCM = (45 × 105) / 15 = 315."
+    },
+    {
+      "id": "dq_2026-12-20_08",
+      "subject": "Artificial Intelligence",
+      "chapter": "NLP",
+      "question": "In Natural Language Processing, converting 'studies' to its dictionary root 'study' is called:",
+      "options": [
+        "Stopword filtering",
+        "Tokenisation",
+        "Lemmatisation",
+        "Stemming"
+      ],
+      "correctIndex": 2,
+      "explanation": "Lemmatisation maps words to meaningful dictionary base forms."
+    },
+    {
+      "id": "dq_2026-12-20_09",
+      "subject": "Mathematics",
+      "chapter": "Arithmetic Progressions",
+      "question": "Find the 18th term of the AP: 7, 9, 11, ...",
+      "options": [
+        "39",
+        "43",
+        "45",
+        "41"
+      ],
+      "correctIndex": 3,
+      "explanation": "aₙ = a + (n − 1)d = 7 + (18 − 1)×2 = 41."
+    },
+    {
+      "id": "dq_2026-12-20_10",
+      "subject": "Mathematics",
+      "chapter": "Probability",
+      "question": "A bag contains 8 red, 6 blue, and 4 green balls. One ball is drawn at random. What is the probability of getting a red ball?",
+      "options": [
+        "8/10",
+        "2/9",
+        "4/9",
+        "1/3"
+      ],
+      "correctIndex": 2,
+      "explanation": "Total balls = 8 + 6 + 4 = 18. P(red) = 8/18 = 4/9."
+    },
+    {
+      "id": "dq_2026-12-20_11",
+      "subject": "Mathematics",
+      "chapter": "Coordinate Geometry",
+      "question": "What is the distance of the point P(6, 8) from the origin O(0, 0)?",
+      "options": [
+        "12 units",
+        "8 units",
+        "10 units",
+        "14 units"
+      ],
+      "correctIndex": 2,
+      "explanation": "Distance = √((6)² + (8)²) = √(36 + 64) = √100 = 10 units."
+    },
+    {
+      "id": "dq_2026-12-20_12",
+      "subject": "English",
+      "chapter": "First Flight",
+      "question": "In 'A Letter to God', how many pesos did Lencho ask God to send him?",
+      "options": [
+        "70 pesos",
+        "50 pesos",
+        "100 pesos",
+        "30 pesos"
+      ],
+      "correctIndex": 2,
+      "explanation": "Lencho requested 100 pesos and received 70 pesos collected by the postmaster."
+    },
+    {
+      "id": "dq_2026-12-20_13",
+      "subject": "Science",
+      "chapter": "General Science",
+      "question": "What is the chemical formula for ammonia?",
+      "options": [
+        "CO2",
+        "NH3",
+        "CH4",
+        "NO3"
+      ],
+      "correctIndex": 1,
+      "explanation": "Correct answer: NH3."
+    },
+    {
+      "id": "dq_2026-12-20_14",
+      "subject": "Mathematics",
+      "chapter": "Quadratic Equations",
+      "question": "If the quadratic equation kx² − 32x + 4 = 0 has two real and equal roots, find the value of k:",
+      "options": [
+        "62",
+        "64",
+        "128",
+        "66"
+      ],
+      "correctIndex": 1,
+      "explanation": "For equal roots, D = b² − 4ac = 0 ⇒ (32)² − 4(k)(4) = 0 ⇒ k = 1024/16 = 64."
+    },
+    {
+      "id": "dq_2026-12-20_15",
+      "subject": "Science",
+      "chapter": "General Science",
+      "question": "Which color cannot be produced in Roses, even through genetic alteration?",
+      "options": [
+        "Brown",
+        "Black",
+        "Orange",
+        "Blue"
+      ],
+      "correctIndex": 3,
+      "explanation": "Correct answer: Blue."
+    },
+    {
+      "id": "dq_2026-12-20_16",
+      "subject": "Social Science",
+      "chapter": "Resources & Development",
+      "question": "Which soil is also known as Regur soil and is ideal for cotton cultivation?",
+      "options": [
+        "Black soil",
+        "Alluvial soil",
+        "Arid soil",
+        "Laterite soil"
+      ],
+      "correctIndex": 0,
+      "explanation": "Black (Regur) soil retains moisture well and is ideal for cotton in the Deccan plateau."
+    },
+    {
+      "id": "dq_2026-12-20_17",
+      "subject": "Science",
+      "chapter": "Electricity",
+      "question": "Two resistors of 12 Ω and 6 Ω are connected in parallel. What is their equivalent resistance?",
+      "options": [
+        "9 Ω",
+        "18 Ω",
+        "4 Ω",
+        "6 Ω"
+      ],
+      "correctIndex": 2,
+      "explanation": "1/Rp = 1/12 + 1/6 ⇒ Rp = (12×6)/(12+6) = 4 Ω."
+    },
+    {
+      "id": "dq_2026-12-20_18",
+      "subject": "Science",
+      "chapter": "General Science",
+      "question": "How many degrees Fahrenheit is 100 degrees Celsius?",
+      "options": [
+        "100",
+        "212",
+        "326",
+        "451"
+      ],
+      "correctIndex": 1,
+      "explanation": "Correct answer: 212."
+    },
+    {
+      "id": "dq_2026-12-20_19",
+      "subject": "Social Science",
+      "chapter": "Sectors of Indian Economy",
+      "question": "Which sector contributes the largest share to India's GDP today?",
+      "options": [
+        "Primary sector",
+        "Secondary sector",
+        "Unorganised farming",
+        "Tertiary (Service) sector"
+      ],
+      "correctIndex": 3,
+      "explanation": "The tertiary/service sector is the largest contributor to India's GDP."
+    },
+    {
+      "id": "dq_2026-12-20_20",
+      "subject": "Science",
+      "chapter": "Light – Reflection & Refraction",
+      "question": "What is the power of a convex lens whose focal length is 20 cm?",
+      "options": [
+        "10 D",
+        "0.2 D",
+        "+5 D",
+        "-5 D"
+      ],
+      "correctIndex": 2,
+      "explanation": "f = 20 cm = 0.2 m. Power P = 1/f = +5 D."
+    }
+  ]
+}
