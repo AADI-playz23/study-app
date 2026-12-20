@@ -1,63 +1,56 @@
 {
-  "updated": "20 Dec 2026",
+  "updated": "13 Dec 2026",
   "source": "https://www.cbse.gov.in/cbsenew/cbse.html",
   "datesheetUrl": "https://www.cbse.gov.in/cbsenew/documents/Datesheet_ClassX%20_XII_2027_Main_06112026.pdf",
   "items": [
     {
-      "date": "20 Dec 2026",
-      "tag": "CIRCULAR",
-      "title": "Press Release : CBSE successfully conducts the 22nd Edition of Central Teacher Eligibility Test (CTET)",
-      "summary": "Official circular published on cbse.gov.in. Tap to open the original PDF document.",
-      "url": "https://www.cbse.gov.in/cbsenew/documents/CTET_Press_Release_13122026.pdf"
-    },
-    {
-      "date": "20 Dec 2026",
+      "date": "10 Dec 2026",
       "tag": "ATTENDANCE",
-      "title": "Strict Compliance with Attendance requirements under the CBSE Examination Bye-Laws For Board Examinations 2026–2027 – Reg.",
-      "summary": "Official circular published on cbse.gov.in. Tap to open the original PDF document.",
+      "title": "Strict Compliance with 75% Attendance Requirements for Board Exams 2026–27",
+      "summary": "Minimum 75% attendance is mandatory for Class X & XII Board eligibility; up to 25% condonation only for documented medical or national sports exigencies.",
       "url": "https://www.cbse.gov.in/cbsenew/documents/Strict_Compliance_attendance_10122026.pdf"
     },
     {
-      "date": "20 Dec 2026",
-      "tag": "CIRCULAR",
-      "title": "Provisions For Students Participating In National/International Sports Events And International Olympiads – Reg.",
-      "summary": "Official circular published on cbse.gov.in. Tap to open the original PDF document.",
+      "date": "10 Dec 2026",
+      "tag": "SPORTS & OLYMPIADS",
+      "title": "Special Exam Provisions for National/International Sports & Olympiad Students",
+      "summary": "CBSE circular detailing special examination arrangements for Class X & XII students representing India in recognized sports events and international Olympiads.",
       "url": "https://www.cbse.gov.in/cbsenew/documents/Provisions_students_participating_10122026.pdf"
     },
     {
-      "date": "20 Dec 2026",
-      "tag": "CIRCULAR",
-      "title": "Introduction of “Open House Affiliation Meeting (OHAM)” for Single-Window Redressal of Affiliation-Related matters — reg.",
-      "summary": "Official circular published on cbse.gov.in. Tap to open the original PDF document.",
-      "url": "https://www.cbse.gov.in/cbsenew/documents/Open_House_Affiliation_Meeting_08122026.pdf"
-    },
-    {
-      "date": "20 Dec 2026",
+      "date": "07 Dec 2026",
       "tag": "PRACTICALS",
-      "title": "Guidelines and Standard Operating Procedure (SOP) for Conduct of Practical Examinations/Project Work/Internal Assessment – 2027",
-      "summary": "Official circular published on cbse.gov.in. Tap to open the original PDF document.",
+      "title": "Guidelines & SOP for Practical Examinations, Project Work & Internal Assessment 2027",
+      "summary": "Official standard operating procedure for schools and students covering Class X internal assessments, practical marks upload, and verification timelines.",
       "url": "https://www.cbse.gov.in/cbsenew/documents/Guidelines_SOP_Conduct_Practical_Examinations_07122026.pdf"
     },
     {
-      "date": "20 Dec 2026",
-      "tag": "CIRCULAR",
-      "title": "Prior Intimation and Preparatory Measures for Registration of Students in Classes IX and XI for the Academic Session 2026-27 - Reg.",
-      "summary": "Official circular published on cbse.gov.in. Tap to open the original PDF document.",
-      "url": "https://www.cbse.gov.in/cbsenew/documents/Prior_Intimation_Preparatory_Measures_Registration_07122026.pdf"
-    },
-    {
-      "date": "20 Dec 2026",
-      "tag": "CIRCULAR",
-      "title": "Online portal for aviling exemptions/facilities by CWSN students in examinations - reg.",
-      "summary": "Official circular published on cbse.gov.in. Tap to open the original PDF document.",
+      "date": "04 Dec 2026",
+      "tag": "CWSN PORTAL",
+      "title": "Online Portal for Exemptions & Facilities for CWSN Students in 2027 Exams",
+      "summary": "Schools can submit requests for scribe, extra time, and assistive facilities for Children With Special Needs via the official CBSE portal.",
       "url": "https://www.cbse.gov.in/cbsenew/documents/Online_Portal_Facilities_CWSN_04122026.pdf"
     },
     {
-      "date": "20 Dec 2026",
-      "tag": "CIRCULAR",
-      "title": "Mandatory Installation of CCTV Surveillance Systems in Schools for Eligibility as Examination Centres for CBSE Class X and Class XII Board Examination, 2027 - r",
-      "summary": "Official circular published on cbse.gov.in. Tap to open the original PDF document.",
+      "date": "02 Dec 2026",
+      "tag": "EXAM CENTRES",
+      "title": "Mandatory CCTV Surveillance Systems at All Class X & XII 2027 Exam Centres",
+      "summary": "All CBSE board examination centres must maintain live CCTV coverage and retention backups as per Board integrity guidelines.",
       "url": "https://www.cbse.gov.in/cbsenew/documents/Circular_CCTV_Surveillance_Board_Examination_02122026.pdf"
+    },
+    {
+      "date": "06 Nov 2026",
+      "tag": "DATESHEET",
+      "title": "Official Date Sheet Released for Class X & XII Board Examinations 2027",
+      "summary": "Released 101 days in advance: Class X exams run 16 Feb – 9 Mar 2027 (Maths 17 Feb, Science 22 Feb, IT/AI/CA 24 Feb, English 26 Feb, Hindi 3 Mar, SST 8 Mar).",
+      "url": "https://www.cbse.gov.in/cbsenew/documents/Datesheet_ClassX%20_XII_2027_Main_06112026.pdf"
+    },
+    {
+      "date": "06 Nov 2026",
+      "tag": "MARKING",
+      "title": "Subject-wise Marks Bifurcation for Class X & XII Examinations 2026–27",
+      "summary": "Complete theory vs practical/internal assessment marks split (80+20 for core subjects, 50+50 for IT 402, AI 417, and Computer Applications 165).",
+      "url": "https://www.cbse.gov.in/cbsenew/documents/Circular_Marks_Bifurcation_06112026%20-.pdf"
     }
   ]
 }

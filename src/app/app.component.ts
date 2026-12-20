@@ -38,12 +38,8 @@ interface P2PPeerEntry {
 type LeaderboardSortMode = 'overall' | 'quiz' | 'mastery' | 'streak';
 type P2PState = 'offline' | 'connecting' | 'connected' | 'error';
 
-const P2P_TOPIC_PREFIX = 'studybuddy/cbse10/p2p/v1/rooms';
+const LEADERBOARD_API_URL = 'https://studybuddy-leaderboard.absoracloud.workers.dev';
 const P2P_DEFAULT_ROOM = 'CBSE10-GLOBAL';
-const P2P_RELAYS: { label: string; url: string }[] = [
-  { label: 'EMQX P2P Mesh', url: 'wss://broker.emqx.io:8084/mqtt' },
-  { label: 'HiveMQ P2P Mesh', url: 'wss://broker.hivemq.com:8884/mqtt' }
-];
 interface DatesheetRow {
   isoDate: string;
   dayDate: string;
@@ -228,91 +224,6 @@ function computeOverallXp(e: { quizPoints: number; chaptersMastered: number; lon
   return e.quizPoints + (e.chaptersMastered * 25) + (e.longestStreak * 40);
 }
 
-// Pure-TypeScript MQTT 3.1.1 binary codec (identical wire protocol to StudyBuddy Android v2.3.0)
-const textEnc = new TextEncoder();
-const textDec = new TextDecoder();
-
-function mqttEncodeLength(len: number): number[] {
-  const out: number[] = [];
-  let x = len;
-  do {
-    let b = x % 128;
-    x = Math.floor(x / 128);
-    if (x > 0) b |= 128;
-    out.push(b);
-  } while (x > 0);
-  return out;
-}
-
-function mqttWriteStr(buf: number[], str: string): void {
-  const bytes = textEnc.encode(str);
-  buf.push((bytes.length >> 8) & 0xff, bytes.length & 0xff);
-  for (let i = 0; i < bytes.length; i++) buf.push(bytes[i]);
-}
-
-function mqttBuildConnect(clientId: string, keepAlive = 45): Uint8Array {
-  const body: number[] = [];
-  mqttWriteStr(body, 'MQTT');
-  body.push(0x04, 0x02, (keepAlive >> 8) & 0xff, keepAlive & 0xff);
-  mqttWriteStr(body, clientId);
-  return new Uint8Array([0x10, ...mqttEncodeLength(body.length), ...body]);
-}
-
-function mqttBuildSubscribe(topicFilter: string, packetId = 1): Uint8Array {
-  const body: number[] = [(packetId >> 8) & 0xff, packetId & 0xff];
-  mqttWriteStr(body, topicFilter);
-  body.push(0x00);
-  return new Uint8Array([0x82, ...mqttEncodeLength(body.length), ...body]);
-}
-
-function mqttBuildPublish(topic: string, payload: string, retain = true): Uint8Array {
-  const body: number[] = [];
-  mqttWriteStr(body, topic);
-  const pBytes = textEnc.encode(payload);
-  for (let i = 0; i < pBytes.length; i++) body.push(pBytes[i]);
-  return new Uint8Array([retain ? 0x31 : 0x30, ...mqttEncodeLength(body.length), ...body]);
-}
-
-function mqttDecodePackets(data: Uint8Array): Array<{ type: 'connack'; rc: number } | { type: 'publish'; topic: string; payload: string }> {
-  const res: Array<{ type: 'connack'; rc: number } | { type: 'publish'; topic: string; payload: string }> = [];
-  let offset = 0;
-  while (offset < data.length) {
-    const header = data[offset++];
-    const pktType = header >> 4;
-    let mult = 1;
-    let remLen = 0;
-    let digit = 0;
-    let ok = true;
-    do {
-      if (offset >= data.length) { ok = false; break; }
-      digit = data[offset++];
-      remLen += (digit & 127) * mult;
-      mult *= 128;
-      if (mult > 128 * 128 * 128 * 128) { ok = false; break; }
-    } while ((digit & 128) !== 0);
-    if (!ok || offset + remLen > data.length) break;
-    const end = offset + remLen;
-    if (pktType === 2 && remLen >= 2) {
-      res.push({ type: 'connack', rc: data[offset + 1] });
-    } else if (pktType === 3 && remLen >= 2) {
-      const qos = (header >> 1) & 0x03;
-      const tLen = (data[offset] << 8) | data[offset + 1];
-      let cur = offset + 2;
-      if (cur + tLen <= end) {
-        const topic = textDec.decode(data.subarray(cur, cur + tLen));
-        cur += tLen + (qos > 0 ? 2 : 0);
-        if (cur <= end) {
-          const payload = textDec.decode(data.subarray(cur, end));
-          res.push({ type: 'publish', topic, payload });
-        }
-      }
-    }
-    offset = end;
-  }
-  return res;
-}
-
-
 const RAW_BASE = 'https://raw.githubusercontent.com/AADI-playz23/study-app/main/';
 const EMBEDDED_CATALOG: { subjects: string[]; cats: string[]; items: [number, number, string, number, string][] } = {"subjects":["Artificial Intelligence (417)","Computer Applications","English","Hindi A","Hindi B","Information Technology (402)","Mathematics (Basic)","Mathematics (Standard)","Sanskrit","Science","Social Science"],"cats":["BOOKS_SOLUTIONS","MOST_REPEATED","PYQ"],"items":[[7,0,"Chapter 1: Real Numbers",13,"CBSE/Class_10/current/Mathematics_Standard/current_books_and_solutions/Ch_01__Real_Numbers.pdf"],[7,0,"Chapter 2: Polynomials",12,"CBSE/Class_10/current/Mathematics_Standard/current_books_and_solutions/Ch_02__Polynomials.pdf"],[7,0,"Chapter 3: Pair of Linear Equations in Two Variables",13,"CBSE/Class_10/current/Mathematics_Standard/current_books_and_solutions/Ch_03__Pair_of_Linear_Equations_in_Two_Variables.pdf"],[7,0,"Chapter 4: Quadratic Equations",12,"CBSE/Class_10/current/Mathematics_Standard/current_books_and_solutions/Ch_04__Quadratic_Equations.pdf"],[7,0,"Chapter 5: Arithmetic Progressions",12,"CBSE/Class_10/current/Mathematics_Standard/current_books_and_solutions/Ch_05__Arithmetic_Progressions.pdf"],[7,0,"Chapter 6: Triangles",13,"CBSE/Class_10/current/Mathematics_Standard/current_books_and_solutions/Ch_06__Triangles.pdf"],[7,0,"Chapter 7: Coordinate Geometry",12,"CBSE/Class_10/current/Mathematics_Standard/current_books_and_solutions/Ch_07__Coordinate_Geometry.pdf"],[7,0,"Chapter 8: Introduction to Trigonometry",12,"CBSE/Class_10/current/Mathematics_Standard/current_books_and_solutions/Ch_08__Introduction_to_Trigonometry.pdf"],[7,0,"Chapter 9: Some Applications of Trigonometry",11,"CBSE/Class_10/current/Mathematics_Standard/current_books_and_solutions/Ch_09__Some_Applications_of_Trigonometry.pdf"],[7,0,"Chapter 10: Circles",12,"CBSE/Class_10/current/Mathematics_Standard/current_books_and_solutions/Ch_10__Circles.pdf"],[7,0,"Chapter 11: Areas Related to Circles",12,"CBSE/Class_10/current/Mathematics_Standard/current_books_and_solutions/Ch_11__Areas_Related_to_Circles.pdf"],[7,0,"Chapter 12: Surface Areas and Volumes",12,"CBSE/Class_10/current/Mathematics_Standard/current_books_and_solutions/Ch_12__Surface_Areas_and_Volumes.pdf"],[7,0,"Chapter 13: Statistics",12,"CBSE/Class_10/current/Mathematics_Standard/current_books_and_solutions/Ch_13__Statistics.pdf"],[7,0,"Chapter 14: Probability",11,"CBSE/Class_10/current/Mathematics_Standard/current_books_and_solutions/Ch_14__Probability.pdf"],[6,0,"Chapter 1: Real Numbers",13,"CBSE/Class_10/current/Mathematics_Basic/current_books_and_solutions/Ch_01__Real_Numbers.pdf"],[6,0,"Chapter 2: Polynomials",12,"CBSE/Class_10/current/Mathematics_Basic/current_books_and_solutions/Ch_02__Polynomials.pdf"],[6,0,"Chapter 3: Pair of Linear Equations in Two Variables",13,"CBSE/Class_10/current/Mathematics_Basic/current_books_and_solutions/Ch_03__Pair_of_Linear_Equations_in_Two_Variables.pdf"],[6,0,"Chapter 4: Quadratic Equations",12,"CBSE/Class_10/current/Mathematics_Basic/current_books_and_solutions/Ch_04__Quadratic_Equations.pdf"],[6,0,"Chapter 5: Arithmetic Progressions",12,"CBSE/Class_10/current/Mathematics_Basic/current_books_and_solutions/Ch_05__Arithmetic_Progressions.pdf"],[6,0,"Chapter 6: Triangles",13,"CBSE/Class_10/current/Mathematics_Basic/current_books_and_solutions/Ch_06__Triangles.pdf"],[6,0,"Chapter 7: Coordinate Geometry",13,"CBSE/Class_10/current/Mathematics_Basic/current_books_and_solutions/Ch_07__Coordinate_Geometry.pdf"],[6,0,"Chapter 8: Introduction to Trigonometry",12,"CBSE/Class_10/current/Mathematics_Basic/current_books_and_solutions/Ch_08__Introduction_to_Trigonometry.pdf"],[6,0,"Chapter 9: Some Applications of Trigonometry",12,"CBSE/Class_10/current/Mathematics_Basic/current_books_and_solutions/Ch_09__Some_Applications_of_Trigonometry.pdf"],[6,0,"Chapter 10: Circles",13,"CBSE/Class_10/current/Mathematics_Basic/current_books_and_solutions/Ch_10__Circles.pdf"],[6,0,"Chapter 11: Areas Related to Circles",12,"CBSE/Class_10/current/Mathematics_Basic/current_books_and_solutions/Ch_11__Areas_Related_to_Circles.pdf"],[6,0,"Chapter 12: Surface Areas and Volumes",12,"CBSE/Class_10/current/Mathematics_Basic/current_books_and_solutions/Ch_12__Surface_Areas_and_Volumes.pdf"],[6,0,"Chapter 13: Statistics",12,"CBSE/Class_10/current/Mathematics_Basic/current_books_and_solutions/Ch_13__Statistics.pdf"],[6,0,"Chapter 14: Probability",12,"CBSE/Class_10/current/Mathematics_Basic/current_books_and_solutions/Ch_14__Probability.pdf"],[9,0,"Chapter 1: Chemical Reactions and Equations",12,"CBSE/Class_10/current/Science/current_books_and_solutions/Ch_01__Chemical_Reactions_and_Equations.pdf"],[9,0,"Chapter 2: Acids, Bases and Salts",13,"CBSE/Class_10/current/Science/current_books_and_solutions/Ch_02__Acids_Bases_and_Salts.pdf"],[9,0,"Chapter 3: Metals and Non-metals",13,"CBSE/Class_10/current/Science/current_books_and_solutions/Ch_03__Metals_and_Non_metals.pdf"],[9,0,"Chapter 4: Carbon and its Compounds",13,"CBSE/Class_10/current/Science/current_books_and_solutions/Ch_04__Carbon_and_its_Compounds.pdf"],[9,0,"Chapter 5: Life Processes",13,"CBSE/Class_10/current/Science/current_books_and_solutions/Ch_05__Life_Processes.pdf"],[9,0,"Chapter 6: Control and Coordination",13,"CBSE/Class_10/current/Science/current_books_and_solutions/Ch_06__Control_and_Coordination.pdf"],[9,0,"Chapter 7: How do Organisms Reproduce?",13,"CBSE/Class_10/current/Science/current_books_and_solutions/Ch_07__How_do_Organisms_Reproduce.pdf"],[9,0,"Chapter 8: Heredity",12,"CBSE/Class_10/current/Science/current_books_and_solutions/Ch_08__Heredity.pdf"],[9,0,"Chapter 9: Light – Reflection and Refraction",13,"CBSE/Class_10/current/Science/current_books_and_solutions/Ch_09__Light_Reflection_and_Refraction.pdf"],[9,0,"Chapter 10: The Human Eye and the Colourful World",13,"CBSE/Class_10/current/Science/current_books_and_solutions/Ch_10__The_Human_Eye_and_the_Colourful_World.pdf"],[9,0,"Chapter 11: Electricity",13,"CBSE/Class_10/current/Science/current_books_and_solutions/Ch_11__Electricity.pdf"],[9,0,"Chapter 12: Magnetic Effects of Electric Current",13,"CBSE/Class_10/current/Science/current_books_and_solutions/Ch_12__Magnetic_Effects_of_Electric_Current.pdf"],[9,0,"Chapter 13: Our Environment",13,"CBSE/Class_10/current/Science/current_books_and_solutions/Ch_13__Our_Environment.pdf"],[10,0,"Ch 01 (History): The Rise of Nationalism in Europe",24,"CBSE/Class_10/current/Social_Science/current_books_and_solutions/Ch_01__History_The_Rise_of_Nationalism_in_Europe.pdf"],[10,0,"Ch 02 (History): Nationalism in India",24,"CBSE/Class_10/current/Social_Science/current_books_and_solutions/Ch_02__History_Nationalism_in_India.pdf"],[10,0,"Ch 03 (History): The Making of a Global World",20,"CBSE/Class_10/current/Social_Science/current_books_and_solutions/Ch_03__History_The_Making_of_a_Global_World.pdf"],[10,0,"Ch 04 (History): The Age of Industrialisation",21,"CBSE/Class_10/current/Social_Science/current_books_and_solutions/Ch_04__History_The_Age_of_Industrialisation.pdf"],[10,0,"Ch 05 (History): Print Culture and the Modern World",23,"CBSE/Class_10/current/Social_Science/current_books_and_solutions/Ch_05__History_Print_Culture_and_the_Modern_World.pdf"],[10,0,"Ch 06 (Geography): Resources and Development",20,"CBSE/Class_10/current/Social_Science/current_books_and_solutions/Ch_06__Geography_Resources_and_Development.pdf"],[10,0,"Ch 07 (Geography): Forest and Wildlife Resources",19,"CBSE/Class_10/current/Social_Science/current_books_and_solutions/Ch_07__Geography_Forest_and_Wildlife_Resources.pdf"],[10,0,"Ch 08 (Geography): Water Resources",20,"CBSE/Class_10/current/Social_Science/current_books_and_solutions/Ch_08__Geography_Water_Resources.pdf"],[10,0,"Ch 09 (Geography): Agriculture",20,"CBSE/Class_10/current/Social_Science/current_books_and_solutions/Ch_09__Geography_Agriculture.pdf"],[10,0,"Ch 10 (Geography): Minerals and Energy Resources",20,"CBSE/Class_10/current/Social_Science/current_books_and_solutions/Ch_10__Geography_Minerals_and_Energy_Resources.pdf"],[10,0,"Ch 11 (Geography): Manufacturing Industries",20,"CBSE/Class_10/current/Social_Science/current_books_and_solutions/Ch_11__Geography_Manufacturing_Industries.pdf"],[10,0,"Ch 12 (Geography): Lifelines of National Economy",17,"CBSE/Class_10/current/Social_Science/current_books_and_solutions/Ch_12__Geography_Lifelines_of_National_Economy.pdf"],[10,0,"Ch 13 (Political Science): Power-sharing",19,"CBSE/Class_10/current/Social_Science/current_books_and_solutions/Ch_13__Civics_Power_Sharing.pdf"],[10,0,"Ch 14 (Political Science): Federalism",20,"CBSE/Class_10/current/Social_Science/current_books_and_solutions/Ch_14__Civics_Federalism.pdf"],[10,0,"Ch 15 (Political Science): Gender, Religion and Caste",20,"CBSE/Class_10/current/Social_Science/current_books_and_solutions/Ch_15__Civics_Gender_Religion_and_Caste.pdf"],[10,0,"Ch 16 (Political Science): Political Parties",19,"CBSE/Class_10/current/Social_Science/current_books_and_solutions/Ch_16__Civics_Political_Parties.pdf"],[10,0,"Ch 17 (Political Science): Outcomes of Democracy",20,"CBSE/Class_10/current/Social_Science/current_books_and_solutions/Ch_17__Civics_Outcomes_of_Democracy.pdf"],[10,0,"Ch 18 (Economics): Development",19,"CBSE/Class_10/current/Social_Science/current_books_and_solutions/Ch_18__Economics_Development.pdf"],[10,0,"Ch 19 (Economics): Sectors of the Indian Economy",20,"CBSE/Class_10/current/Social_Science/current_books_and_solutions/Ch_19__Economics_Sectors_of_the_Indian_Economy.pdf"],[10,0,"Ch 20 (Economics): Money and Credit",20,"CBSE/Class_10/current/Social_Science/current_books_and_solutions/Ch_20__Economics_Money_and_Credit.pdf"],[10,0,"Ch 21 (Economics): Globalisation and the Indian Economy",19,"CBSE/Class_10/current/Social_Science/current_books_and_solutions/Ch_21__Economics_Globalisation_and_the_Indian_Economy.pdf"],[10,0,"Ch 22 (Economics): Consumer Rights",19,"CBSE/Class_10/current/Social_Science/current_books_and_solutions/Ch_22__Economics_Consumer_Rights.pdf"],[10,0,"Ch 23 (Map Work): Complete Board Exam Map Guide (5 Marks)",18,"CBSE/Class_10/current/Social_Science/current_books_and_solutions/Ch_23__Map_Work_History_and_Geography.pdf"],[10,0,"Ch 24 (Internal Assessment): Project Work & Interdisciplinary Project",20,"CBSE/Class_10/current/Social_Science/current_books_and_solutions/Ch_24__Project_Work_and_Interdisciplinary_Project.pdf"],[2,0,"Ch 01 (First Flight — Prose): A Letter to God",16,"CBSE/Class_10/current/English/current_books_and_solutions/Ch_01__FirstFlight_Prose_A_Letter_to_God.pdf"],[2,0,"Ch 02 (First Flight — Prose): Nelson Mandela: Long Walk to Freedom",17,"CBSE/Class_10/current/English/current_books_and_solutions/Ch_02__FirstFlight_Prose_Nelson_Mandela.pdf"],[2,0,"Ch 03 (First Flight — Prose): Two Stories about Flying",17,"CBSE/Class_10/current/English/current_books_and_solutions/Ch_03__FirstFlight_Prose_Two_Stories_about_Flying.pdf"],[2,0,"Ch 04 (First Flight — Prose): From the Diary of Anne Frank",17,"CBSE/Class_10/current/English/current_books_and_solutions/Ch_04__FirstFlight_Prose_Diary_of_Anne_Frank.pdf"],[2,0,"Ch 05 (First Flight — Prose): Glimpses of India (3 Parts)",18,"CBSE/Class_10/current/English/current_books_and_solutions/Ch_05__FirstFlight_Prose_Glimpses_of_India.pdf"],[2,0,"Ch 06 (First Flight — Prose): Mijbil the Otter",17,"CBSE/Class_10/current/English/current_books_and_solutions/Ch_06__FirstFlight_Prose_Mijbil_the_Otter.pdf"],[2,0,"Ch 07 (First Flight — Prose): Madam Rides the Bus",17,"CBSE/Class_10/current/English/current_books_and_solutions/Ch_07__FirstFlight_Prose_Madam_Rides_the_Bus.pdf"],[2,0,"Ch 08 (First Flight — Prose): The Sermon at Benares",17,"CBSE/Class_10/current/English/current_books_and_solutions/Ch_08__FirstFlight_Prose_The_Sermon_at_Benares.pdf"],[2,0,"Ch 09 (First Flight — Play): The Proposal",17,"CBSE/Class_10/current/English/current_books_and_solutions/Ch_09__FirstFlight_Prose_The_Proposal.pdf"],[2,0,"Ch 10 (First Flight — Poetry): Dust of Snow",15,"CBSE/Class_10/current/English/current_books_and_solutions/Ch_10__FirstFlight_Poem_Dust_of_Snow.pdf"],[2,0,"Ch 11 (First Flight — Poetry): Fire and Ice",15,"CBSE/Class_10/current/English/current_books_and_solutions/Ch_11__FirstFlight_Poem_Fire_and_Ice.pdf"],[2,0,"Ch 12 (First Flight — Poetry): A Tiger in the Zoo",15,"CBSE/Class_10/current/English/current_books_and_solutions/Ch_12__FirstFlight_Poem_A_Tiger_in_the_Zoo.pdf"],[2,0,"Ch 13 (First Flight — Poetry): How to Tell Wild Animals",15,"CBSE/Class_10/current/English/current_books_and_solutions/Ch_13__FirstFlight_Poem_How_to_Tell_Wild_Animals.pdf"],[2,0,"Ch 14 (First Flight — Poetry): The Ball Poem",16,"CBSE/Class_10/current/English/current_books_and_solutions/Ch_14__FirstFlight_Poem_The_Ball_Poem.pdf"],[2,0,"Ch 15 (First Flight — Poetry): Amanda!",16,"CBSE/Class_10/current/English/current_books_and_solutions/Ch_15__FirstFlight_Poem_Amanda.pdf"],[2,0,"Ch 16 (First Flight — Poetry): The Trees",16,"CBSE/Class_10/current/English/current_books_and_solutions/Ch_16__FirstFlight_Poem_The_Trees.pdf"],[2,0,"Ch 17 (First Flight — Poetry): Fog",15,"CBSE/Class_10/current/English/current_books_and_solutions/Ch_17__FirstFlight_Poem_Fog.pdf"],[2,0,"Ch 18 (First Flight — Poetry): The Tale of Custard the Dragon",16,"CBSE/Class_10/current/English/current_books_and_solutions/Ch_18__FirstFlight_Poem_Custard_the_Dragon.pdf"],[2,0,"Ch 19 (First Flight — Poetry): For Anne Gregory",15,"CBSE/Class_10/current/English/current_books_and_solutions/Ch_19__FirstFlight_Poem_For_Anne_Gregory.pdf"],[2,0,"Ch 20 (Footprints Without Feet): A Triumph of Surgery",16,"CBSE/Class_10/current/English/current_books_and_solutions/Ch_20__Footprints_Ch01_A_Triumph_of_Surgery.pdf"],[2,0,"Ch 21 (Footprints Without Feet): The Thief's Story",16,"CBSE/Class_10/current/English/current_books_and_solutions/Ch_21__Footprints_Ch02_The_Thiefs_Story.pdf"],[2,0,"Ch 22 (Footprints Without Feet): The Midnight Visitor",16,"CBSE/Class_10/current/English/current_books_and_solutions/Ch_22__Footprints_Ch03_The_Midnight_Visitor.pdf"],[2,0,"Ch 23 (Footprints Without Feet): A Question of Trust",16,"CBSE/Class_10/current/English/current_books_and_solutions/Ch_23__Footprints_Ch04_A_Question_of_Trust.pdf"],[2,0,"Ch 24 (Footprints Without Feet): Footprints Without Feet",17,"CBSE/Class_10/current/English/current_books_and_solutions/Ch_24__Footprints_Ch05_Footprints_Without_Feet.pdf"],[2,0,"Ch 25 (Footprints Without Feet): The Making of a Scientist",18,"CBSE/Class_10/current/English/current_books_and_solutions/Ch_25__Footprints_Ch06_The_Making_of_a_Scientist.pdf"],[2,0,"Ch 26 (Footprints Without Feet): The Necklace",16,"CBSE/Class_10/current/English/current_books_and_solutions/Ch_26__Footprints_Ch07_The_Necklace.pdf"],[2,0,"Ch 27 (Footprints Without Feet): Bholi",18,"CBSE/Class_10/current/English/current_books_and_solutions/Ch_27__Footprints_Ch08_Bholi.pdf"],[2,0,"Ch 28 (Footprints Without Feet): The Book That Saved the Earth",17,"CBSE/Class_10/current/English/current_books_and_solutions/Ch_28__Footprints_Ch09_The_Book_That_Saved_the_Earth.pdf"],[2,0,"Ch 29 (Section A): Reading Comprehension (Unseen Passages — 20 Marks)",16,"CBSE/Class_10/current/English/current_books_and_solutions/Ch_29__Skills_Reading_Comprehension.pdf"],[2,0,"Ch 30 (Section B): Complete CBSE Class 10 Grammar (10 Marks)",17,"CBSE/Class_10/current/English/current_books_and_solutions/Ch_30__Skills_Grammar_Complete_Guide.pdf"],[2,0,"Ch 31 (Section B): Creative Writing Skills (Formal Letters & Analytical Paragraph — 10 Marks)",20,"CBSE/Class_10/current/English/current_books_and_solutions/Ch_31__Skills_Creative_Writing_Letters_Analytical_Paragraph.pdf"],[3,0,"पाठ 1: पद (सूरदास)",73,"CBSE/Class_10/current/Hindi/Hindi_A/current_books_and_solutions/Ch_01__Kshitij_Kavya_Surdas_Ke_Pad.pdf"],[3,0,"पाठ 2: राम-लक्ष्मण-परशुराम संवाद (तुलसीदास)",73,"CBSE/Class_10/current/Hindi/Hindi_A/current_books_and_solutions/Ch_02__Kshitij_Kavya_Ram_Lakshman_Parashuram.pdf"],[3,0,"पाठ 3: आत्मकथ्य (जयशंकर प्रसाद)",72,"CBSE/Class_10/current/Hindi/Hindi_A/current_books_and_solutions/Ch_03__Kshitij_Kavya_Atmakathya.pdf"],[3,0,"पाठ 4: उत्साह और अट नहीं रही है (निराला)",73,"CBSE/Class_10/current/Hindi/Hindi_A/current_books_and_solutions/Ch_04__Kshitij_Kavya_Utsah_At_Nahi_Rahi.pdf"],[3,0,"पाठ 5: यह दंतुरित मुसकान और फसल (नागार्जुन)",73,"CBSE/Class_10/current/Hindi/Hindi_A/current_books_and_solutions/Ch_05__Kshitij_Kavya_Danturit_Muskan_Fasal.pdf"],[3,0,"पाठ 6: संगतकार (मंगलेश डबराल)",73,"CBSE/Class_10/current/Hindi/Hindi_A/current_books_and_solutions/Ch_06__Kshitij_Kavya_Sangatkar.pdf"],[3,0,"पाठ 7: नेताजी का चश्मा (स्वयं प्रकाश)",74,"CBSE/Class_10/current/Hindi/Hindi_A/current_books_and_solutions/Ch_07__Kshitij_Gadya_Netaji_Ka_Chashma.pdf"],[3,0,"पाठ 8: बालगोबिन भगत (रामवृक्ष बेनीपुरी)",73,"CBSE/Class_10/current/Hindi/Hindi_A/current_books_and_solutions/Ch_08__Kshitij_Gadya_Balgobin_Bhagat.pdf"],[3,0,"पाठ 9: लखनवी अंदाज़ (यशपाल)",73,"CBSE/Class_10/current/Hindi/Hindi_A/current_books_and_solutions/Ch_09__Kshitij_Gadya_Lakhnavi_Andaz.pdf"],[3,0,"पाठ 10: एक कहानी यह भी (मन्नू भंडारी)",74,"CBSE/Class_10/current/Hindi/Hindi_A/current_books_and_solutions/Ch_10__Kshitij_Gadya_Ek_Kahani_Yah_Bhi.pdf"],[3,0,"पाठ 11: नौबतखाने में इबादत (यतींद्र मिश्र)",75,"CBSE/Class_10/current/Hindi/Hindi_A/current_books_and_solutions/Ch_11__Kshitij_Gadya_Naubatkhane_Mein_Ibadat.pdf"],[3,0,"पाठ 12: संस्कृति (भदंत आनंद कौसल्यायन)",73,"CBSE/Class_10/current/Hindi/Hindi_A/current_books_and_solutions/Ch_12__Kshitij_Gadya_Sanskriti.pdf"],[3,0,"पाठ 13 (कृतिका): माता का अँचल (शिवपूजन सहाय)",73,"CBSE/Class_10/current/Hindi/Hindi_A/current_books_and_solutions/Ch_13__Kritika_Mata_Ka_Anchal.pdf"],[3,0,"पाठ 14 (कृतिका): साना-साना हाथ जोड़ि (मधु कांकरिया)",75,"CBSE/Class_10/current/Hindi/Hindi_A/current_books_and_solutions/Ch_14__Kritika_Sana_Sana_Hath_Jodi.pdf"],[3,0,"पाठ 15 (कृतिका): मैं क्यों लिखता हूँ (अज्ञेय)",74,"CBSE/Class_10/current/Hindi/Hindi_A/current_books_and_solutions/Ch_15__Kritika_Main_Kyon_Likhta_Hoon.pdf"],[3,0,"अध्याय 16: अपठित बोध (अपठित गद्यांश एवं काव्यांश)",63,"CBSE/Class_10/current/Hindi/Hindi_A/current_books_and_solutions/Ch_16__Apathit_Bodh_Gadyansh_Kavyansh.pdf"],[3,0,"अध्याय 17: व्यावहारिक व्याकरण (हिंदी 'अ' — 002)",65,"CBSE/Class_10/current/Hindi/Hindi_A/current_books_and_solutions/Ch_17__Vyavaharik_Vyakaran.pdf"],[3,0,"अध्याय 18: रचनात्मक लेखन (हिंदी 'अ' — 002)",71,"CBSE/Class_10/current/Hindi/Hindi_A/current_books_and_solutions/Ch_18__Rachanatmak_Lekhan.pdf"],[4,0,"पाठ 1: साखी (कबीर)",73,"CBSE/Class_10/current/Hindi/Hindi_B/current_books_and_solutions/Ch_01__Sparsh_Kavya_Kabir_Ki_Sakhi.pdf"],[4,0,"पाठ 2: पद (मीरा)",73,"CBSE/Class_10/current/Hindi/Hindi_B/current_books_and_solutions/Ch_02__Sparsh_Kavya_Meera_Ke_Pad.pdf"],[4,0,"पाठ 3: मनुष्यता (मैथिलीशरण गुप्त)",73,"CBSE/Class_10/current/Hindi/Hindi_B/current_books_and_solutions/Ch_03__Sparsh_Kavya_Manushyata.pdf"],[4,0,"पाठ 4: पर्वत प्रदेश में पावस (सुमित्रानंदन पंत)",74,"CBSE/Class_10/current/Hindi/Hindi_B/current_books_and_solutions/Ch_04__Sparsh_Kavya_Parvat_Pradesh_Mein_Pawas.pdf"],[4,0,"पाठ 5: तोप (वीरेन डंगवाल)",74,"CBSE/Class_10/current/Hindi/Hindi_B/current_books_and_solutions/Ch_05__Sparsh_Kavya_Top.pdf"],[4,0,"पाठ 6: कर चले हम फ़िदा (कैफ़ी आज़मी)",74,"CBSE/Class_10/current/Hindi/Hindi_B/current_books_and_solutions/Ch_06__Sparsh_Kavya_Kar_Chale_Hum_Fida.pdf"],[4,0,"पाठ 7: आत्मत्राण (रवींद्रनाथ ठाकुर)",74,"CBSE/Class_10/current/Hindi/Hindi_B/current_books_and_solutions/Ch_07__Sparsh_Kavya_Atmatran.pdf"],[4,0,"पाठ 8: बड़े भाई साहब (प्रेमचंद)",75,"CBSE/Class_10/current/Hindi/Hindi_B/current_books_and_solutions/Ch_08__Sparsh_Gadya_Bade_Bhai_Sahab.pdf"],[4,0,"पाठ 9: डायरी का एक पन्ना (सीताराम सेकसरिया)",74,"CBSE/Class_10/current/Hindi/Hindi_B/current_books_and_solutions/Ch_09__Sparsh_Gadya_Diary_Ka_Ek_Panna.pdf"],[4,0,"पाठ 10: तताँरा-वामीरो कथा (लीलाधर मंडलोई)",74,"CBSE/Class_10/current/Hindi/Hindi_B/current_books_and_solutions/Ch_10__Sparsh_Gadya_Tatara_Vamiro.pdf"],[4,0,"पाठ 11: तीसरी कसम के शिल्पकार शैलेंद्र (प्रह्लाद अग्रवाल)",74,"CBSE/Class_10/current/Hindi/Hindi_B/current_books_and_solutions/Ch_11__Sparsh_Gadya_Teesri_Kasam_Shailendra.pdf"],[4,0,"पाठ 12: अब कहाँ दूसरे के दुख से दुखी होने वाले (निदा फ़ाज़ली)",75,"CBSE/Class_10/current/Hindi/Hindi_B/current_books_and_solutions/Ch_12__Sparsh_Gadya_Ab_Kahan_Dusre_Ke_Dukh.pdf"],[4,0,"पाठ 13: पतझर में टूटी पत्तियाँ (रवींद्र केलेकर)",74,"CBSE/Class_10/current/Hindi/Hindi_B/current_books_and_solutions/Ch_13__Sparsh_Gadya_Patjhar_Mein_Tooti_Pattiyan.pdf"],[4,0,"पाठ 14: कारतूस (हबीब तनवीर)",75,"CBSE/Class_10/current/Hindi/Hindi_B/current_books_and_solutions/Ch_14__Sparsh_Gadya_Kartoos.pdf"],[4,0,"पाठ 15 (संचयन): हरिहर काका (मिथिलेश्वर)",74,"CBSE/Class_10/current/Hindi/Hindi_B/current_books_and_solutions/Ch_15__Sanchayan_Harihar_Kaka.pdf"],[4,0,"पाठ 16 (संचयन): सपनों के-से दिन (गुरदयाल सिंह)",74,"CBSE/Class_10/current/Hindi/Hindi_B/current_books_and_solutions/Ch_16__Sanchayan_Sapnon_Ke_Se_Din.pdf"],[4,0,"पाठ 17 (संचयन): टोपी शुक्ला (राही मासूम रज़ा)",75,"CBSE/Class_10/current/Hindi/Hindi_B/current_books_and_solutions/Ch_17__Sanchayan_Topi_Shukla.pdf"],[4,0,"अध्याय 18: अपठित बोध (दो अपठित गद्यांश)",62,"CBSE/Class_10/current/Hindi/Hindi_B/current_books_and_solutions/Ch_18__Apathit_Bodh_Do_Gadyansh.pdf"],[4,0,"अध्याय 19: व्यावहारिक व्याकरण (हिंदी 'ब' — 085)",66,"CBSE/Class_10/current/Hindi/Hindi_B/current_books_and_solutions/Ch_19__Vyavaharik_Vyakaran.pdf"],[4,0,"अध्याय 20: रचनात्मक लेखन (हिंदी 'ब' — 085)",70,"CBSE/Class_10/current/Hindi/Hindi_B/current_books_and_solutions/Ch_20__Rachanatmak_Lekhan.pdf"],[7,1,"Most Repeated & High-Yield Question Bank — Mathematics (Standard)",41,"CBSE/Class_10/current/Mathematics_Standard/current_most_repeated_questions/Most_Repeated_Mathematics_Standard.pdf"],[6,1,"Most Repeated & High-Yield Question Bank — Mathematics (Basic)",38,"CBSE/Class_10/current/Mathematics_Basic/current_most_repeated_questions/Most_Repeated_Mathematics_Basic.pdf"],[9,1,"Most Repeated & High-Yield Question Bank — Science",39,"CBSE/Class_10/current/Science/current_most_repeated_questions/Most_Repeated_Science.pdf"],[10,1,"Most Repeated & High-Yield Question Bank — Social Science",41,"CBSE/Class_10/current/Social_Science/current_most_repeated_questions/Most_Repeated_Social_Science.pdf"],[2,1,"Most Repeated & High-Yield Question Bank — English",36,"CBSE/Class_10/current/English/current_most_repeated_questions/Most_Repeated_English.pdf"],[3,1,"Most Repeated & High-Yield Question Bank — Hindi A",49,"CBSE/Class_10/current/Hindi/Hindi_A/current_most_repeated_questions/Most_Repeated_Hindi_A.pdf"],[4,1,"Most Repeated & High-Yield Question Bank — Hindi B",47,"CBSE/Class_10/current/Hindi/Hindi_B/current_most_repeated_questions/Most_Repeated_Hindi_B.pdf"],[7,2,"CBSE 2026-27 — Official CBSE Sample Question Paper",2944,"CBSE/Class_10/current/Mathematics_Standard/current_pyqs/CBSE_2026-27_MathsStandard_SQP.pdf"],[7,2,"CBSE 2026-27 — Official CBSE Marking Scheme",2103,"CBSE/Class_10/current/Mathematics_Standard/current_pyqs/CBSE_2026-27_MathsStandard_MS.pdf"],[7,2,"CBSE 2025-26 — Official CBSE Sample Question Paper",500,"CBSE/Class_10/current/Mathematics_Standard/current_pyqs/CBSE_2025-26_MathsStandard_SQP.pdf"],[7,2,"CBSE 2025-26 — Official CBSE Marking Scheme",847,"CBSE/Class_10/current/Mathematics_Standard/current_pyqs/CBSE_2025-26_MathsStandard_MS.pdf"],[7,2,"CBSE 2024-25 — Official CBSE Sample Question Paper",676,"CBSE/Class_10/current/Mathematics_Standard/current_pyqs/CBSE_2024-25_MathsStandard_SQP.pdf"],[7,2,"CBSE 2024-25 — Official CBSE Marking Scheme",659,"CBSE/Class_10/current/Mathematics_Standard/current_pyqs/CBSE_2024-25_MathsStandard_MS.pdf"],[6,2,"CBSE 2026-27 — Official CBSE Sample Question Paper",1821,"CBSE/Class_10/current/Mathematics_Basic/current_pyqs/CBSE_2026-27_MathsBasic_SQP.pdf"],[6,2,"CBSE 2026-27 — Official CBSE Marking Scheme",1142,"CBSE/Class_10/current/Mathematics_Basic/current_pyqs/CBSE_2026-27_MathsBasic_MS.pdf"],[6,2,"CBSE 2025-26 — Official CBSE Sample Question Paper",1040,"CBSE/Class_10/current/Mathematics_Basic/current_pyqs/CBSE_2025-26_MathsBasic_SQP.pdf"],[6,2,"CBSE 2025-26 — Official CBSE Marking Scheme",901,"CBSE/Class_10/current/Mathematics_Basic/current_pyqs/CBSE_2025-26_MathsBasic_MS.pdf"],[6,2,"CBSE 2024-25 — Official CBSE Sample Question Paper",375,"CBSE/Class_10/current/Mathematics_Basic/current_pyqs/CBSE_2024-25_MathsBasic_SQP.pdf"],[6,2,"CBSE 2024-25 — Official CBSE Marking Scheme",240,"CBSE/Class_10/current/Mathematics_Basic/current_pyqs/CBSE_2024-25_MathsBasic_MS.pdf"],[9,2,"CBSE 2026-27 — Official CBSE Sample Question Paper",858,"CBSE/Class_10/current/Science/current_pyqs/CBSE_2026-27_Science_SQP.pdf"],[9,2,"CBSE 2026-27 — Official CBSE Marking Scheme",581,"CBSE/Class_10/current/Science/current_pyqs/CBSE_2026-27_Science_MS.pdf"],[9,2,"CBSE 2025-26 — Official CBSE Sample Question Paper",938,"CBSE/Class_10/current/Science/current_pyqs/CBSE_2025-26_Science_SQP.pdf"],[9,2,"CBSE 2025-26 — Official CBSE Marking Scheme",804,"CBSE/Class_10/current/Science/current_pyqs/CBSE_2025-26_Science_MS.pdf"],[9,2,"CBSE 2024-25 — Official CBSE Sample Question Paper",897,"CBSE/Class_10/current/Science/current_pyqs/CBSE_2024-25_Science_SQP.pdf"],[9,2,"CBSE 2024-25 — Official CBSE Marking Scheme",611,"CBSE/Class_10/current/Science/current_pyqs/CBSE_2024-25_Science_MS.pdf"],[10,2,"CBSE 2026-27 — Official CBSE Sample Question Paper",435,"CBSE/Class_10/current/Social_Science/current_pyqs/CBSE_2026-27_SocialScience_SQP.pdf"],[10,2,"CBSE 2026-27 — Official CBSE Marking Scheme",183,"CBSE/Class_10/current/Social_Science/current_pyqs/CBSE_2026-27_SocialScience_MS.pdf"],[10,2,"CBSE 2025-26 — Official CBSE Sample Question Paper",550,"CBSE/Class_10/current/Social_Science/current_pyqs/CBSE_2025-26_SocialScience_SQP.pdf"],[10,2,"CBSE 2025-26 — Official CBSE Marking Scheme",472,"CBSE/Class_10/current/Social_Science/current_pyqs/CBSE_2025-26_SocialScience_MS.pdf"],[10,2,"CBSE 2024-25 — Official CBSE Sample Question Paper",582,"CBSE/Class_10/current/Social_Science/current_pyqs/CBSE_2024-25_SocialScience_SQP.pdf"],[10,2,"CBSE 2024-25 — Official CBSE Marking Scheme",539,"CBSE/Class_10/current/Social_Science/current_pyqs/CBSE_2024-25_SocialScience_MS.pdf"],[2,2,"CBSE 2026-27 — Official CBSE Sample Question Paper",412,"CBSE/Class_10/current/English/current_pyqs/CBSE_2026-27_EnglishL_SQP.pdf"],[2,2,"CBSE 2026-27 — Official CBSE Marking Scheme",319,"CBSE/Class_10/current/English/current_pyqs/CBSE_2026-27_EnglishL_MS.pdf"],[2,2,"CBSE 2025-26 — Official CBSE Sample Question Paper",514,"CBSE/Class_10/current/English/current_pyqs/CBSE_2025-26_EnglishL_SQP.pdf"],[2,2,"CBSE 2025-26 — Official CBSE Marking Scheme",583,"CBSE/Class_10/current/English/current_pyqs/CBSE_2025-26_EnglishL_MS.pdf"],[2,2,"CBSE 2024-25 — Official CBSE Sample Question Paper",302,"CBSE/Class_10/current/English/current_pyqs/CBSE_2024-25_EnglishL_SQP.pdf"],[2,2,"CBSE 2024-25 — Official CBSE Marking Scheme",501,"CBSE/Class_10/current/English/current_pyqs/CBSE_2024-25_EnglishL_MS.pdf"],[3,2,"CBSE 2026-27 — Official CBSE Sample Question Paper",468,"CBSE/Class_10/current/Hindi/Hindi_A/current_pyqs/CBSE_2026-27_HindiCourseA_SQP.pdf"],[3,2,"CBSE 2026-27 — Official CBSE Marking Scheme",629,"CBSE/Class_10/current/Hindi/Hindi_A/current_pyqs/CBSE_2026-27_HindiCourseA_MS.pdf"],[3,2,"CBSE 2025-26 — Official CBSE Sample Question Paper",408,"CBSE/Class_10/current/Hindi/Hindi_A/current_pyqs/CBSE_2025-26_HindiCourseA_SQP.pdf"],[3,2,"CBSE 2025-26 — Official CBSE Marking Scheme",352,"CBSE/Class_10/current/Hindi/Hindi_A/current_pyqs/CBSE_2025-26_HindiCourseA_MS.pdf"],[3,2,"CBSE 2024-25 — Official CBSE Sample Question Paper",1241,"CBSE/Class_10/current/Hindi/Hindi_A/current_pyqs/CBSE_2024-25_HindiCourseA_SQP.pdf"],[3,2,"CBSE 2024-25 — Official CBSE Marking Scheme",1148,"CBSE/Class_10/current/Hindi/Hindi_A/current_pyqs/CBSE_2024-25_HindiCourseA_MS.pdf"],[4,2,"CBSE 2026-27 — Official CBSE Sample Question Paper",575,"CBSE/Class_10/current/Hindi/Hindi_B/current_pyqs/CBSE_2026-27_HindiCourseB_SQP.pdf"],[4,2,"CBSE 2026-27 — Official CBSE Marking Scheme",564,"CBSE/Class_10/current/Hindi/Hindi_B/current_pyqs/CBSE_2026-27_HindiCourseB_MS.pdf"],[4,2,"CBSE 2025-26 — Official CBSE Sample Question Paper",1076,"CBSE/Class_10/current/Hindi/Hindi_B/current_pyqs/CBSE_2025-26_HindiCourseB_SQP.pdf"],[4,2,"CBSE 2025-26 — Official CBSE Marking Scheme",1017,"CBSE/Class_10/current/Hindi/Hindi_B/current_pyqs/CBSE_2025-26_HindiCourseB_MS.pdf"],[4,2,"CBSE 2024-25 — Official CBSE Sample Question Paper",1123,"CBSE/Class_10/current/Hindi/Hindi_B/current_pyqs/CBSE_2024-25_HindiCourseB_SQP.pdf"],[4,2,"CBSE 2024-25 — Official CBSE Marking Scheme",1040,"CBSE/Class_10/current/Hindi/Hindi_B/current_pyqs/CBSE_2024-25_HindiCourseB_MS.pdf"],[8,0,"पाठ 1: शुचिपर्यावरणम् (हरिदत्त शर्मा)",73,"CBSE/Class_10/current/Sanskrit/current_books_and_solutions/Ch_01__Shemushi_Shuchiparyavaranam.pdf"],[8,0,"पाठ 2: बुद्धिर्बलवती सदा (शुकसप्ततिः)",74,"CBSE/Class_10/current/Sanskrit/current_books_and_solutions/Ch_02__Shemushi_Buddhirbalavati_Sada.pdf"],[8,0,"पाठ 4: शिशुलालनम् (दिङ्नाग — कुन्दमाला)",74,"CBSE/Class_10/current/Sanskrit/current_books_and_solutions/Ch_04__Shemushi_Shishulalanam.pdf"],[8,0,"पाठ 5: जननी तुल्यवत्सला (महाभारत — वनपर्व)",73,"CBSE/Class_10/current/Sanskrit/current_books_and_solutions/Ch_05__Shemushi_Janani_Tulyavatsala.pdf"],[8,0,"पाठ 6: सुभाषितानि (विविध ग्रंथ संकलन)",73,"CBSE/Class_10/current/Sanskrit/current_books_and_solutions/Ch_06__Shemushi_Subhashitani.pdf"],[8,0,"पाठ 7: सौहार्दं प्रकृतेः शोभा (नाट्य संकलन)",74,"CBSE/Class_10/current/Sanskrit/current_books_and_solutions/Ch_07__Shemushi_Sauhardam_Prakriteh_Shobha.pdf"],[8,0,"पाठ 8: विचित्रः साक्षी (ओमप्रकाश ठाकुर)",74,"CBSE/Class_10/current/Sanskrit/current_books_and_solutions/Ch_08__Shemushi_Vichitrah_Sakshi.pdf"],[8,0,"पाठ 9: सूक्तयः (तिरुक्कुरल् — तिरुवल्लुवर)",73,"CBSE/Class_10/current/Sanskrit/current_books_and_solutions/Ch_09__Shemushi_Suktayah.pdf"],[8,0,"पाठ 12: अन्योक्तयः (विविध संस्कृत काव्य)",74,"CBSE/Class_10/current/Sanskrit/current_books_and_solutions/Ch_12__Shemushi_Anyoktayah.pdf"],[8,0,"अध्याय 10: अपठित-अवबोधनम् (Unseen Sanskrit Passage — 10 Marks)",57,"CBSE/Class_10/current/Sanskrit/current_books_and_solutions/Ch_10__Apathit_Avabodhanam.pdf"],[8,0,"अध्याय 11: रचनात्मकं कार्यम् (पत्र, चित्रवर्णन व अनुवाद — 15 अंक)",62,"CBSE/Class_10/current/Sanskrit/current_books_and_solutions/Ch_11__Rachanatmakam_Karyam.pdf"],[8,0,"अध्याय 12: अनुप्रयुक्त व्याकरणम् (सन्धि, समास, प्रत्यय, वाच्य, समय, अव्यय, अशुद्धि-संशोधन — 25 अंक)",61,"CBSE/Class_10/current/Sanskrit/current_books_and_solutions/Ch_12__Anuprayukta_Vyakaranam.pdf"],[1,0,"Unit 1: Networking (Internet, Protocols, Web Services & Mobile Tech)",48,"CBSE/Class_10/current/Computer_Applications/current_books_and_solutions/Unit_01__Networking.pdf"],[1,0,"Unit 2: HTML & Cascading Style Sheets (CSS)",55,"CBSE/Class_10/current/Computer_Applications/current_books_and_solutions/Unit_02__HTML_and_CSS.pdf"],[1,0,"Unit 3: Cyber Ethics (Netiquettes, Open Source, IPR, Plagiarism & E-Commerce)",47,"CBSE/Class_10/current/Computer_Applications/current_books_and_solutions/Unit_03__Cyber_Ethics.pdf"],[1,0,"Unit 4: Practical Lab Manual, HTML/CSS Projects & Viva Guide",45,"CBSE/Class_10/current/Computer_Applications/current_books_and_solutions/Unit_04__Practical_Lab_and_Viva_Guide.pdf"],[5,0,"Part A: Employability Skills (Communication, Self-Mgmt, ICT, Entrepreneurship & Green Skills)",46,"CBSE/Class_10/current/Information_Technology_402/current_books_and_solutions/Part_A__Employability_Skills.pdf"],[5,0,"Part B Unit 1: Digital Documentation (Advanced) — LibreOffice Writer",46,"CBSE/Class_10/current/Information_Technology_402/current_books_and_solutions/Unit_01__Digital_Documentation_Advanced.pdf"],[5,0,"Part B Unit 2: Electronic Spreadsheet (Advanced) — LibreOffice Calc",47,"CBSE/Class_10/current/Information_Technology_402/current_books_and_solutions/Unit_02__Electronic_Spreadsheet_Advanced.pdf"],[5,0,"Part B Unit 3: Database Management System — LibreOffice Base",51,"CBSE/Class_10/current/Information_Technology_402/current_books_and_solutions/Unit_03__Database_Management_System.pdf"],[5,0,"Part B Unit 4: Maintain Healthy, Safe & Secure Working Environment (Web & Workplace Safety)",47,"CBSE/Class_10/current/Information_Technology_402/current_books_and_solutions/Unit_04__Health_Safety_and_Security.pdf"],[5,0,"Part C: IT (402) Practical Lab Manual, Portfolio & Viva Guide",43,"CBSE/Class_10/current/Information_Technology_402/current_books_and_solutions/Part_C__IT_402_Practical_Manual.pdf"],[0,0,"Part A: Employability Skills (AI 417 — 10 Marks Theory)",43,"CBSE/Class_10/current/Artificial_Intelligence_417/current_books_and_solutions/Part_A__Employability_Skills.pdf"],[0,0,"Part B Unit 1: Revisiting AI Project Cycle & Ethical Frameworks for AI",47,"CBSE/Class_10/current/Artificial_Intelligence_417/current_books_and_solutions/Unit_01__AI_Project_Cycle_and_Ethics.pdf"],[0,0,"Part B Unit 2: Advanced Concepts of Modeling in AI (ML, DL & Neural Networks)",47,"CBSE/Class_10/current/Artificial_Intelligence_417/current_books_and_solutions/Unit_02__Advanced_Concepts_of_Modeling.pdf"],[0,0,"Part B Unit 3: Evaluating Models (Confusion Matrix, Accuracy, Precision, Recall & F1)",47,"CBSE/Class_10/current/Artificial_Intelligence_417/current_books_and_solutions/Unit_03__Evaluating_Models.pdf"],[0,0,"Part B Unit 4: Statistical Data & No-Code AI Tools (Practical Assessment Unit)",44,"CBSE/Class_10/current/Artificial_Intelligence_417/current_books_and_solutions/Unit_04__Statistical_Data_NoCode.pdf"],[0,0,"Part B Unit 5: Computer Vision (Pixels, RGB, Grayscale, Tasks & CNN)",46,"CBSE/Class_10/current/Artificial_Intelligence_417/current_books_and_solutions/Unit_05__Computer_Vision.pdf"],[0,0,"Part B Unit 6: Natural Language Processing (Text Normalisation, BoW & TF-IDF)",48,"CBSE/Class_10/current/Artificial_Intelligence_417/current_books_and_solutions/Unit_06__Natural_Language_Processing.pdf"],[0,0,"Part B Unit 7: Advance Python & AI Practical Lab Manual (50 Marks Practical)",48,"CBSE/Class_10/current/Artificial_Intelligence_417/current_books_and_solutions/Unit_07__Advance_Python_and_AI_Practical.pdf"],[8,1,"Most Repeated & High-Yield Question Bank — Sanskrit",42,"CBSE/Class_10/current/Sanskrit/current_most_repeated_questions/Most_Repeated_Sanskrit.pdf"],[1,1,"Most Repeated & High-Yield Question Bank — Computer Applications",29,"CBSE/Class_10/current/Computer_Applications/current_most_repeated_questions/Most_Repeated_Computer_Applications.pdf"],[5,1,"Most Repeated & High-Yield Question Bank — Information Technology (402)",30,"CBSE/Class_10/current/Information_Technology_402/current_most_repeated_questions/Most_Repeated_Information_Technology_402.pdf"],[0,1,"Most Repeated & High-Yield Question Bank — Artificial Intelligence (417)",30,"CBSE/Class_10/current/Artificial_Intelligence_417/current_most_repeated_questions/Most_Repeated_Artificial_Intelligence_417.pdf"],[8,2,"CBSE 2026-27 — Official CBSE Sample Question Paper",901,"CBSE/Class_10/current/Sanskrit/current_pyqs/CBSE_2026-27_Sanskrit_SQP.pdf"],[8,2,"CBSE 2026-27 — Official CBSE Marking Scheme",169,"CBSE/Class_10/current/Sanskrit/current_pyqs/CBSE_2026-27_Sanskrit_MS.pdf"],[1,2,"CBSE 2026-27 — Official CBSE Sample Question Paper",672,"CBSE/Class_10/current/Computer_Applications/current_pyqs/CBSE_2026-27_ComputerApplication_SQP.pdf"],[1,2,"CBSE 2026-27 — Official CBSE Marking Scheme",595,"CBSE/Class_10/current/Computer_Applications/current_pyqs/CBSE_2026-27_ComputerApplication_MS.pdf"],[8,2,"CBSE 2025-26 — Official CBSE Sample Question Paper",3434,"CBSE/Class_10/current/Sanskrit/current_pyqs/CBSE_2025-26_Sanskrit_SQP.pdf"],[8,2,"CBSE 2025-26 — Official CBSE Marking Scheme",173,"CBSE/Class_10/current/Sanskrit/current_pyqs/CBSE_2025-26_Sanskrit_MS.pdf"],[1,2,"CBSE 2025-26 — Official CBSE Sample Question Paper",196,"CBSE/Class_10/current/Computer_Applications/current_pyqs/CBSE_2025-26_ComputerApplication_SQP.pdf"],[1,2,"CBSE 2025-26 — Official CBSE Marking Scheme",260,"CBSE/Class_10/current/Computer_Applications/current_pyqs/CBSE_2025-26_ComputerApplication_MS.pdf"],[8,2,"CBSE 2024-25 — Official CBSE Sample Question Paper",585,"CBSE/Class_10/current/Sanskrit/current_pyqs/CBSE_2024-25_Sanskrit_SQP.pdf"],[8,2,"CBSE 2024-25 — Official CBSE Marking Scheme",164,"CBSE/Class_10/current/Sanskrit/current_pyqs/CBSE_2024-25_Sanskrit_MS.pdf"],[1,2,"CBSE 2024-25 — Official CBSE Sample Question Paper",439,"CBSE/Class_10/current/Computer_Applications/current_pyqs/CBSE_2024-25_ComputerApplication_SQP.pdf"],[1,2,"CBSE 2024-25 — Official CBSE Marking Scheme",193,"CBSE/Class_10/current/Computer_Applications/current_pyqs/CBSE_2024-25_ComputerApplication_MS.pdf"],[5,2,"CBSE 2025-26 — Official CBSE Sample Question Paper",967,"CBSE/Class_10/current/Information_Technology_402/current_pyqs/CBSE_2025-26_402_Information_Tech_SQP.pdf"],[5,2,"CBSE 2025-26 — Official CBSE Marking Scheme",1170,"CBSE/Class_10/current/Information_Technology_402/current_pyqs/CBSE_2025-26_402_Information_Tech_MS.pdf"],[0,2,"CBSE 2025-26 — Official CBSE Sample Question Paper",4274,"CBSE/Class_10/current/Artificial_Intelligence_417/current_pyqs/CBSE_2025-26_417_AI_SQP.pdf"],[0,2,"CBSE 2025-26 — Official CBSE Marking Scheme",422,"CBSE/Class_10/current/Artificial_Intelligence_417/current_pyqs/CBSE_2025-26_417_AI_MS.pdf"],[5,2,"CBSE 2024-25 — Official CBSE Sample Question Paper",369,"CBSE/Class_10/current/Information_Technology_402/current_pyqs/CBSE_2024-25_402_Information_Tech_SQP.pdf"],[5,2,"CBSE 2024-25 — Official CBSE Marking Scheme",284,"CBSE/Class_10/current/Information_Technology_402/current_pyqs/CBSE_2024-25_402_Information_Tech_MS.pdf"],[0,2,"CBSE 2024-25 — Official CBSE Sample Question Paper",951,"CBSE/Class_10/current/Artificial_Intelligence_417/current_pyqs/CBSE_2024-25_417_AI_SQP.pdf"],[0,2,"CBSE 2024-25 — Official CBSE Marking Scheme",789,"CBSE/Class_10/current/Artificial_Intelligence_417/current_pyqs/CBSE_2024-25_417_AI_MS.pdf"]]};
 
@@ -350,25 +261,40 @@ const SAMPLE_FLASHCARDS: Flashcard[] = [
 ];
 
 const MINI_QUIZ: MiniQuestion[] = [
-  {
-    q: 'Two resistors of 6 Ω and 3 Ω are connected in parallel. Their equivalent resistance is:',
-    opts: ['2 Ω', '9 Ω', '4.5 Ω', '1.5 Ω'],
-    ans: 0,
-    exp: '1/Rp = 1/6 + 1/3 = 3/6 = 1/2, therefore Rp = 2 Ω.'
-  },
-  {
-    q: 'If Mean = 20 and Median = 22, using the empirical relationship, Mode equals:',
-    opts: ['26', '24', '18', '28'],
-    ans: 0,
-    exp: '3 Median = Mode + 2 Mean ⇒ Mode = 3(22) − 2(20) = 26.'
-  },
-  {
-    q: 'Which LibreOffice Calc tool finds the input cell value required to reach a target formula output?',
-    opts: ['Goal Seek', 'AutoFilter', 'Subtotal', 'Consolidate'],
-    ans: 0,
-    exp: 'Goal Seek works backwards from a desired output by varying one input cell.'
-  }
+  { q: 'Two resistors of 6 Ω and 3 Ω are connected in parallel. Their equivalent resistance is:', opts: ['2 Ω', '9 Ω', '4.5 Ω', '1.5 Ω'], ans: 0, exp: '1/Rp = 1/6 + 1/3 = 3/6 = 1/2, therefore Rp = 2 Ω.' },
+  { q: 'If Mean = 20 and Median = 22, using the empirical relationship, Mode equals:', opts: ['26', '24', '18', '28'], ans: 0, exp: '3 Median = Mode + 2 Mean ⇒ Mode = 3(22) − 2(20) = 26.' },
+  { q: 'If the roots of quadratic equation kx² − 6x + 1 = 0 are real and equal, then k equals:', opts: ['9', '6', '3', '1'], ans: 0, exp: 'For equal roots, D = b² − 4ac = 0 ⇒ 36 − 4k = 0 ⇒ k = 9.' },
+  { q: 'The value of (sin² 30° + cos² 30°) + tan² 45° is:', opts: ['1', '2', '3/2', '0'], ans: 1, exp: 'sin²θ + cos²θ = 1 and tan 45° = 1, so 1 + 1 = 2.' },
+  { q: 'HCF(26, 91) is 13. What is LCM(26, 91)?', opts: ['182', '196', '169', '143'], ans: 0, exp: 'LCM = (26 × 91) / 13 = 2 × 91 = 182.' },
+  { q: 'The distance of point P(−6, 8) from the origin is:', opts: ['8 units', '10 units', '14 units', '2√7 units'], ans: 1, exp: 'Distance = √((−6)² + 8²) = √(36 + 64) = √100 = 10 units.' },
+  { q: 'Which mirror is used as a rear-view mirror in vehicles?', opts: ['Concave mirror', 'Convex mirror', 'Plane mirror', 'Parabolic mirror'], ans: 1, exp: 'Convex mirrors always form erect, diminished images with a wider field of view.' },
+  { q: 'What is the SI unit of electrical resistivity?', opts: ['Ohm (Ω)', 'Ohm-metre (Ω·m)', 'Volt/Ampere', 'Watt-hour'], ans: 1, exp: 'From R = ρL/A, ρ = RA/L ⇒ Ω × m² / m = Ω·m.' },
+  { q: 'Which gas is released when dilute HCl reacts with zinc granules?', opts: ['Oxygen', 'Carbon dioxide', 'Hydrogen', 'Chlorine'], ans: 2, exp: 'Zn + 2HCl → ZnCl₂ + H₂↑ (burns with a pop sound).' },
+  { q: 'The breakdown of pyruvate into CO₂, water and energy takes place in:', opts: ['Cytoplasm', 'Mitochondria', 'Chloroplast', 'Nucleus'], ans: 1, exp: 'Aerobic respiration completes inside mitochondria, releasing 38 ATP.' },
+  { q: 'Who led the Salt March from Sabarmati Ashram to Dandi in March 1930?', opts: ['Jawaharlal Nehru', 'Mahatma Gandhi', 'Subhas Chandra Bose', 'Sardar Patel'], ans: 1, exp: 'Mahatma Gandhi marched 240 miles to Dandi to break the Salt Law on 6 April 1930.' },
+  { q: 'Which soil is ideal for growing cotton in the Deccan plateau?', opts: ['Alluvial soil', 'Black (Regur) soil', 'Laterite soil', 'Arid soil'], ans: 1, exp: 'Black soil is rich in moisture retention and calcium carbonate, ideal for cotton.' }
 ];
+
+function buildRandomizedMiniQuiz(count = 5, sourcePool: MiniQuestion[] = MINI_QUIZ): MiniQuestion[] {
+  const pool = [...(sourcePool.length > 0 ? sourcePool : MINI_QUIZ)];
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, Math.min(count, pool.length)).map((item) => {
+    const pairs = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+    for (let i = pairs.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
+    }
+    return {
+      q: item.q,
+      opts: pairs.map((p) => p.text),
+      ans: pairs.findIndex((p) => p.isCorrect),
+      exp: item.exp
+    };
+  });
+}
 
 @Component({
   selector: 'app-root',
@@ -465,7 +391,7 @@ const MINI_QUIZ: MiniQuestion[] = [
                 <span class="inline-block h-1.5 w-1.5 bg-[#C84B25]"></span>
                 <span>Session 2026–27</span>
                 <span>/</span>
-                <span>Android 10+</span>
+                <span>Android 10+ &amp; Windows PC</span>
                 <span>/</span>
                 <span>Zero Ads · Zero Login</span>
               </div>
@@ -475,15 +401,22 @@ const MINI_QUIZ: MiniQuestion[] = [
               </h1>
 
               <p class="max-w-xl text-base leading-relaxed opacity-75">
-                Most study apps bury students under pop-ups, ₹699 paywalls, and 120 MB downloads. StudyBuddy is a 3.6 MB offline-first Android workspace uniting all <strong>11 CBSE subjects (237 PDFs)</strong>, <strong>Daily &amp; Weekly offline tests</strong>, <strong>60 active-recall flashcards</strong>, and a <strong>peer leaderboard</strong>.
+                Most study apps bury students under pop-ups, ₹699 paywalls, and 120 MB downloads. StudyBuddy is a lightweight offline-first Android &amp; Windows workspace uniting all <strong>11 CBSE subjects (237 PDFs)</strong>, <strong>Daily &amp; Weekly offline tests</strong>, <strong>60 active-recall flashcards</strong>, and a <strong>peer leaderboard</strong>.
               </p>
 
               <!-- Editorial Action Row -->
               <div class="flex flex-wrap items-center gap-3 pt-1">
-                <a href="https://github.com/AADI-playz23/study-app/releases/latest" target="_blank" rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2.5 bg-[#C84B25] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#AD3E1D] transition">
+                <a [href]="androidDownloadUrl()" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2.5 bg-[#C84B25] px-5 py-3.5 text-sm font-semibold text-white hover:bg-[#AD3E1D] transition">
                   <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                  Download StudyBuddy v2.3.0
+                  Android APK ({{ latestReleaseVersion() }})
+                </a>
+                <a [href]="windowsDownloadUrl()" target="_blank" rel="noopener noreferrer"
+                  [class]="darkMode()
+                    ? 'inline-flex items-center gap-2.5 border border-[#C84B25] bg-[#161614] px-5 py-3.5 text-sm font-semibold text-[#F2F1EC] hover:bg-[#C84B25] hover:text-white transition'
+                    : 'inline-flex items-center gap-2.5 border border-[#141413] bg-[#141413] px-5 py-3.5 text-sm font-semibold text-white hover:bg-[#C84B25] hover:border-[#C84B25] transition'">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                  Windows PC ({{ latestReleaseVersion() }})
                 </a>
                 <a href="#library"
                   [class]="darkMode()
@@ -818,15 +751,15 @@ const MINI_QUIZ: MiniQuestion[] = [
             <div [class]="darkMode() ? 'flex flex-col justify-between border border-[#252522] bg-[#151513] p-6' : 'flex flex-col justify-between border border-[#DDDAD0] bg-white p-6'">
               <div>
                 <div class="flex items-center justify-between border-b-2 border-[#141413] pb-3 font-mono-tech text-[11px] uppercase tracking-wider dark:border-[#F2F1EC]">
-                  <span>Mini Board Check · 3 Qs</span>
-                  <span class="text-[#C84B25]">Score {{ mqScore() }}/{{ miniQuiz.length }}</span>
+                  <span>{{ dailyQuizDate() ? 'Daily Quiz · ' + dailyQuizDate() : 'Mini Board Check · 5 Random Qs' }}</span>
+                  <span class="text-[#C84B25]">Score {{ mqScore() }}/{{ miniQuiz().length }}</span>
                 </div>
 
                 @if (mqDone()) {
                   <div class="mt-6 border border-[#1B6B4A]/40 bg-[#1B6B4A]/10 p-6 text-center">
-                    <div class="font-mono-tech text-3xl font-semibold text-[#1B6B4A] dark:text-[#56C288]">{{ mqScore() }} / {{ miniQuiz.length }}</div>
-                    <div class="mt-2 font-serif-display text-2xl">{{ mqScore() === 3 ? 'Full marks.' : 'Solid run.' }}</div>
-                    <p class="mt-2 text-xs opacity-75">All 112 offline MCQs, Daily 10-Q Sprints, Weekly 25-Q Mega Mocks, and Mistake Recovery are included in StudyBuddy v2.3.0.</p>
+                    <div class="font-mono-tech text-3xl font-semibold text-[#1B6B4A] dark:text-[#56C288]">{{ mqScore() }} / {{ miniQuiz().length }}</div>
+                    <div class="mt-2 font-serif-display text-2xl">{{ mqScore() === miniQuiz().length ? 'Full marks.' : 'Solid run.' }}</div>
+                    <p class="mt-2 text-xs opacity-75">All 112 offline MCQs, Daily 10-Q Sprints, Weekly 25-Q Mega Mocks, and Mistake Recovery are included in StudyBuddy.</p>
                   </div>
                 } @else {
                   <p class="mt-5 text-sm font-semibold leading-relaxed">{{ currentQuiz().q }}</p>
@@ -851,7 +784,7 @@ const MINI_QUIZ: MiniQuestion[] = [
                   <button type="button" (click)="restartQuiz()" class="bg-[#C84B25] px-4 py-2 font-mono-tech text-[11px] uppercase tracking-wider text-white">Retry</button>
                 } @else if (mqSelected() !== null) {
                   <button type="button" (click)="nextQuizQuestion()" class="bg-[#141413] px-4 py-2 font-mono-tech text-[11px] uppercase tracking-wider text-white dark:bg-[#F2F1EC] dark:text-[#0E0E0D]">
-                    {{ mqIndex() === miniQuiz.length - 1 ? 'View Result' : 'Next →' }}
+                    {{ mqIndex() === miniQuiz().length - 1 ? 'View Result' : 'Next →' }}
                   </button>
                 }
               </div>
@@ -870,7 +803,7 @@ const MINI_QUIZ: MiniQuestion[] = [
                 <thead>
                   <tr [class]="darkMode() ? 'border-b border-[#252522] bg-[#171715] font-mono-tech text-[11px] uppercase tracking-wider' : 'border-b border-[#DDDAD0] bg-[#F7F6F2] font-mono-tech text-[11px] uppercase tracking-wider'">
                     <th class="px-5 py-3.5">Dimension</th>
-                    <th class="px-5 py-3.5 text-[#C84B25]">StudyBuddy v2.3.0</th>
+                    <th class="px-5 py-3.5 text-[#C84B25]">StudyBuddy</th>
                     <th class="px-5 py-3.5 opacity-60">Typical CBSE Apps</th>
                   </tr>
                 </thead>
@@ -1211,7 +1144,7 @@ const MINI_QUIZ: MiniQuestion[] = [
                             <span [class]="row.source === 'app'
                               ? 'border border-[#1B6B4A] px-1.5 py-0.5 font-mono-tech text-[9px] uppercase text-[#1B6B4A] dark:text-[#56C288]'
                               : 'border border-current/25 px-1.5 py-0.5 font-mono-tech text-[9px] uppercase opacity-70'">
-                              {{ row.source === 'app' ? 'APP' : 'WEB' }}
+                              {{ row.source === 'app' ? 'APP' : row.source === 'win' ? 'PC' : 'WEB' }}
                             </span>
                           }
                         </div>
@@ -1237,7 +1170,7 @@ const MINI_QUIZ: MiniQuestion[] = [
       </main>
 
       <footer [class]="darkMode() ? 'border-t border-[#252522] py-8 text-center font-mono-tech text-[11px] text-[#8A8880]' : 'border-t border-[#E3E1D8] py-8 text-center font-mono-tech text-[11px] text-[#6E6C66]'">
-        StudyBuddy · Free CBSE Class 10 Study Platform (Session 2026–27) · <a href="https://github.com/AADI-playz23/study-app/releases/latest" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-[#C84B25]">Download Android App</a>
+        StudyBuddy · Free CBSE Class 10 Study Platform (Session 2026–27) · <a [href]="androidDownloadUrl()" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-[#C84B25]">Android APK ({{ latestReleaseVersion() }})</a> · <a [href]="windowsDownloadUrl()" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-[#C84B25]">Windows PC ({{ latestReleaseVersion() }})</a>
       </footer>
 
       <!-- Local Student Sign In Modal -->
@@ -1371,12 +1304,12 @@ export class App implements OnInit, OnDestroy {
   readonly fcFlipped = signal(false);
   readonly currentCard = computed(() => this.flashcards[this.fcIndex()]);
 
-  readonly miniQuiz = MINI_QUIZ;
+  readonly miniQuiz = signal<MiniQuestion[]>(buildRandomizedMiniQuiz(5));
   readonly mqIndex = signal(0);
   readonly mqScore = signal(0);
   readonly mqSelected = signal<number | null>(null);
   readonly mqDone = signal(false);
-  readonly currentQuiz = computed(() => this.miniQuiz[this.mqIndex()]);
+  readonly currentQuiz = computed(() => this.miniQuiz()[this.mqIndex()]);
 
   // Official CBSE 2027 Datesheet & News Signals
   readonly officialDatesheetUrl = OFFICIAL_DATESHEET_URL;
@@ -1410,6 +1343,12 @@ export class App implements OnInit, OnDestroy {
   ]);
 
   // Live Leaderboard & Local Student Account State
+  readonly latestReleaseVersion = signal('v2.6.0');
+  readonly dailyQuizDate = signal('');
+  private dailyQuizPool: MiniQuestion[] = [];
+  readonly androidDownloadUrl = signal('https://github.com/AADI-playz23/study-app/releases/latest');
+  readonly windowsDownloadUrl = signal('https://github.com/AADI-playz23/study-app/releases/latest');
+
   readonly liveState = signal<P2PState>('offline');
   readonly activeRoom = signal(P2P_DEFAULT_ROOM);
   readonly roomDraft = signal(P2P_DEFAULT_ROOM);
@@ -1443,10 +1382,8 @@ export class App implements OnInit, OnDestroy {
   });
   readonly remotePeers = signal<Record<string, P2PPeerEntry>>({});
 
-  private p2pWs: WebSocket | null = null;
-  private p2pPingTimer: ReturnType<typeof setInterval> | null = null;
-  private p2pPublishDelayTimer: ReturnType<typeof setTimeout> | null = null;
-  private p2pRelayIdx = 0;
+  private lbPollTimer: ReturnType<typeof setInterval> | null = null;
+  private lbPublishTimer: ReturnType<typeof setTimeout> | null = null;
 
   readonly liveStatusLabel = computed(() => {
     const st = this.liveState();
@@ -1477,6 +1414,8 @@ export class App implements OnInit, OnDestroy {
       if (saved === 'dark') this.darkMode.set(true);
     } catch {}
     this.initP2PProfileAndConnect();
+    void this.loadLatestGitHubRelease();
+    void this.loadDailyQuizFromGitHub();
     this.tickCountdown();
     this.timerId = setInterval(() => this.tickCountdown(), 1000);
 
@@ -1611,13 +1550,13 @@ export class App implements OnInit, OnDestroy {
   }
 
   nextQuizQuestion(): void {
-    if (this.mqIndex() < this.miniQuiz.length - 1) {
+    if (this.mqIndex() < this.miniQuiz().length - 1) {
       this.mqIndex.update((i) => i + 1);
       this.mqSelected.set(null);
     } else {
       this.mqDone.set(true);
       const earned = this.mqScore() * 100;
-      const pct = Math.round((this.mqScore() * 100) / this.miniQuiz.length);
+      const pct = Math.round((this.mqScore() * 100) / this.miniQuiz().length);
       this.selfProfile.update((p) => ({
         ...p,
         quizPoints: p.quizPoints + earned,
@@ -1632,10 +1571,83 @@ export class App implements OnInit, OnDestroy {
   }
 
   restartQuiz(): void {
+    this.miniQuiz.set(buildRandomizedMiniQuiz(5, this.dailyQuizPool));
     this.mqIndex.set(0);
     this.mqScore.set(0);
     this.mqSelected.set(null);
     this.mqDone.set(false);
+  }
+
+  private async loadDailyQuizFromGitHub(): Promise<void> {
+    const base = 'https://raw.githubusercontent.com/AADI-playz23/study-app/main/quizzes';
+    const ist = new Date(Date.now() + 5.5 * 60 * 60 * 1000);
+    const todayIst = ist.toISOString().slice(0, 10);
+    const mapPayload = (data: { date?: string; questions?: Array<Record<string, unknown>> } | null): MiniQuestion[] => {
+      if (!data || !Array.isArray(data.questions)) return [];
+      return data.questions
+        .filter((q) => q && typeof q['question'] === 'string' && Array.isArray(q['options']) && (q['options'] as unknown[]).length >= 2)
+        .map((q) => {
+          const opts = (q['options'] as unknown[]).map(String);
+          const ans = Math.max(0, Math.min(opts.length - 1, Number(q['correctIndex']) || 0));
+          return {
+            q: String(q['question']),
+            opts,
+            ans,
+            exp: String(q['explanation'] || ('Correct answer: ' + opts[ans]))
+          };
+        });
+    };
+
+    for (const url of [`${base}/${todayIst}.json`, `${base}/latest.json`]) {
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) continue;
+        const data = await res.json() as { date?: string; questions?: Array<Record<string, unknown>> };
+        const mapped = mapPayload(data);
+        if (mapped.length > 0) {
+          this.dailyQuizPool = mapped;
+          this.dailyQuizDate.set(data.date || todayIst);
+          this.miniQuiz.set(buildRandomizedMiniQuiz(5, this.dailyQuizPool));
+          try { localStorage.setItem('sb_daily_quiz_cache', JSON.stringify(data)); } catch {}
+          return;
+        }
+      } catch {}
+    }
+
+    try {
+      const cached = JSON.parse(localStorage.getItem('sb_daily_quiz_cache') || 'null') as { date?: string; questions?: Array<Record<string, unknown>> } | null;
+      const mapped = mapPayload(cached);
+      if (mapped.length > 0) {
+        this.dailyQuizPool = mapped;
+        this.dailyQuizDate.set(cached?.date || '');
+        this.miniQuiz.set(buildRandomizedMiniQuiz(5, this.dailyQuizPool));
+      }
+    } catch {}
+  }
+
+  private async loadLatestGitHubRelease(): Promise<void> {
+    try {
+      const res = await fetch('https://api.github.com/repos/AADI-playz23/study-app/releases/latest', {
+        headers: { Accept: 'application/vnd.github+json' }
+      });
+      if (!res.ok) return;
+      const rel = await res.json() as {
+        tag_name?: string;
+        html_url?: string;
+        assets?: Array<{ name?: string; browser_download_url?: string }>;
+      };
+      if (rel.tag_name) {
+        this.latestReleaseVersion.set(rel.tag_name.startsWith('v') ? rel.tag_name : 'v' + rel.tag_name);
+      }
+      const fallback = rel.html_url || 'https://github.com/AADI-playz23/study-app/releases/latest';
+      const assets = Array.isArray(rel.assets) ? rel.assets : [];
+      const apk = assets.find((a) => /\.apk$/i.test(a.name || ''))
+        || assets.find((a) => /apk.*\.zip$/i.test(a.name || ''));
+      const win = assets.find((a) => /\.exe$/i.test(a.name || ''))
+        || assets.find((a) => /windows.*\.zip$/i.test(a.name || ''));
+      this.androidDownloadUrl.set(apk?.browser_download_url || fallback);
+      this.windowsDownloadUrl.set(win?.browser_download_url || fallback);
+    } catch {}
   }
 
   private initP2PProfileAndConnect(): void {
@@ -1773,12 +1785,10 @@ export class App implements OnInit, OnDestroy {
       } catch {
         this.remotePeers.set({});
       }
-      this.p2pRelayIdx = 0;
       this.connectP2PMesh();
     } else if (this.liveState() === 'connected') {
       this.schedulePublishAfterFetch();
     } else {
-      this.p2pRelayIdx = 0;
       this.connectP2PMesh();
     }
     this.showToast(`Signed in as ${cleanName} (@${cleanUname}).`);
@@ -1837,7 +1847,6 @@ export class App implements OnInit, OnDestroy {
     } catch {
       this.remotePeers.set({});
     }
-    this.p2pRelayIdx = 0;
     this.connectP2PMesh();
     this.showToast(`Switched to group ${nextRoom}.`);
   }
@@ -1847,173 +1856,132 @@ export class App implements OnInit, OnDestroy {
   }
 
   private closeP2PSocket(): void {
-    if (this.p2pPingTimer) {
-      clearInterval(this.p2pPingTimer);
-      this.p2pPingTimer = null;
+    if (this.lbPollTimer) {
+      clearInterval(this.lbPollTimer);
+      this.lbPollTimer = null;
     }
-    if (this.p2pPublishDelayTimer) {
-      clearTimeout(this.p2pPublishDelayTimer);
-      this.p2pPublishDelayTimer = null;
-    }
-    if (this.p2pWs) {
-      try {
-        this.p2pWs.onclose = null;
-        this.p2pWs.onerror = null;
-        this.p2pWs.onmessage = null;
-        this.p2pWs.close();
-      } catch {}
-      this.p2pWs = null;
+    if (this.lbPublishTimer) {
+      clearTimeout(this.lbPublishTimer);
+      this.lbPublishTimer = null;
     }
   }
 
   private schedulePublishAfterFetch(): void {
     if (!this.isSignedIn()) return;
-    if (this.p2pPublishDelayTimer) clearTimeout(this.p2pPublishDelayTimer);
-    this.p2pPublishDelayTimer = setTimeout(() => {
+    if (this.lbPublishTimer) clearTimeout(this.lbPublishTimer);
+    this.lbPublishTimer = setTimeout(() => {
       if (this.isSignedIn()) {
         this.publishSelfToP2P();
       }
-    }, 1200);
+    }, 600);
   }
 
   private connectP2PMesh(): void {
-    if (typeof WebSocket === 'undefined') {
-      this.liveState.set('error');
-      return;
-    }
     this.closeP2PSocket();
-    const relay = P2P_RELAYS[this.p2pRelayIdx % P2P_RELAYS.length];
-    const room = this.activeRoom();
     this.liveState.set('connecting');
-
-    try {
-      const ws = new WebSocket(relay.url, ['mqtt']);
-      ws.binaryType = 'arraybuffer';
-      this.p2pWs = ws;
-
-      ws.onopen = () => {
-        const cid = 'sb_web_' + (this.studentUsername() || 'guest').slice(0, 10) + '_' + (Date.now() % 10000);
-        ws.send(mqttBuildConnect(cid, 45));
-      };
-
-      ws.onmessage = (ev: MessageEvent) => {
-        if (!(ev.data instanceof ArrayBuffer)) return;
-        const packets = mqttDecodePackets(new Uint8Array(ev.data));
-        for (const pkt of packets) {
-          if (pkt.type === 'connack') {
-            if (pkt.rc === 0) {
-              this.liveState.set('connected');
-              ws.send(mqttBuildSubscribe(`${P2P_TOPIC_PREFIX}/${room}/peers/+`, 1));
-              this.schedulePublishAfterFetch();
-              if (this.p2pPingTimer) clearInterval(this.p2pPingTimer);
-              this.p2pPingTimer = setInterval(() => {
-                if (this.p2pWs && this.p2pWs.readyState === WebSocket.OPEN) {
-                  this.p2pWs.send(new Uint8Array([0xc0, 0x00]));
-                }
-              }, 30000);
-            } else {
-              this.fallbackNextRelay();
-            }
-          } else if (pkt.type === 'publish') {
-            this.handleIncomingP2PPublish(pkt.payload);
-          }
-        }
-      };
-
-      ws.onerror = () => {
-        if (this.p2pWs === ws) this.fallbackNextRelay();
-      };
-
-      ws.onclose = () => {
-        if (this.p2pWs === ws && this.liveState() === 'connected') {
-          this.liveState.set('offline');
-        }
-      };
-    } catch {
-      this.fallbackNextRelay();
-    }
-  }
-
-  private fallbackNextRelay(): void {
-    this.closeP2PSocket();
-    if (this.p2pRelayIdx + 1 < P2P_RELAYS.length) {
-      this.p2pRelayIdx++;
-      this.connectP2PMesh();
-    } else {
-      this.liveState.set('error');
-    }
+    void (async () => {
+      if (this.isSignedIn()) {
+        await this.syncSelfWithCloudflare();
+      }
+      await this.fetchLeaderboardFromCloudflare();
+    })();
+    this.lbPollTimer = setInterval(() => {
+      void this.fetchLeaderboardFromCloudflare();
+    }, 20000);
   }
 
   private publishSelfToP2P(): void {
-    if (!this.isSignedIn()) return;
-    const ws = this.p2pWs;
-    if (!ws || ws.readyState !== WebSocket.OPEN || this.liveState() !== 'connected') return;
-    const me = this.selfProfile();
-    if (!me.id) return;
-    const topic = `${P2P_TOPIC_PREFIX}/${this.activeRoom()}/peers/${me.id}`;
-    const payload = JSON.stringify({
-      v: 1,
-      id: me.id,
-      n: me.name,
-      qp: me.quizPoints,
-      bp: me.bestQuizPercent,
-      cm: me.chaptersMastered,
-      ls: me.longestStreak,
-      src: 'web',
-      ts: Date.now()
-    });
-    ws.send(mqttBuildPublish(topic, payload, true));
+    void this.syncSelfWithCloudflare();
   }
 
-  private handleIncomingP2PPublish(rawJson: string): void {
+  private async syncSelfWithCloudflare(): Promise<void> {
+    if (!this.isSignedIn()) return;
+    const uname = this.studentUsername();
+    const me = this.selfProfile();
+    if (!uname || !me.id) return;
     try {
-      const d = JSON.parse(rawJson) as {
-        id?: string; n?: string; qp?: number; bp?: number; cm?: number; ls?: number; src?: string; ts?: number;
-      };
-      if (!d || !d.id || !d.n) return;
-      const incomingId = String(d.id).slice(0, 32);
-      const entry: P2PPeerEntry = {
-        id: incomingId,
-        name: String(d.n).trim().slice(0, 32),
-        quizPoints: Math.max(0, Number(d.qp) || 0),
-        bestQuizPercent: Math.min(100, Math.max(0, Number(d.bp) || 0)),
-        chaptersMastered: Math.max(0, Number(d.cm) || 0),
-        longestStreak: Math.max(0, Number(d.ls) || 0),
-        source: d.src === 'app' ? 'app' : 'web',
-        updatedAt: Number(d.ts) || Date.now()
-      };
-
-      if (this.isSignedIn() && incomingId === this.selfProfile().id) {
-        const cur = this.selfProfile();
-        const mergedQp = Math.max(cur.quizPoints, entry.quizPoints);
-        const mergedBp = Math.max(cur.bestQuizPercent, entry.bestQuizPercent);
-        const mergedCm = Math.max(cur.chaptersMastered, entry.chaptersMastered);
-        const mergedLs = Math.max(cur.longestStreak, entry.longestStreak);
-        const improved = mergedQp > cur.quizPoints || mergedBp > cur.bestQuizPercent || mergedCm > cur.chaptersMastered || mergedLs > cur.longestStreak;
-        if (entry.source === 'app') {
-          this.appProgressSynced.set(true);
-        }
-        if (improved) {
-          this.selfProfile.set({
-            ...cur,
-            quizPoints: mergedQp,
-            bestQuizPercent: mergedBp,
-            chaptersMastered: mergedCm,
-            longestStreak: mergedLs,
-            updatedAt: Date.now()
-          });
-          this.persistSelfProfile();
-        }
-        return;
-      }
-
-      this.remotePeers.update((map) => {
-        const prev = map[entry.id];
-        if (prev && prev.updatedAt > entry.updatedAt) return map;
-        return { ...map, [entry.id]: entry };
+      const res = await fetch(`${LEADERBOARD_API_URL}/api/sync`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          username: uname,
+          room: this.activeRoom(),
+          name: me.name,
+          quizPoints: me.quizPoints,
+          bestQuizPercent: me.bestQuizPercent,
+          chaptersMastered: me.chaptersMastered,
+          longestStreak: me.longestStreak,
+          source: 'web'
+        })
       });
-      this.persistRemotePeers();
+      if (!res.ok) return;
+      const data = await res.json() as { ok?: boolean; student?: Partial<P2PPeerEntry> & { source?: string } };
+      if (data && data.ok && data.student) {
+        this.mergeSelfFromRemote(data.student);
+        this.liveState.set('connected');
+      }
     } catch {}
+  }
+
+  private mergeSelfFromRemote(s: Partial<P2PPeerEntry> & { source?: string }): void {
+    if (!this.isSignedIn() || !s) return;
+    if (s.source === 'app') this.appProgressSynced.set(true);
+    const cur = this.selfProfile();
+    const mQp = Math.max(cur.quizPoints, Number(s.quizPoints) || 0);
+    const mBp = Math.min(100, Math.max(cur.bestQuizPercent, Number(s.bestQuizPercent) || 0));
+    const mCm = Math.max(cur.chaptersMastered, Number(s.chaptersMastered) || 0);
+    const mLs = Math.max(cur.longestStreak, Number(s.longestStreak) || 1);
+    if (mQp > cur.quizPoints || mBp > cur.bestQuizPercent || mCm > cur.chaptersMastered || mLs > cur.longestStreak) {
+      this.selfProfile.set({
+        ...cur,
+        quizPoints: mQp,
+        bestQuizPercent: mBp,
+        chaptersMastered: mCm,
+        longestStreak: mLs,
+        updatedAt: Date.now()
+      });
+      this.persistSelfProfile();
+    }
+  }
+
+  private async fetchLeaderboardFromCloudflare(): Promise<void> {
+    try {
+      const url = `${LEADERBOARD_API_URL}/api/leaderboard?room=${encodeURIComponent(this.activeRoom())}&sort=overall&limit=100`;
+      const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json() as { ok?: boolean; students?: Array<Record<string, unknown>> };
+      if (!data || !data.ok || !Array.isArray(data.students)) throw new Error('Invalid response');
+
+      const nextPeers: Record<string, P2PPeerEntry> = {};
+      const myId = this.selfProfile().id;
+      for (const raw of data.students) {
+        const id = String(raw['id'] || '').slice(0, 32);
+        if (!id) continue;
+        const srcRaw = String(raw['source'] || 'web');
+        const entry: P2PPeerEntry = {
+          id,
+          name: String(raw['name'] || raw['username'] || 'Student').trim().slice(0, 32),
+          quizPoints: Math.max(0, Number(raw['quizPoints']) || 0),
+          bestQuizPercent: Math.min(100, Math.max(0, Number(raw['bestQuizPercent']) || 0)),
+          chaptersMastered: Math.max(0, Number(raw['chaptersMastered']) || 0),
+          longestStreak: Math.max(0, Number(raw['longestStreak']) || 0),
+          source: srcRaw === 'app' ? 'app' : srcRaw === 'win' ? 'win' : 'web',
+          updatedAt: Number(raw['updatedAt']) || Date.now()
+        };
+        if (this.isSignedIn() && id === myId) {
+          this.mergeSelfFromRemote(entry);
+        } else {
+          nextPeers[id] = entry;
+        }
+      }
+      this.remotePeers.set(nextPeers);
+      this.persistRemotePeers();
+      this.liveState.set('connected');
+    } catch {
+      if (this.liveState() !== 'connected') {
+        this.liveState.set('error');
+      }
+    }
   }
 
   private copyText(text: string, okMsg: string): void {
