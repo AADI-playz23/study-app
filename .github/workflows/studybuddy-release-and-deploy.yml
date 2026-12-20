@@ -124,7 +124,7 @@ jobs:
           done
 
       # ------------------------------------------------------------------
-      # 2. Extract Website ZIP from zips/ (if uploaded) & Commit to main
+      # 2. Extract Website ZIP from zips/ into working tree (commit AFTER Pages deploy)
       # ------------------------------------------------------------------
       - name: Extract Website ZIP from zips/
         id: web_extract
@@ -170,19 +170,10 @@ jobs:
 
           rm -f "$ZIP_FILE"
           rm -rf "$TMP_DIR"
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: extract StudyBuddy website from zips/ [skip ci]"
-            git push origin HEAD:main
-          fi
-
           echo "extracted=true" >> "$GITHUB_OUTPUT"
 
       # ------------------------------------------------------------------
-      # 3. Decide Whether to Build & Deploy GitHub Pages
+      # 3. Build & Deploy GitHub Pages (while GITHUB_SHA is still tip of main)
       # ------------------------------------------------------------------
       - name: Check if Pages deploy is needed
         id: pages_check
@@ -233,3 +224,19 @@ jobs:
         id: deployment
         if: steps.pages_check.outputs.should_deploy == 'true'
         uses: actions/deploy-pages@v4
+
+      # ------------------------------------------------------------------
+      # 4. Commit & Push Extracted Website Files to main AFTER Pages Deploy
+      # ------------------------------------------------------------------
+      - name: Commit & Push Extracted Website Files to main
+        if: steps.web_extract.outputs.extracted == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: extract StudyBuddy website from zips/ [skip ci]"
+            git push origin HEAD:main
+          fi
