@@ -1,0 +1,235 @@
+name: StudyBuddy All-in-One Release & Pages Deploy
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "zips/*.zip"
+      - "src/**"
+      - "public/**"
+      - "package.json"
+      - "angular.json"
+      - "tailwind.config.*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "studybuddy-release-and-pages"
+  cancel-in-progress: false
+
+jobs:
+  release-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      # ------------------------------------------------------------------
+      # 1. Publish New Android (.apk) & Windows (.exe) Releases from zips/
+      # ------------------------------------------------------------------
+      - name: Extract & Publish Android APK and Windows EXE Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -d "zips" ]; then
+            echo "No zips/ folder yet — skipping release step."
+            exit 0
+          fi
+
+          mapfile -t ZIPS < <(find zips -maxdepth 2 -type f -iname "*.zip" | sort -V)
+          if [ "${#ZIPS[@]}" -eq 0 ]; then
+            echo "No zip files in zips/."
+            exit 0
+          fi
+
+          HIGHEST_TAG=""
+          for Z in "${ZIPS[@]}"; do
+            if ! unzip -Z1 "$Z" 2>/dev/null | grep -qiE '\.(apk|exe)$'; then
+              continue
+            fi
+            T=$(basename "$Z" | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+' | head -n 1 || true)
+            if [ -n "$T" ]; then
+              HIGHEST_TAG="$T"
+            fi
+          done
+
+          COUNT=0
+          for ZIP_FILE in "${ZIPS[@]}"; do
+            COUNT=$((COUNT + 1))
+            BASENAME=$(basename "$ZIP_FILE")
+
+            BIN_INSIDE=$(unzip -Z1 "$ZIP_FILE" 2>/dev/null | grep -iE '\.(apk|exe)$' | head -n 1 || true)
+            if [ -z "$BIN_INSIDE" ]; then
+              echo "Skipping $BASENAME (not an Android/Windows binary zip)."
+              continue
+            fi
+            BIN_NAME=$(basename "$BIN_INSIDE")
+
+            TAG=$(echo "$BASENAME" | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+' | head -n 1 || true)
+            if [ -z "$TAG" ]; then
+              TAG=$(echo "$BIN_NAME" | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+' | head -n 1 || true)
+            fi
+            if [ -z "$TAG" ]; then
+              TAG="v$(date +'%Y.%m.%d')-${COUNT}"
+            fi
+
+            RELEASE_EXISTS="false"
+            if EXISTING_ASSETS=$(gh release view "$TAG" --json assets --jq '.assets[].name' 2>/dev/null); then
+              RELEASE_EXISTS="true"
+              if echo "$EXISTING_ASSETS" | grep -Fxq "$BIN_NAME"; then
+                echo "Skipping $BASENAME — $BIN_NAME is already in release $TAG."
+                continue
+              fi
+            fi
+
+            TMPDIR="extracted_rel_${COUNT}"
+            rm -rf "$TMPDIR" && mkdir -p "$TMPDIR"
+            unzip -o -q "$ZIP_FILE" -d "$TMPDIR" || { rm -rf "$TMPDIR"; continue; }
+
+            BIN_FILE=$(find "$TMPDIR" -type f \( -iname "*.apk" -o -iname "*.exe" \) | head -n 1 || true)
+            if [ -z "$BIN_FILE" ]; then
+              rm -rf "$TMPDIR"
+              continue
+            fi
+
+            if [ "$RELEASE_EXISTS" = "true" ]; then
+              echo "Attaching $BIN_NAME to existing release $TAG..."
+              gh release upload "$TAG" "$BIN_FILE" "$ZIP_FILE" --clobber
+            else
+              IS_LATEST="false"
+              if [ -z "$HIGHEST_TAG" ] || [ "$TAG" = "$HIGHEST_TAG" ]; then
+                IS_LATEST="true"
+              fi
+              NOTES="Automated release of **StudyBuddy $TAG** (CBSE Class 10 Offline Study App for Android & Windows). Direct download: \`$BIN_NAME\`."
+              echo "Creating release $TAG with $BIN_NAME (latest=$IS_LATEST)..."
+              gh release create "$TAG" "$BIN_FILE" "$ZIP_FILE" \
+                --title "StudyBuddy $TAG" \
+                --notes "$NOTES" \
+                --latest="$IS_LATEST"
+            fi
+
+            rm -rf "$TMPDIR"
+          done
+
+      # ------------------------------------------------------------------
+      # 2. Extract Website ZIP from zips/ (if uploaded) & Commit to main
+      # ------------------------------------------------------------------
+      - name: Extract Website ZIP from zips/
+        id: web_extract
+        shell: bash
+        run: |
+          set -euo pipefail
+          ZIP_FILE=""
+          if [ -f "zips/StudyBuddy-Angular-Website.zip" ]; then
+            ZIP_FILE="zips/StudyBuddy-Angular-Website.zip"
+          elif [ -d "zips" ]; then
+            ZIP_FILE=$(find zips -maxdepth 2 -type f -iname "*website*.zip" | head -n 1 || true)
+          fi
+
+          if [ -z "$ZIP_FILE" ]; then
+            echo "No website ZIP found in zips/."
+            echo "extracted=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          echo "Extracting website ZIP: $ZIP_FILE"
+          TMP_DIR=$(mktemp -d)
+          unzip -oq "$ZIP_FILE" -d "$TMP_DIR"
+
+          SRC_DIR="$TMP_DIR"
+          TOP_ENTRIES=$(find "$TMP_DIR" -mindepth 1 -maxdepth 1 ! -name "__MACOSX" | wc -l)
+          if [ "$TOP_ENTRIES" -eq 1 ]; then
+            ONLY_ENTRY=$(find "$TMP_DIR" -mindepth 1 -maxdepth 1 ! -name "__MACOSX")
+            if [ -d "$ONLY_ENTRY" ] && [ -f "$ONLY_ENTRY/package.json" ]; then
+              SRC_DIR="$ONLY_ENTRY"
+            fi
+          fi
+
+          rsync -a \
+            --exclude='.git/' \
+            --exclude='.github/workflows/' \
+            --exclude='zips/' \
+            --exclude='scripts/' \
+            --exclude='quizzes/' \
+            --exclude='__MACOSX/' \
+            --exclude='node_modules/' \
+            --exclude='dist/' \
+            "$SRC_DIR/" ./
+
+          rm -f "$ZIP_FILE"
+          rm -rf "$TMP_DIR"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: extract StudyBuddy website from zips/ [skip ci]"
+            git push origin HEAD:main
+          fi
+
+          echo "extracted=true" >> "$GITHUB_OUTPUT"
+
+      # ------------------------------------------------------------------
+      # 3. Decide Whether to Build & Deploy GitHub Pages
+      # ------------------------------------------------------------------
+      - name: Check if Pages deploy is needed
+        id: pages_check
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "${{ steps.web_extract.outputs.extracted }}" = "true" ]; then
+            echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -qE '^(src/|public/|package\.json|angular\.json|tailwind\.config)'; then
+            echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Node.js
+        if: steps.pages_check.outputs.should_deploy == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies & build Angular website
+        if: steps.pages_check.outputs.should_deploy == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f "package-lock.json" ]; then
+            npm ci
+          else
+            npm install
+          fi
+          npm run build
+          cp dist/studybuddy-web/browser/index.html dist/studybuddy-web/browser/404.html
+          touch dist/studybuddy-web/browser/.nojekyll
+
+      - name: Setup GitHub Pages
+        if: steps.pages_check.outputs.should_deploy == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        if: steps.pages_check.outputs.should_deploy == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/studybuddy-web/browser
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        if: steps.pages_check.outputs.should_deploy == 'true'
+        uses: actions/deploy-pages@v4
