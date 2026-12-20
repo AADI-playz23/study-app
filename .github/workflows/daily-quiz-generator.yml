@@ -1,0 +1,38 @@
+name: Daily 12 AM IST Quiz Generator
+
+on:
+  schedule:
+    # 18:30 UTC = 12:00 AM IST (India Standard Time, UTC+05:30)
+    - cron: "30 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate-daily-quiz:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Fetch & Generate Today's Quiz JSON
+        run: python3 scripts/generate_daily_quiz.py
+
+      - name: Commit & Push quizzes/YYYY-MM-DD.json and quizzes/latest.json
+        run: |
+          git config user.name "StudyBuddy Daily Quiz Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add quizzes/
+          if git diff --cached --quiet; then
+            echo "No quiz changes to commit."
+            exit 0
+          fi
+          IST_DATE=$(TZ="Asia/Kolkata" date +'%Y-%m-%d')
+          git commit -m "chore: generate daily quiz for $IST_DATE"
+          git push origin main
