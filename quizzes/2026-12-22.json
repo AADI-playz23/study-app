@@ -1,0 +1,288 @@
+{
+  "date": "2026-12-22",
+  "generatedAt": "2026-12-22T06:23:04+05:30",
+  "title": "CBSE Class 10 Daily Quiz — 2026-12-22",
+  "count": 20,
+  "questions": [
+    {
+      "id": "dq_2026-12-22_01",
+      "subject": "Science",
+      "chapter": "Carbon and Its Compounds",
+      "question": "What is the molecular formula of Heptane (an alkane with 7 carbon atoms)?",
+      "options": [
+        "C7H16",
+        "C7H12",
+        "C7H14",
+        "C7H18"
+      ],
+      "correctIndex": 0,
+      "explanation": "Alkanes follow CₙH₂ₙ₊₂. For n = 7, H = 2(7) + 2 = 16 ⇒ C7H16."
+    },
+    {
+      "id": "dq_2026-12-22_02",
+      "subject": "Mathematics",
+      "chapter": "Statistics",
+      "question": "In a moderately skewed distribution, if Mean = 37 and Median = 41, find Mode using the empirical formula:",
+      "options": [
+        "51",
+        "47",
+        "45",
+        "49"
+      ],
+      "correctIndex": 3,
+      "explanation": "Mode = 3(Median) − 2(Mean) = 3(41) − 2(37) = 49."
+    },
+    {
+      "id": "dq_2026-12-22_03",
+      "subject": "Science",
+      "chapter": "Electricity",
+      "question": "An electric appliance operates at 220 V and draws a current of 4 A. What is its power rating?",
+      "options": [
+        "1760 W",
+        "880 W",
+        "224 W",
+        "55 W"
+      ],
+      "correctIndex": 1,
+      "explanation": "Electric Power P = V × I = 220 V × 4 A = 880 W."
+    },
+    {
+      "id": "dq_2026-12-22_04",
+      "subject": "English",
+      "chapter": "First Flight",
+      "question": "In 'A Letter to God', how many pesos did Lencho ask God to send him?",
+      "options": [
+        "100 pesos",
+        "50 pesos",
+        "30 pesos",
+        "70 pesos"
+      ],
+      "correctIndex": 0,
+      "explanation": "Lencho requested 100 pesos and received 70 pesos collected by the postmaster."
+    },
+    {
+      "id": "dq_2026-12-22_05",
+      "subject": "Mathematics",
+      "chapter": "Probability",
+      "question": "A bag contains 5 red, 2 blue, and 3 green balls. One ball is drawn at random. What is the probability of getting a red ball?",
+      "options": [
+        "1/5",
+        "5/5",
+        "1/2",
+        "3/10"
+      ],
+      "correctIndex": 2,
+      "explanation": "Total balls = 5 + 2 + 3 = 10. P(red) = 5/10 = 1/2."
+    },
+    {
+      "id": "dq_2026-12-22_06",
+      "subject": "Artificial Intelligence",
+      "chapter": "NLP",
+      "question": "In Natural Language Processing, converting 'studies' to its dictionary root 'study' is called:",
+      "options": [
+        "Stopword filtering",
+        "Lemmatisation",
+        "Tokenisation",
+        "Stemming"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lemmatisation maps words to meaningful dictionary base forms."
+    },
+    {
+      "id": "dq_2026-12-22_07",
+      "subject": "Mathematics",
+      "chapter": "Real Numbers",
+      "question": "If HCF(36, 45) = 9, what is LCM(36, 45)?",
+      "options": [
+        "180",
+        "1620",
+        "171",
+        "189"
+      ],
+      "correctIndex": 0,
+      "explanation": "LCM = (36 × 45) / 9 = 180."
+    },
+    {
+      "id": "dq_2026-12-22_08",
+      "subject": "Mathematics",
+      "chapter": "Coordinate Geometry",
+      "question": "What is the distance of the point P(-6, -8) from the origin O(0, 0)?",
+      "options": [
+        "14 units",
+        "8 units",
+        "12 units",
+        "10 units"
+      ],
+      "correctIndex": 3,
+      "explanation": "Distance = √((-6)² + (-8)²) = √(36 + 64) = √100 = 10 units."
+    },
+    {
+      "id": "dq_2026-12-22_09",
+      "subject": "Science",
+      "chapter": "General Science",
+      "question": "Which of the following men does not have a chemical element named after him?",
+      "options": [
+        "Sir Isaac Newton",
+        "Albert Einstein",
+        "Niels Bohr",
+        "Enrico Fermi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Correct answer: Sir Isaac Newton."
+    },
+    {
+      "id": "dq_2026-12-22_10",
+      "subject": "Science",
+      "chapter": "Light – Reflection & Refraction",
+      "question": "What is the power of a concave lens whose focal length is 20 cm?",
+      "options": [
+        "10 D",
+        "0.2 D",
+        "-5 D",
+        "+5 D"
+      ],
+      "correctIndex": 2,
+      "explanation": "f = -20 cm = -0.2 m. Power P = 1/f = -5 D."
+    },
+    {
+      "id": "dq_2026-12-22_11",
+      "subject": "Science",
+      "chapter": "Electricity",
+      "question": "Two resistors of 12 Ω and 4 Ω are connected in parallel. What is their equivalent resistance?",
+      "options": [
+        "16 Ω",
+        "8 Ω",
+        "8 Ω",
+        "3 Ω"
+      ],
+      "correctIndex": 3,
+      "explanation": "1/Rp = 1/12 + 1/4 ⇒ Rp = (12×4)/(12+4) = 3 Ω."
+    },
+    {
+      "id": "dq_2026-12-22_12",
+      "subject": "Science",
+      "chapter": "General Science",
+      "question": "What is the unit of electrical capacitance?",
+      "options": [
+        "Watt",
+        "Farad",
+        "Henry",
+        "Gauss"
+      ],
+      "correctIndex": 1,
+      "explanation": "Correct answer: Farad."
+    },
+    {
+      "id": "dq_2026-12-22_13",
+      "subject": "Mathematics",
+      "chapter": "Arithmetic Progressions",
+      "question": "Find the 15th term of the AP: 14, 22, 30, ...",
+      "options": [
+        "134",
+        "118",
+        "136",
+        "126"
+      ],
+      "correctIndex": 3,
+      "explanation": "aₙ = a + (n − 1)d = 14 + (15 − 1)×8 = 126."
+    },
+    {
+      "id": "dq_2026-12-22_14",
+      "subject": "Science",
+      "chapter": "General Science",
+      "question": "Which planet did the \"Viking 1\" spacecraft send surface images of, starting in 1976?",
+      "options": [
+        "Saturn",
+        "Jupiter",
+        "Mars",
+        "Venus"
+      ],
+      "correctIndex": 2,
+      "explanation": "Correct answer: Mars."
+    },
+    {
+      "id": "dq_2026-12-22_15",
+      "subject": "Science",
+      "chapter": "Acids, Bases and Salts",
+      "question": "What is the chemical formula of Plaster of Paris?",
+      "options": [
+        "CaSO₄·½H₂O",
+        "CaSO₄·2H₂O",
+        "NaHCO₃",
+        "CaOCl₂"
+      ],
+      "correctIndex": 0,
+      "explanation": "Plaster of Paris is calcium sulphate hemihydrate (CaSO₄·½H₂O)."
+    },
+    {
+      "id": "dq_2026-12-22_16",
+      "subject": "Science",
+      "chapter": "General Science",
+      "question": "Who developed the first successful polio vaccine in the 1950s?",
+      "options": [
+        "Jonas Salk",
+        "John F. Enders",
+        "Thomas Weller",
+        "Frederick Robbins"
+      ],
+      "correctIndex": 0,
+      "explanation": "Correct answer: Jonas Salk."
+    },
+    {
+      "id": "dq_2026-12-22_17",
+      "subject": "Social Science",
+      "chapter": "Nationalism in India",
+      "question": "In which year did Mahatma Gandhi lead the Dandi Salt March?",
+      "options": [
+        "1920",
+        "1919",
+        "1942",
+        "1930"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Salt March began on 12 March 1930 from Sabarmati Ashram to Dandi."
+    },
+    {
+      "id": "dq_2026-12-22_18",
+      "subject": "Social Science",
+      "chapter": "Resources & Development",
+      "question": "Which soil is also known as Regur soil and is ideal for cotton cultivation?",
+      "options": [
+        "Arid soil",
+        "Black soil",
+        "Alluvial soil",
+        "Laterite soil"
+      ],
+      "correctIndex": 1,
+      "explanation": "Black (Regur) soil retains moisture well and is ideal for cotton in the Deccan plateau."
+    },
+    {
+      "id": "dq_2026-12-22_19",
+      "subject": "Mathematics",
+      "chapter": "Quadratic Equations",
+      "question": "If the quadratic equation kx² − 24x + 2 = 0 has two real and equal roots, find the value of k:",
+      "options": [
+        "74",
+        "72",
+        "70",
+        "144"
+      ],
+      "correctIndex": 1,
+      "explanation": "For equal roots, D = b² − 4ac = 0 ⇒ (24)² − 4(k)(2) = 0 ⇒ k = 576/8 = 72."
+    },
+    {
+      "id": "dq_2026-12-22_20",
+      "subject": "Social Science",
+      "chapter": "Sectors of Indian Economy",
+      "question": "Which sector contributes the largest share to India's GDP today?",
+      "options": [
+        "Secondary sector",
+        "Tertiary (Service) sector",
+        "Primary sector",
+        "Unorganised farming"
+      ],
+      "correctIndex": 1,
+      "explanation": "The tertiary/service sector is the largest contributor to India's GDP."
+    }
+  ]
+}
