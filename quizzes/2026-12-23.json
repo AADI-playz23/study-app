@@ -1,0 +1,288 @@
+{
+  "date": "2026-12-23",
+  "generatedAt": "2026-12-23T04:54:16+05:30",
+  "title": "CBSE Class 10 Daily Quiz — 2026-12-23",
+  "count": 20,
+  "questions": [
+    {
+      "id": "dq_2026-12-23_01",
+      "subject": "Social Science",
+      "chapter": "Power Sharing",
+      "question": "Power sharing among Legislature, Executive, and Judiciary is called:",
+      "options": [
+        "Community government",
+        "Coalition rule",
+        "Vertical division",
+        "Horizontal distribution"
+      ],
+      "correctIndex": 3,
+      "explanation": "Horizontal power sharing ensures checks and balances at the same level."
+    },
+    {
+      "id": "dq_2026-12-23_02",
+      "subject": "Science",
+      "chapter": "General Science",
+      "question": "At what depth should you make a decompression stop, or safety stop, on a typical scuba dive?",
+      "options": [
+        "50 Feet / 15 Meters",
+        "25 Feet / 7.5 Meters",
+        "15 Feet / 5 Meters",
+        "75 Feet / 23 Meters"
+      ],
+      "correctIndex": 2,
+      "explanation": "Correct answer: 15 Feet / 5 Meters."
+    },
+    {
+      "id": "dq_2026-12-23_03",
+      "subject": "Artificial Intelligence",
+      "chapter": "NLP",
+      "question": "In Natural Language Processing, converting 'studies' to its dictionary root 'study' is called:",
+      "options": [
+        "Tokenisation",
+        "Stopword filtering",
+        "Stemming",
+        "Lemmatisation"
+      ],
+      "correctIndex": 3,
+      "explanation": "Lemmatisation maps words to meaningful dictionary base forms."
+    },
+    {
+      "id": "dq_2026-12-23_04",
+      "subject": "Mathematics",
+      "chapter": "Statistics",
+      "question": "In a moderately skewed distribution, if Mean = 40 and Median = 37, find Mode using the empirical formula:",
+      "options": [
+        "33",
+        "29",
+        "31",
+        "34"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mode = 3(Median) − 2(Mean) = 3(37) − 2(40) = 31."
+    },
+    {
+      "id": "dq_2026-12-23_05",
+      "subject": "Science",
+      "chapter": "General Science",
+      "question": "Which chemical element was originally known as Alabamine?",
+      "options": [
+        "Astatine",
+        "Molybdenum",
+        "Selenium",
+        "Antimony"
+      ],
+      "correctIndex": 0,
+      "explanation": "Correct answer: Astatine."
+    },
+    {
+      "id": "dq_2026-12-23_06",
+      "subject": "Science",
+      "chapter": "General Science",
+      "question": "The human right lung has how many lobes?",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "4"
+      ],
+      "correctIndex": 1,
+      "explanation": "Correct answer: 3."
+    },
+    {
+      "id": "dq_2026-12-23_07",
+      "subject": "Mathematics",
+      "chapter": "Arithmetic Progressions",
+      "question": "Find the 11th term of the AP: 12, 19, 26, ...",
+      "options": [
+        "91",
+        "75",
+        "89",
+        "82"
+      ],
+      "correctIndex": 3,
+      "explanation": "aₙ = a + (n − 1)d = 12 + (11 − 1)×7 = 82."
+    },
+    {
+      "id": "dq_2026-12-23_08",
+      "subject": "Mathematics",
+      "chapter": "Probability",
+      "question": "A bag contains 5 red, 3 blue, and 3 green balls. One ball is drawn at random. What is the probability of getting a red ball?",
+      "options": [
+        "5/6",
+        "1/5",
+        "5/11",
+        "3/11"
+      ],
+      "correctIndex": 2,
+      "explanation": "Total balls = 5 + 3 + 3 = 11. P(red) = 5/11 = 5/11."
+    },
+    {
+      "id": "dq_2026-12-23_09",
+      "subject": "Mathematics",
+      "chapter": "Real Numbers",
+      "question": "If HCF(12, 42) = 6, what is LCM(12, 42)?",
+      "options": [
+        "90",
+        "504",
+        "78",
+        "84"
+      ],
+      "correctIndex": 3,
+      "explanation": "LCM = (12 × 42) / 6 = 84."
+    },
+    {
+      "id": "dq_2026-12-23_10",
+      "subject": "Mathematics",
+      "chapter": "Coordinate Geometry",
+      "question": "What is the distance of the point P(-8, -15) from the origin O(0, 0)?",
+      "options": [
+        "17 units",
+        "23 units",
+        "19 units",
+        "15 units"
+      ],
+      "correctIndex": 0,
+      "explanation": "Distance = √((-8)² + (-15)²) = √(64 + 225) = √289 = 17 units."
+    },
+    {
+      "id": "dq_2026-12-23_11",
+      "subject": "Mathematics",
+      "chapter": "Quadratic Equations",
+      "question": "If the quadratic equation kx² − 18x + 3 = 0 has two real and equal roots, find the value of k:",
+      "options": [
+        "25",
+        "27",
+        "54",
+        "29"
+      ],
+      "correctIndex": 1,
+      "explanation": "For equal roots, D = b² − 4ac = 0 ⇒ (18)² − 4(k)(3) = 0 ⇒ k = 324/12 = 27."
+    },
+    {
+      "id": "dq_2026-12-23_12",
+      "subject": "Science",
+      "chapter": "Electricity",
+      "question": "Two resistors of 12 Ω and 6 Ω are connected in parallel. What is their equivalent resistance?",
+      "options": [
+        "18 Ω",
+        "6 Ω",
+        "9 Ω",
+        "4 Ω"
+      ],
+      "correctIndex": 3,
+      "explanation": "1/Rp = 1/12 + 1/6 ⇒ Rp = (12×6)/(12+6) = 4 Ω."
+    },
+    {
+      "id": "dq_2026-12-23_13",
+      "subject": "Science",
+      "chapter": "Carbon and Its Compounds",
+      "question": "What is the molecular formula of Pentane (an alkane with 5 carbon atoms)?",
+      "options": [
+        "C5H14",
+        "C5H8",
+        "C5H12",
+        "C5H10"
+      ],
+      "correctIndex": 2,
+      "explanation": "Alkanes follow CₙH₂ₙ₊₂. For n = 5, H = 2(5) + 2 = 12 ⇒ C5H12."
+    },
+    {
+      "id": "dq_2026-12-23_14",
+      "subject": "Computer Applications",
+      "chapter": "HTML & Web",
+      "question": "Which HTML attribute opens a hyperlink in a new browser tab?",
+      "options": [
+        "target=\"_blank\"",
+        "open=\"tab\"",
+        "rel=\"new\"",
+        "href=\"_new\""
+      ],
+      "correctIndex": 0,
+      "explanation": "Adding target=\"_blank\" to an <a> tag opens the link in a new tab."
+    },
+    {
+      "id": "dq_2026-12-23_15",
+      "subject": "Science",
+      "chapter": "Light – Reflection & Refraction",
+      "question": "What is the power of a convex lens whose focal length is 25 cm?",
+      "options": [
+        "0.25 D",
+        "+4 D",
+        "8 D",
+        "-4 D"
+      ],
+      "correctIndex": 1,
+      "explanation": "f = 25 cm = 0.25 m. Power P = 1/f = +4 D."
+    },
+    {
+      "id": "dq_2026-12-23_16",
+      "subject": "English",
+      "chapter": "First Flight",
+      "question": "Who wrote the poem 'Fire and Ice'?",
+      "options": [
+        "Walt Whitman",
+        "Robert Frost",
+        "John Berryman",
+        "Leslie Norris"
+      ],
+      "correctIndex": 1,
+      "explanation": "Robert Frost wrote both 'Dust of Snow' and 'Fire and Ice'."
+    },
+    {
+      "id": "dq_2026-12-23_17",
+      "subject": "English",
+      "chapter": "First Flight",
+      "question": "In 'A Letter to God', how many pesos did Lencho ask God to send him?",
+      "options": [
+        "70 pesos",
+        "100 pesos",
+        "50 pesos",
+        "30 pesos"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lencho requested 100 pesos and received 70 pesos collected by the postmaster."
+    },
+    {
+      "id": "dq_2026-12-23_18",
+      "subject": "Science",
+      "chapter": "General Science",
+      "question": "Which of these is NOT a bone found in the human arm?",
+      "options": [
+        "Ulna",
+        "Radius",
+        "Humerus",
+        "Tibia"
+      ],
+      "correctIndex": 3,
+      "explanation": "Correct answer: Tibia."
+    },
+    {
+      "id": "dq_2026-12-23_19",
+      "subject": "Social Science",
+      "chapter": "Federalism",
+      "question": "Which list in the Indian Constitution includes Education and Forests?",
+      "options": [
+        "Concurrent List",
+        "Residuary List",
+        "State List",
+        "Union List"
+      ],
+      "correctIndex": 0,
+      "explanation": "Both Union and State governments can legislate on Concurrent List subjects."
+    },
+    {
+      "id": "dq_2026-12-23_20",
+      "subject": "Science",
+      "chapter": "Electricity",
+      "question": "An electric appliance operates at 6 V and draws a current of 4 A. What is its power rating?",
+      "options": [
+        "48 W",
+        "10 W",
+        "1 W",
+        "24 W"
+      ],
+      "correctIndex": 3,
+      "explanation": "Electric Power P = V × I = 6 V × 4 A = 24 W."
+    }
+  ]
+}
