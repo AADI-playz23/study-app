@@ -1,0 +1,288 @@
+{
+  "date": "2026-12-26",
+  "generatedAt": "2026-12-26T04:36:06+05:30",
+  "title": "CBSE Class 10 Daily Quiz — 2026-12-26",
+  "count": 20,
+  "questions": [
+    {
+      "id": "dq_2026-12-26_01",
+      "subject": "Science",
+      "chapter": "Carbon and Its Compounds",
+      "question": "What is the molecular formula of Pentane (an alkane with 5 carbon atoms)?",
+      "options": [
+        "C5H12",
+        "C5H8",
+        "C5H14",
+        "C5H10"
+      ],
+      "correctIndex": 0,
+      "explanation": "Alkanes follow CₙH₂ₙ₊₂. For n = 5, H = 2(5) + 2 = 12 ⇒ C5H12."
+    },
+    {
+      "id": "dq_2026-12-26_02",
+      "subject": "Mathematics",
+      "chapter": "Coordinate Geometry",
+      "question": "What is the distance of the point P(9, 12) from the origin O(0, 0)?",
+      "options": [
+        "13 units",
+        "15 units",
+        "17 units",
+        "21 units"
+      ],
+      "correctIndex": 1,
+      "explanation": "Distance = √((9)² + (12)²) = √(81 + 144) = √225 = 15 units."
+    },
+    {
+      "id": "dq_2026-12-26_03",
+      "subject": "Social Science",
+      "chapter": "Power Sharing",
+      "question": "Power sharing among Legislature, Executive, and Judiciary is called:",
+      "options": [
+        "Community government",
+        "Vertical division",
+        "Horizontal distribution",
+        "Coalition rule"
+      ],
+      "correctIndex": 2,
+      "explanation": "Horizontal power sharing ensures checks and balances at the same level."
+    },
+    {
+      "id": "dq_2026-12-26_04",
+      "subject": "Science",
+      "chapter": "Control and Coordination",
+      "question": "Which plant hormone promotes cell division rapidly in fruits and seeds?",
+      "options": [
+        "Ethylene",
+        "Cytokinin",
+        "Auxin",
+        "Abscisic acid"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cytokinins stimulate cell division; abscisic acid inhibits growth."
+    },
+    {
+      "id": "dq_2026-12-26_05",
+      "subject": "Mathematics",
+      "chapter": "Real Numbers",
+      "question": "If HCF(18, 42) = 6, what is LCM(18, 42)?",
+      "options": [
+        "132",
+        "126",
+        "756",
+        "120"
+      ],
+      "correctIndex": 1,
+      "explanation": "LCM = (18 × 42) / 6 = 126."
+    },
+    {
+      "id": "dq_2026-12-26_06",
+      "subject": "Science",
+      "chapter": "Light – Reflection & Refraction",
+      "question": "What is the power of a concave lens whose focal length is 50 cm?",
+      "options": [
+        "-2 D",
+        "4 D",
+        "+2 D",
+        "0.5 D"
+      ],
+      "correctIndex": 0,
+      "explanation": "f = -50 cm = -0.5 m. Power P = 1/f = -2 D."
+    },
+    {
+      "id": "dq_2026-12-26_07",
+      "subject": "Science",
+      "chapter": "General Science",
+      "question": "What do you study if you are studying entomology?",
+      "options": [
+        "Fish",
+        "Humans",
+        "the Brain",
+        "Insects"
+      ],
+      "correctIndex": 3,
+      "explanation": "Correct answer: Insects."
+    },
+    {
+      "id": "dq_2026-12-26_08",
+      "subject": "Science",
+      "chapter": "Electricity",
+      "question": "Two resistors of 10 Ω and 10 Ω are connected in parallel. What is their equivalent resistance?",
+      "options": [
+        "20 Ω",
+        "1 Ω",
+        "10 Ω",
+        "5 Ω"
+      ],
+      "correctIndex": 3,
+      "explanation": "1/Rp = 1/10 + 1/10 ⇒ Rp = (10×10)/(10+10) = 5 Ω."
+    },
+    {
+      "id": "dq_2026-12-26_09",
+      "subject": "Mathematics",
+      "chapter": "Arithmetic Progressions",
+      "question": "Find the 13th term of the AP: 5, 12, 19, ...",
+      "options": [
+        "89",
+        "98",
+        "82",
+        "96"
+      ],
+      "correctIndex": 0,
+      "explanation": "aₙ = a + (n − 1)d = 5 + (13 − 1)×7 = 89."
+    },
+    {
+      "id": "dq_2026-12-26_10",
+      "subject": "Science",
+      "chapter": "General Science",
+      "question": "What is radiation measured in?",
+      "options": [
+        "Watt",
+        "Decibel",
+        "Gray",
+        "Kelvin"
+      ],
+      "correctIndex": 2,
+      "explanation": "Correct answer: Gray."
+    },
+    {
+      "id": "dq_2026-12-26_11",
+      "subject": "Social Science",
+      "chapter": "Nationalism in India",
+      "question": "In which year did Mahatma Gandhi lead the Dandi Salt March?",
+      "options": [
+        "1920",
+        "1942",
+        "1930",
+        "1919"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Salt March began on 12 March 1930 from Sabarmati Ashram to Dandi."
+    },
+    {
+      "id": "dq_2026-12-26_12",
+      "subject": "Mathematics",
+      "chapter": "Statistics",
+      "question": "In a moderately skewed distribution, if Mean = 27 and Median = 29, find Mode using the empirical formula:",
+      "options": [
+        "31",
+        "31",
+        "33",
+        "35"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mode = 3(Median) − 2(Mean) = 3(29) − 2(27) = 33."
+    },
+    {
+      "id": "dq_2026-12-26_13",
+      "subject": "Science",
+      "chapter": "General Science",
+      "question": "Which portion of the Marijuana plant produces the psychoactive substance known as THC?",
+      "options": [
+        "Female Flower",
+        "Male Flower",
+        "Leaves",
+        "Root Ball"
+      ],
+      "correctIndex": 0,
+      "explanation": "Correct answer: Female Flower."
+    },
+    {
+      "id": "dq_2026-12-26_14",
+      "subject": "Science",
+      "chapter": "General Science",
+      "question": "A positron is an antiparticle of a what?",
+      "options": [
+        "Photon",
+        "Proton",
+        "Neutron",
+        "Electron"
+      ],
+      "correctIndex": 3,
+      "explanation": "Correct answer: Electron."
+    },
+    {
+      "id": "dq_2026-12-26_15",
+      "subject": "Mathematics",
+      "chapter": "Probability",
+      "question": "A bag contains 5 red, 3 blue, and 6 green balls. One ball is drawn at random. What is the probability of getting a red ball?",
+      "options": [
+        "3/14",
+        "5/14",
+        "3/7",
+        "5/9"
+      ],
+      "correctIndex": 1,
+      "explanation": "Total balls = 5 + 3 + 6 = 14. P(red) = 5/14 = 5/14."
+    },
+    {
+      "id": "dq_2026-12-26_16",
+      "subject": "Science",
+      "chapter": "Life Processes",
+      "question": "Where does the complete aerobic breakdown of pyruvate into CO₂, water, and energy occur?",
+      "options": [
+        "Chloroplast",
+        "Mitochondria",
+        "Cytoplasm",
+        "Ribosome"
+      ],
+      "correctIndex": 1,
+      "explanation": "Aerobic respiration completes inside mitochondria, releasing high ATP energy."
+    },
+    {
+      "id": "dq_2026-12-26_17",
+      "subject": "English",
+      "chapter": "First Flight",
+      "question": "In 'A Letter to God', how many pesos did Lencho ask God to send him?",
+      "options": [
+        "50 pesos",
+        "70 pesos",
+        "100 pesos",
+        "30 pesos"
+      ],
+      "correctIndex": 2,
+      "explanation": "Lencho requested 100 pesos and received 70 pesos collected by the postmaster."
+    },
+    {
+      "id": "dq_2026-12-26_18",
+      "subject": "Mathematics",
+      "chapter": "Quadratic Equations",
+      "question": "If the quadratic equation kx² − 12x + 3 = 0 has two real and equal roots, find the value of k:",
+      "options": [
+        "24",
+        "14",
+        "12",
+        "10"
+      ],
+      "correctIndex": 2,
+      "explanation": "For equal roots, D = b² − 4ac = 0 ⇒ (12)² − 4(k)(3) = 0 ⇒ k = 144/12 = 12."
+    },
+    {
+      "id": "dq_2026-12-26_19",
+      "subject": "Science",
+      "chapter": "Acids, Bases and Salts",
+      "question": "What is the chemical formula of Plaster of Paris?",
+      "options": [
+        "CaOCl₂",
+        "NaHCO₃",
+        "CaSO₄·½H₂O",
+        "CaSO₄·2H₂O"
+      ],
+      "correctIndex": 2,
+      "explanation": "Plaster of Paris is calcium sulphate hemihydrate (CaSO₄·½H₂O)."
+    },
+    {
+      "id": "dq_2026-12-26_20",
+      "subject": "Science",
+      "chapter": "Electricity",
+      "question": "An electric appliance operates at 12 V and draws a current of 3 A. What is its power rating?",
+      "options": [
+        "72 W",
+        "36 W",
+        "4 W",
+        "15 W"
+      ],
+      "correctIndex": 1,
+      "explanation": "Electric Power P = V × I = 12 V × 3 A = 36 W."
+    }
+  ]
+}
