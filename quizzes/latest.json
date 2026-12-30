@@ -1,288 +1,288 @@
 {
-  "date": "2026-12-30",
-  "generatedAt": "2026-12-30T05:19:09+05:30",
-  "title": "CBSE Class 10 Daily Quiz — 2026-12-30",
+  "date": "2026-12-31",
+  "generatedAt": "2026-12-31T05:21:15+05:30",
+  "title": "CBSE Class 10 Daily Quiz — 2026-12-31",
   "count": 20,
   "questions": [
     {
-      "id": "dq_2026-12-30_01",
+      "id": "dq_2026-12-31_01",
       "subject": "Social Science",
-      "chapter": "Nationalism in India",
-      "question": "In which year did Mahatma Gandhi lead the Dandi Salt March?",
+      "chapter": "Power Sharing",
+      "question": "Power sharing among Legislature, Executive, and Judiciary is called:",
       "options": [
-        "1920",
-        "1930",
-        "1942",
-        "1919"
+        "Vertical division",
+        "Horizontal distribution",
+        "Community government",
+        "Coalition rule"
       ],
       "correctIndex": 1,
-      "explanation": "The Salt March began on 12 March 1930 from Sabarmati Ashram to Dandi."
+      "explanation": "Horizontal power sharing ensures checks and balances at the same level."
     },
     {
-      "id": "dq_2026-12-30_02",
-      "subject": "Science",
-      "chapter": "General Science",
-      "question": "Which of these is NOT a part of the structure of a typical neuron?",
-      "options": [
-        "Myelin sheath",
-        "Node of Ranvier",
-        "Islets of Langerhans",
-        "Schwann cell"
-      ],
-      "correctIndex": 2,
-      "explanation": "Correct answer: Islets of Langerhans."
-    },
-    {
-      "id": "dq_2026-12-30_03",
-      "subject": "Science",
-      "chapter": "General Science",
-      "question": "What part of the body produces insulin?",
-      "options": [
-        "Kidney",
-        "Pancreas",
-        "Stomach",
-        "Liver"
-      ],
-      "correctIndex": 1,
-      "explanation": "Correct answer: Pancreas."
-    },
-    {
-      "id": "dq_2026-12-30_04",
-      "subject": "Mathematics",
-      "chapter": "Quadratic Equations",
-      "question": "If the quadratic equation kx² − 16x + 2 = 0 has two real and equal roots, find the value of k:",
-      "options": [
-        "34",
-        "32",
-        "30",
-        "64"
-      ],
-      "correctIndex": 1,
-      "explanation": "For equal roots, D = b² − 4ac = 0 ⇒ (16)² − 4(k)(2) = 0 ⇒ k = 256/8 = 32."
-    },
-    {
-      "id": "dq_2026-12-30_05",
-      "subject": "Science",
-      "chapter": "General Science",
-      "question": "What is the largest living organism currently known to man?",
-      "options": [
-        "Blue Whale",
-        "Honey Fungus",
-        "The Coral Reef",
-        "Redwood Tree"
-      ],
-      "correctIndex": 1,
-      "explanation": "Correct answer: Honey Fungus."
-    },
-    {
-      "id": "dq_2026-12-30_06",
-      "subject": "Science",
-      "chapter": "General Science",
-      "question": "What stage of development do the majority of eukaryotic cells remain in for most of their life?",
-      "options": [
-        "Stasis",
-        "Interphase",
-        "Prophase",
-        "Telophase"
-      ],
-      "correctIndex": 1,
-      "explanation": "Correct answer: Interphase."
-    },
-    {
-      "id": "dq_2026-12-30_07",
-      "subject": "Mathematics",
-      "chapter": "Probability",
-      "question": "A bag contains 3 red, 3 blue, and 5 green balls. One ball is drawn at random. What is the probability of getting a red ball?",
-      "options": [
-        "1/5",
-        "3/8",
-        "5/11",
-        "3/11"
-      ],
-      "correctIndex": 3,
-      "explanation": "Total balls = 3 + 3 + 5 = 11. P(red) = 3/11 = 3/11."
-    },
-    {
-      "id": "dq_2026-12-30_08",
-      "subject": "Mathematics",
-      "chapter": "Real Numbers",
-      "question": "If HCF(52, 65) = 13, what is LCM(52, 65)?",
-      "options": [
-        "260",
-        "3380",
-        "247",
-        "273"
-      ],
-      "correctIndex": 0,
-      "explanation": "LCM = (52 × 65) / 13 = 260."
-    },
-    {
-      "id": "dq_2026-12-30_09",
-      "subject": "Science",
-      "chapter": "Carbon and Its Compounds",
-      "question": "What is the molecular formula of Octane (an alkane with 8 carbon atoms)?",
-      "options": [
-        "C8H16",
-        "C8H20",
-        "C8H14",
-        "C8H18"
-      ],
-      "correctIndex": 3,
-      "explanation": "Alkanes follow CₙH₂ₙ₊₂. For n = 8, H = 2(8) + 2 = 18 ⇒ C8H18."
-    },
-    {
-      "id": "dq_2026-12-30_10",
+      "id": "dq_2026-12-31_02",
       "subject": "Social Science",
       "chapter": "Sectors of Indian Economy",
       "question": "Which sector contributes the largest share to India's GDP today?",
       "options": [
+        "Primary sector",
         "Secondary sector",
-        "Unorganised farming",
         "Tertiary (Service) sector",
-        "Primary sector"
+        "Unorganised farming"
       ],
       "correctIndex": 2,
       "explanation": "The tertiary/service sector is the largest contributor to India's GDP."
     },
     {
-      "id": "dq_2026-12-30_11",
-      "subject": "Science",
-      "chapter": "Light – Reflection & Refraction",
-      "question": "What is the power of a convex lens whose focal length is 50 cm?",
-      "options": [
-        "4 D",
-        "0.5 D",
-        "+2 D",
-        "-2 D"
-      ],
-      "correctIndex": 2,
-      "explanation": "f = 50 cm = 0.5 m. Power P = 1/f = +2 D."
-    },
-    {
-      "id": "dq_2026-12-30_12",
-      "subject": "English",
-      "chapter": "First Flight",
-      "question": "Who wrote the poem 'Fire and Ice'?",
-      "options": [
-        "Walt Whitman",
-        "John Berryman",
-        "Leslie Norris",
-        "Robert Frost"
-      ],
-      "correctIndex": 3,
-      "explanation": "Robert Frost wrote both 'Dust of Snow' and 'Fire and Ice'."
-    },
-    {
-      "id": "dq_2026-12-30_13",
-      "subject": "Mathematics",
-      "chapter": "Arithmetic Progressions",
-      "question": "Find the 14th term of the AP: 5, 9, 13, ...",
-      "options": [
-        "57",
-        "53",
-        "63",
-        "61"
-      ],
-      "correctIndex": 0,
-      "explanation": "aₙ = a + (n − 1)d = 5 + (14 − 1)×4 = 57."
-    },
-    {
-      "id": "dq_2026-12-30_14",
-      "subject": "Science",
-      "chapter": "Life Processes",
-      "question": "Where does the complete aerobic breakdown of pyruvate into CO₂, water, and energy occur?",
-      "options": [
-        "Ribosome",
-        "Cytoplasm",
-        "Mitochondria",
-        "Chloroplast"
-      ],
-      "correctIndex": 2,
-      "explanation": "Aerobic respiration completes inside mitochondria, releasing high ATP energy."
-    },
-    {
-      "id": "dq_2026-12-30_15",
+      "id": "dq_2026-12-31_03",
       "subject": "Mathematics",
       "chapter": "Statistics",
-      "question": "In a moderately skewed distribution, if Mean = 32 and Median = 36, find Mode using the empirical formula:",
+      "question": "In a moderately skewed distribution, if Mean = 27 and Median = 24, find Mode using the empirical formula:",
       "options": [
-        "44",
-        "40",
-        "42",
-        "46"
+        "21",
+        "16",
+        "18",
+        "20"
       ],
-      "correctIndex": 0,
-      "explanation": "Mode = 3(Median) − 2(Mean) = 3(36) − 2(32) = 44."
+      "correctIndex": 2,
+      "explanation": "Mode = 3(Median) − 2(Mean) = 3(24) − 2(27) = 18."
     },
     {
-      "id": "dq_2026-12-30_16",
-      "subject": "Social Science",
-      "chapter": "Resources & Development",
-      "question": "Which soil is also known as Regur soil and is ideal for cotton cultivation?",
-      "options": [
-        "Alluvial soil",
-        "Arid soil",
-        "Laterite soil",
-        "Black soil"
-      ],
-      "correctIndex": 3,
-      "explanation": "Black (Regur) soil retains moisture well and is ideal for cotton in the Deccan plateau."
-    },
-    {
-      "id": "dq_2026-12-30_17",
+      "id": "dq_2026-12-31_04",
       "subject": "Science",
       "chapter": "Electricity",
-      "question": "An electric appliance operates at 6 V and draws a current of 5 A. What is its power rating?",
+      "question": "An electric appliance operates at 12 V and draws a current of 2 A. What is its power rating?",
       "options": [
-        "1 W",
-        "60 W",
-        "11 W",
-        "30 W"
+        "6 W",
+        "24 W",
+        "48 W",
+        "14 W"
       ],
-      "correctIndex": 3,
-      "explanation": "Electric Power P = V × I = 6 V × 5 A = 30 W."
+      "correctIndex": 1,
+      "explanation": "Electric Power P = V × I = 12 V × 2 A = 24 W."
     },
     {
-      "id": "dq_2026-12-30_18",
+      "id": "dq_2026-12-31_05",
+      "subject": "Artificial Intelligence",
+      "chapter": "NLP",
+      "question": "In Natural Language Processing, converting 'studies' to its dictionary root 'study' is called:",
+      "options": [
+        "Tokenisation",
+        "Lemmatisation",
+        "Stopword filtering",
+        "Stemming"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lemmatisation maps words to meaningful dictionary base forms."
+    },
+    {
+      "id": "dq_2026-12-31_06",
+      "subject": "Science",
+      "chapter": "General Science",
+      "question": "What is the name of the Supermassive Black Hole in the centre of the Milky Way?",
+      "options": [
+        "Alpha Centauri",
+        "Messier 87",
+        "Andromeda",
+        "Sagittarius A*"
+      ],
+      "correctIndex": 3,
+      "explanation": "Correct answer: Sagittarius A*."
+    },
+    {
+      "id": "dq_2026-12-31_07",
+      "subject": "Science",
+      "chapter": "General Science",
+      "question": "Who developed the first successful polio vaccine in the 1950s?",
+      "options": [
+        "John F. Enders",
+        "Thomas Weller",
+        "Jonas Salk",
+        "Frederick Robbins"
+      ],
+      "correctIndex": 2,
+      "explanation": "Correct answer: Jonas Salk."
+    },
+    {
+      "id": "dq_2026-12-31_08",
+      "subject": "Mathematics",
+      "chapter": "Coordinate Geometry",
+      "question": "What is the distance of the point P(-5, 12) from the origin O(0, 0)?",
+      "options": [
+        "13 units",
+        "17 units",
+        "11 units",
+        "15 units"
+      ],
+      "correctIndex": 0,
+      "explanation": "Distance = √((-5)² + (12)²) = √(25 + 144) = √169 = 13 units."
+    },
+    {
+      "id": "dq_2026-12-31_09",
+      "subject": "Science",
+      "chapter": "General Science",
+      "question": "How old is the universe?",
+      "options": [
+        "7.9 Billion Years",
+        "13.8 Billion Years",
+        "4.5 Billion Years",
+        "16.2 Billion Years"
+      ],
+      "correctIndex": 1,
+      "explanation": "Correct answer: 13.8 Billion Years."
+    },
+    {
+      "id": "dq_2026-12-31_10",
+      "subject": "Science",
+      "chapter": "Carbon and Its Compounds",
+      "question": "What is the molecular formula of Heptane (an alkane with 7 carbon atoms)?",
+      "options": [
+        "C7H14",
+        "C7H18",
+        "C7H12",
+        "C7H16"
+      ],
+      "correctIndex": 3,
+      "explanation": "Alkanes follow CₙH₂ₙ₊₂. For n = 7, H = 2(7) + 2 = 16 ⇒ C7H16."
+    },
+    {
+      "id": "dq_2026-12-31_11",
+      "subject": "Mathematics",
+      "chapter": "Quadratic Equations",
+      "question": "If the quadratic equation kx² − 36x + 3 = 0 has two real and equal roots, find the value of k:",
+      "options": [
+        "106",
+        "216",
+        "110",
+        "108"
+      ],
+      "correctIndex": 3,
+      "explanation": "For equal roots, D = b² − 4ac = 0 ⇒ (36)² − 4(k)(3) = 0 ⇒ k = 1296/12 = 108."
+    },
+    {
+      "id": "dq_2026-12-31_12",
+      "subject": "Science",
+      "chapter": "Light – Reflection & Refraction",
+      "question": "What is the power of a concave lens whose focal length is 20 cm?",
+      "options": [
+        "0.2 D",
+        "+5 D",
+        "10 D",
+        "-5 D"
+      ],
+      "correctIndex": 3,
+      "explanation": "f = -20 cm = -0.2 m. Power P = 1/f = -5 D."
+    },
+    {
+      "id": "dq_2026-12-31_13",
       "subject": "Social Science",
       "chapter": "Federalism",
       "question": "Which list in the Indian Constitution includes Education and Forests?",
       "options": [
-        "Residuary List",
-        "Concurrent List",
         "State List",
-        "Union List"
+        "Union List",
+        "Residuary List",
+        "Concurrent List"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Both Union and State governments can legislate on Concurrent List subjects."
     },
     {
-      "id": "dq_2026-12-30_19",
-      "subject": "Mathematics",
-      "chapter": "Coordinate Geometry",
-      "question": "What is the distance of the point P(9, -12) from the origin O(0, 0)?",
-      "options": [
-        "17 units",
-        "13 units",
-        "21 units",
-        "15 units"
-      ],
-      "correctIndex": 3,
-      "explanation": "Distance = √((9)² + (-12)²) = √(81 + 144) = √225 = 15 units."
-    },
-    {
-      "id": "dq_2026-12-30_20",
+      "id": "dq_2026-12-31_14",
       "subject": "Science",
       "chapter": "Electricity",
       "question": "Two resistors of 12 Ω and 4 Ω are connected in parallel. What is their equivalent resistance?",
       "options": [
+        "8 Ω",
+        "16 Ω",
         "3 Ω",
-        "8 Ω",
-        "8 Ω",
-        "16 Ω"
+        "8 Ω"
+      ],
+      "correctIndex": 2,
+      "explanation": "1/Rp = 1/12 + 1/4 ⇒ Rp = (12×4)/(12+4) = 3 Ω."
+    },
+    {
+      "id": "dq_2026-12-31_15",
+      "subject": "Mathematics",
+      "chapter": "Probability",
+      "question": "A bag contains 8 red, 7 blue, and 2 green balls. One ball is drawn at random. What is the probability of getting a red ball?",
+      "options": [
+        "8/17",
+        "2/17",
+        "8/9",
+        "7/17"
       ],
       "correctIndex": 0,
-      "explanation": "1/Rp = 1/12 + 1/4 ⇒ Rp = (12×4)/(12+4) = 3 Ω."
+      "explanation": "Total balls = 8 + 7 + 2 = 17. P(red) = 8/17 = 8/17."
+    },
+    {
+      "id": "dq_2026-12-31_16",
+      "subject": "Science",
+      "chapter": "General Science",
+      "question": "The Axiom of Preventive Medicine states that people with ___ risk for a disease should be screened and we should treat ___ of those people.",
+      "options": [
+        "high, some",
+        "low, some",
+        "high, all",
+        "low, all"
+      ],
+      "correctIndex": 3,
+      "explanation": "Correct answer: low, all."
+    },
+    {
+      "id": "dq_2026-12-31_17",
+      "subject": "Mathematics",
+      "chapter": "Arithmetic Progressions",
+      "question": "Find the 14th term of the AP: 9, 15, 21, ...",
+      "options": [
+        "93",
+        "81",
+        "87",
+        "95"
+      ],
+      "correctIndex": 2,
+      "explanation": "aₙ = a + (n − 1)d = 9 + (14 − 1)×6 = 87."
+    },
+    {
+      "id": "dq_2026-12-31_18",
+      "subject": "Mathematics",
+      "chapter": "Real Numbers",
+      "question": "If HCF(12, 30) = 6, what is LCM(12, 30)?",
+      "options": [
+        "360",
+        "66",
+        "54",
+        "60"
+      ],
+      "correctIndex": 3,
+      "explanation": "LCM = (12 × 30) / 6 = 60."
+    },
+    {
+      "id": "dq_2026-12-31_19",
+      "subject": "English",
+      "chapter": "First Flight",
+      "question": "Who wrote the poem 'Fire and Ice'?",
+      "options": [
+        "Robert Frost",
+        "John Berryman",
+        "Walt Whitman",
+        "Leslie Norris"
+      ],
+      "correctIndex": 0,
+      "explanation": "Robert Frost wrote both 'Dust of Snow' and 'Fire and Ice'."
+    },
+    {
+      "id": "dq_2026-12-31_20",
+      "subject": "English",
+      "chapter": "First Flight",
+      "question": "In 'A Letter to God', how many pesos did Lencho ask God to send him?",
+      "options": [
+        "50 pesos",
+        "30 pesos",
+        "70 pesos",
+        "100 pesos"
+      ],
+      "correctIndex": 3,
+      "explanation": "Lencho requested 100 pesos and received 70 pesos collected by the postmaster."
     }
   ]
 }
