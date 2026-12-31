@@ -1,0 +1,288 @@
+{
+  "date": "2027-01-01",
+  "generatedAt": "2027-01-01T05:17:25+05:30",
+  "title": "CBSE Class 10 Daily Quiz — 2027-01-01",
+  "count": 20,
+  "questions": [
+    {
+      "id": "dq_2027-01-01_01",
+      "subject": "Social Science",
+      "chapter": "Nationalism in India",
+      "question": "In which year did Mahatma Gandhi lead the Dandi Salt March?",
+      "options": [
+        "1930",
+        "1942",
+        "1920",
+        "1919"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Salt March began on 12 March 1930 from Sabarmati Ashram to Dandi."
+    },
+    {
+      "id": "dq_2027-01-01_02",
+      "subject": "Science",
+      "chapter": "Light – Reflection & Refraction",
+      "question": "What is the power of a convex lens whose focal length is 25 cm?",
+      "options": [
+        "0.25 D",
+        "8 D",
+        "+4 D",
+        "-4 D"
+      ],
+      "correctIndex": 2,
+      "explanation": "f = 25 cm = 0.25 m. Power P = 1/f = +4 D."
+    },
+    {
+      "id": "dq_2027-01-01_03",
+      "subject": "Science",
+      "chapter": "Electricity",
+      "question": "An electric appliance operates at 24 V and draws a current of 2 A. What is its power rating?",
+      "options": [
+        "48 W",
+        "12 W",
+        "26 W",
+        "96 W"
+      ],
+      "correctIndex": 0,
+      "explanation": "Electric Power P = V × I = 24 V × 2 A = 48 W."
+    },
+    {
+      "id": "dq_2027-01-01_04",
+      "subject": "Social Science",
+      "chapter": "Federalism",
+      "question": "Which list in the Indian Constitution includes Education and Forests?",
+      "options": [
+        "Union List",
+        "State List",
+        "Concurrent List",
+        "Residuary List"
+      ],
+      "correctIndex": 2,
+      "explanation": "Both Union and State governments can legislate on Concurrent List subjects."
+    },
+    {
+      "id": "dq_2027-01-01_05",
+      "subject": "Science",
+      "chapter": "General Science",
+      "question": "What is the colour of unoxidized blood?",
+      "options": [
+        "Blue",
+        "Purple",
+        "Green",
+        "Red"
+      ],
+      "correctIndex": 3,
+      "explanation": "Correct answer: Red."
+    },
+    {
+      "id": "dq_2027-01-01_06",
+      "subject": "Science",
+      "chapter": "General Science",
+      "question": "What is radiation measured in?",
+      "options": [
+        "Gray",
+        "Decibel",
+        "Kelvin",
+        "Watt"
+      ],
+      "correctIndex": 0,
+      "explanation": "Correct answer: Gray."
+    },
+    {
+      "id": "dq_2027-01-01_07",
+      "subject": "Mathematics",
+      "chapter": "Real Numbers",
+      "question": "If HCF(24, 60) = 12, what is LCM(24, 60)?",
+      "options": [
+        "132",
+        "1440",
+        "120",
+        "108"
+      ],
+      "correctIndex": 2,
+      "explanation": "LCM = (24 × 60) / 12 = 120."
+    },
+    {
+      "id": "dq_2027-01-01_08",
+      "subject": "Social Science",
+      "chapter": "Sectors of Indian Economy",
+      "question": "Which sector contributes the largest share to India's GDP today?",
+      "options": [
+        "Secondary sector",
+        "Primary sector",
+        "Unorganised farming",
+        "Tertiary (Service) sector"
+      ],
+      "correctIndex": 3,
+      "explanation": "The tertiary/service sector is the largest contributor to India's GDP."
+    },
+    {
+      "id": "dq_2027-01-01_09",
+      "subject": "Mathematics",
+      "chapter": "Probability",
+      "question": "A bag contains 3 red, 7 blue, and 2 green balls. One ball is drawn at random. What is the probability of getting a red ball?",
+      "options": [
+        "1/4",
+        "1/6",
+        "7/12",
+        "3/9"
+      ],
+      "correctIndex": 0,
+      "explanation": "Total balls = 3 + 7 + 2 = 12. P(red) = 3/12 = 1/4."
+    },
+    {
+      "id": "dq_2027-01-01_10",
+      "subject": "Science",
+      "chapter": "Electricity",
+      "question": "Two resistors of 12 Ω and 6 Ω are connected in parallel. What is their equivalent resistance?",
+      "options": [
+        "6 Ω",
+        "18 Ω",
+        "9 Ω",
+        "4 Ω"
+      ],
+      "correctIndex": 3,
+      "explanation": "1/Rp = 1/12 + 1/6 ⇒ Rp = (12×6)/(12+6) = 4 Ω."
+    },
+    {
+      "id": "dq_2027-01-01_11",
+      "subject": "Science",
+      "chapter": "General Science",
+      "question": "The Sun consists of mostly which two elements?",
+      "options": [
+        "Hydrogen & Nitrogen",
+        "Carbon & Helium",
+        "Carbon & Nitrogen",
+        "Hydrogen & Helium"
+      ],
+      "correctIndex": 3,
+      "explanation": "Correct answer: Hydrogen & Helium."
+    },
+    {
+      "id": "dq_2027-01-01_12",
+      "subject": "Mathematics",
+      "chapter": "Coordinate Geometry",
+      "question": "What is the distance of the point P(5, -12) from the origin O(0, 0)?",
+      "options": [
+        "11 units",
+        "17 units",
+        "15 units",
+        "13 units"
+      ],
+      "correctIndex": 3,
+      "explanation": "Distance = √((5)² + (-12)²) = √(25 + 144) = √169 = 13 units."
+    },
+    {
+      "id": "dq_2027-01-01_13",
+      "subject": "Artificial Intelligence",
+      "chapter": "NLP",
+      "question": "In Natural Language Processing, converting 'studies' to its dictionary root 'study' is called:",
+      "options": [
+        "Tokenisation",
+        "Lemmatisation",
+        "Stopword filtering",
+        "Stemming"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lemmatisation maps words to meaningful dictionary base forms."
+    },
+    {
+      "id": "dq_2027-01-01_14",
+      "subject": "Mathematics",
+      "chapter": "Arithmetic Progressions",
+      "question": "Find the 17th term of the AP: 7, 14, 21, ...",
+      "options": [
+        "112",
+        "119",
+        "128",
+        "126"
+      ],
+      "correctIndex": 1,
+      "explanation": "aₙ = a + (n − 1)d = 7 + (17 − 1)×7 = 119."
+    },
+    {
+      "id": "dq_2027-01-01_15",
+      "subject": "Science",
+      "chapter": "Life Processes",
+      "question": "Where does the complete aerobic breakdown of pyruvate into CO₂, water, and energy occur?",
+      "options": [
+        "Mitochondria",
+        "Cytoplasm",
+        "Ribosome",
+        "Chloroplast"
+      ],
+      "correctIndex": 0,
+      "explanation": "Aerobic respiration completes inside mitochondria, releasing high ATP energy."
+    },
+    {
+      "id": "dq_2027-01-01_16",
+      "subject": "Science",
+      "chapter": "General Science",
+      "question": "Which chemical element has the lowest boiling point?",
+      "options": [
+        "Neon",
+        "Helium",
+        "Nitrogen",
+        "Hydrogen"
+      ],
+      "correctIndex": 1,
+      "explanation": "Correct answer: Helium."
+    },
+    {
+      "id": "dq_2027-01-01_17",
+      "subject": "Computer Applications",
+      "chapter": "HTML & Web",
+      "question": "Which HTML attribute opens a hyperlink in a new browser tab?",
+      "options": [
+        "rel=\"new\"",
+        "href=\"_new\"",
+        "target=\"_blank\"",
+        "open=\"tab\""
+      ],
+      "correctIndex": 2,
+      "explanation": "Adding target=\"_blank\" to an <a> tag opens the link in a new tab."
+    },
+    {
+      "id": "dq_2027-01-01_18",
+      "subject": "Mathematics",
+      "chapter": "Quadratic Equations",
+      "question": "If the quadratic equation kx² − 24x + 4 = 0 has two real and equal roots, find the value of k:",
+      "options": [
+        "36",
+        "72",
+        "34",
+        "38"
+      ],
+      "correctIndex": 0,
+      "explanation": "For equal roots, D = b² − 4ac = 0 ⇒ (24)² − 4(k)(4) = 0 ⇒ k = 576/16 = 36."
+    },
+    {
+      "id": "dq_2027-01-01_19",
+      "subject": "Science",
+      "chapter": "Carbon and Its Compounds",
+      "question": "What is the molecular formula of Heptane (an alkane with 7 carbon atoms)?",
+      "options": [
+        "C7H14",
+        "C7H12",
+        "C7H18",
+        "C7H16"
+      ],
+      "correctIndex": 3,
+      "explanation": "Alkanes follow CₙH₂ₙ₊₂. For n = 7, H = 2(7) + 2 = 16 ⇒ C7H16."
+    },
+    {
+      "id": "dq_2027-01-01_20",
+      "subject": "Mathematics",
+      "chapter": "Statistics",
+      "question": "In a moderately skewed distribution, if Mean = 20 and Median = 23, find Mode using the empirical formula:",
+      "options": [
+        "31",
+        "26",
+        "29",
+        "27"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mode = 3(Median) − 2(Mean) = 3(23) − 2(20) = 29."
+    }
+  ]
+}
